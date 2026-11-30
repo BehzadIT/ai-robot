@@ -52,6 +52,18 @@ Soldering, cutting, drilling, fabrication, battery or energized wiring work,
 and motion-producing operations use `safety`. The root may escalate a profile
 with rationale but cannot lower a required profile.
 
+Use one final review of the combined delivery by default. An earlier bounded
+review must resolve a consequential uncertainty, with explicit boundaries;
+carry its findings forward rather than duplicating the same review surface.
+Routine packaging corrections and targeted rechecks remain root-owned.
+
+Completed delivery records bind implementation/material inputs to the Git
+snapshot containing the committed review, including submodule revisions pinned
+there. Later unrelated changes do not invalidate historical delivery evidence.
+Active/uncommitted delivery checks remain bound to the current workspace;
+current definition/plan checks remain strict. Missing historical objects fail
+validation rather than silently accepting current files.
+
 ## Bounded Review And Root Adjudication
 
 Reviewers check a frozen `review_basis`: acceptance criteria, approved plan

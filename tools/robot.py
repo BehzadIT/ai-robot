@@ -26,6 +26,9 @@ from robotlib.core import (
     merge,
     now,
     passive_devices,
+    device_visibility,
+    resolve_device,
+    port_holders,
     repository_identity,
     request_approval,
     resolve_gate,
@@ -68,45 +71,37 @@ def inventory() -> dict[str, Any]:
     payload = result("inventory")
     payload["repositories"] = [repository_identity(name, path) for name, path in REPOSITORIES.items()]
     payload["devices"] = passive_devices()
-    payload["checks"].append(check("inventory.passive", "pass", "passive device enumeration", f"observed {len(payload['devices'])} dynamic device(s)"))
+    payload["checks"].append(check("inventory.passive", "pass", "passive device enumeration", f"observed {len(payload['devices'])} dynamic device(s) visible to this process; this does not prove physical absence"))
     try:
         local = load_local_config()
-        payload["environment"] = {"configured_aliases": sorted(local["device_aliases"]), "canonical_registries": ["components", "tools"]}
+        payload["environment"] = {"configured_aliases": sorted(local["device_aliases"]), "canonical_registries": ["components", "tools"], "device_visibility": device_visibility(payload["devices"])}
         payload["checks"].append(check("inventory.config", "pass", "valid optional local configuration", f"{len(local['device_aliases'])} alias(es) configured"))
     except ValueError as exc:
         payload["checks"].append(check("inventory.config", "blocked", "valid local configuration", str(exc), category="environment_missing"))
     return finish(payload)
 
 
-def verify(target: str, scenario: str | None, device: str | None) -> dict[str, Any]:
+def verify(target: str, scenario: str | None, device: str | None, authorization: str | None = None) -> dict[str, Any]:
     platform_name = "pico" if target.startswith("pico-") else target
     selected = scenario or DEFAULT_SCENARIOS[target]
-    gate, description = resolve_gate(platform_name, selected)
+    gate = 0
     payload = result(f"verify {target}")
     payload["scenario"] = selected
     payload["scenario_version"] = 1
     resolved_device: dict[str, Any] | None = None
     try:
-        config = load_local_config()
+        gate, description = resolve_gate(platform_name, selected)
+        if authorization is not None and selected == 'PICO-BOOT-001':
+            raise PermissionError('Pico boot flashing does not yet bind the resolved USB identity; supplied authorization is unavailable for this scenario')
         if gate > 0:
             if not device:
-                raise ValueError("--device alias is required for device-changing or physical scenarios")
-            if device not in config["device_aliases"]:
-                raise ValueError(f"unknown device alias: {device}")
-            declared = config["device_aliases"][device]
-            observed = passive_devices()
-            expected_kind = declared.get("kind")
-            identity = declared.get("serial") or declared.get("usb_serial")
-            matches = [
-                candidate for candidate in observed
-                if (expected_kind in {"android", "adb"} and candidate.get("kind") == "adb" or
-                    expected_kind in {"pico", "esp32"} and candidate.get("kind") == "serial")
-                and identity and identity in str(candidate.get("stable_id", ""))
-            ]
-            if len(matches) != 1:
-                raise ValueError(f"device alias {device} resolved to {len(matches)} connected devices; expected exactly one")
-            resolved_device = {"alias": device, "declared": declared, "observed": matches[0]}
-        payload["approvals"] = request_approval(gate, platform_name, selected, device, description)
+                raise ValueError('--device alias is required for device-changing or physical scenarios')
+            resolved_device = resolve_device(device, platform_name)
+            if resolved_device['observed'].get('holders'):
+                raise ValueError('device port is occupied; disconnect the monitor without terminating its editor')
+        payload['approvals'] = request_approval(gate, platform_name, selected, device, description, authorization)
+        if resolved_device:
+            payload['environment']['authorization_target'] = resolved_device
     except (ValueError, PermissionError) as exc:
         payload["checks"].append(check("approval", "blocked", "resolved device and owner confirmation", str(exc), category="unsafe_precondition" if gate >= 2 else "human_action_required"))
         payload["safe_next_action"] = "Configure the device alias and rerun interactively after establishing the stated preconditions."
@@ -127,6 +122,42 @@ def verify(target: str, scenario: str | None, device: str | None) -> dict[str, A
             device_path.unlink(missing_ok=True)
     merge(payload, child)
     payload["approvals"].extend(child.get("approvals", []))
+    return finish(payload)
+
+
+def monitor(device: str, duration: float, output: str, authorization: str | None = None) -> dict[str, Any]:
+    import math
+    payload = result('monitor', 'device')
+    path = None
+    try:
+        if not math.isfinite(duration) or not 0 < duration <= 300:
+            raise ValueError('--duration must be finite and between 0 and 300 seconds')
+        destination = Path(output).resolve()
+        if destination.exists() or not destination.parent.is_dir():
+            raise ValueError('--output must be a new file in an existing directory')
+        resolved = resolve_device(device)
+        platform = resolved['declared']['kind']
+        if platform not in {'pico','esp32'}:
+            raise ValueError('monitor supports Pico and ESP32 serial aliases only')
+        if resolved['observed'].get('holders'):
+            raise ValueError('device port occupied; disconnect its monitor, not its editor')
+        payload['devices'] = [resolved]
+        payload['approvals'] = request_approval(1, platform, 'monitor', device,
+                                              'console attachment may reset board', authorization)
+        directory = ROOT / 'temp' / 'device-monitor'
+        directory.mkdir(parents=True, exist_ok=True)
+        with tempfile.NamedTemporaryFile('w', suffix='.json', dir=directory, delete=False) as stream:
+            json.dump(resolved, stream)
+            path = Path(stream.name)
+        merge(payload, adapter_call(platform, ['monitor', '--device-json', str(path),
+                    '--duration', str(duration), '--output', str(destination)], timeout=int(duration)+30))
+    except (ValueError, PermissionError, OSError) as exc:
+        payload['checks'].append(check('monitor.preconditions', 'blocked',
+                        'resolved device, available port, scoped authority and capture destination', str(exc),
+                        category='human_action_required'))
+    finally:
+        if path:
+            path.unlink(missing_ok=True)
     return finish(payload)
 
 
@@ -161,7 +192,7 @@ def stage_evidence(scenario: str, payload: dict[str, Any]) -> tuple[str, Path]:
         "started_at": payload["started_at"],
         "finished_at": payload["finished_at"],
         "operator": "owner",
-        "observation_origin": ["agent", "software"] + (["human"] if payload.get("approvals") else []),
+        "observation_origin": ["agent", "software"] + (["human"] if any(a.startswith("owner confirmed") for a in payload.get("approvals", [])) else []),
         "scenario": {"id": scenario, "version": payload.get("scenario_version") or 1},
         "verification_level": payload["verification_level"],
         "physical_stage": payload.get("physical_stage"),
@@ -288,12 +319,20 @@ def parse_args() -> argparse.Namespace:
     verify_parser.add_argument("--scenario")
     verify_parser.add_argument("--device")
     verify_parser.add_argument("--json", action="store_true")
+    verify_parser.add_argument("--authorization", help="Existing user instruction for this ordinary Gate 1 operation; never bypasses hazardous gates.")
+    monitor_parser = sub.add_parser('monitor')
+    monitor_parser.add_argument('--device', required=True)
+    monitor_parser.add_argument('--duration', type=float, default=10)
+    monitor_parser.add_argument('--output', required=True)
+    monitor_parser.add_argument('--authorization')
+    monitor_parser.add_argument('--json', action='store_true')
     evidence_parser = sub.add_parser("evidence")
     evidence_sub = evidence_parser.add_subparsers(dest="evidence_command", required=True)
     run_parser = evidence_sub.add_parser("run")
     run_parser.add_argument("scenario")
     run_parser.add_argument("--device")
     run_parser.add_argument("--json", action="store_true")
+    run_parser.add_argument("--authorization")
     promote_parser = evidence_sub.add_parser("promote")
     promote_parser.add_argument("run_id")
     promote_parser.add_argument("--json", action="store_true")
@@ -306,15 +345,17 @@ def main() -> int:
         payload = doctor(args.platform)
     elif args.command == "inventory":
         payload = inventory()
+    elif args.command == 'monitor':
+        payload = monitor(args.device, args.duration, args.output, args.authorization)
     elif args.command == "verify":
         if args.target == "integration" and not args.scenario:
             raise SystemExit("verify integration requires --scenario")
         mapped = SCENARIO_PLATFORM.get(args.scenario, args.target) if args.target == "integration" else args.target
-        payload = verify(mapped, args.scenario, args.device)
+        payload = verify(mapped, args.scenario, args.device, args.authorization)
     elif args.evidence_command == "run":
         if args.scenario not in SCENARIO_PLATFORM:
             raise SystemExit(f"unknown evidence scenario: {args.scenario}")
-        payload = verify(SCENARIO_PLATFORM[args.scenario], args.scenario, args.device)
+        payload = verify(SCENARIO_PLATFORM[args.scenario], args.scenario, args.device, args.authorization)
         run_id, run_dir = stage_evidence(args.scenario, payload)
         payload["environment"]["staged_run_id"] = run_id
         payload["artifacts"].append({"path": str(run_dir.relative_to(ROOT)), "kind": "staged-evidence"})

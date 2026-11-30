@@ -29,10 +29,15 @@ unknown to the first dependent task and define the smallest just-in-time owner
 observation or measurement that resolves it. Use applicable manufacturer
 ratings for planning when their scope and conditions are preserved; require
 physical evidence only for the as-built fact the decision needs.
-Prefer named red/green/refactor TDD. Use a bounded retained spike only for a
+Check whether required capabilities belong to the selected/deployed application,
+not merely another implementation in the repository. Identify critical runtime
+smoke tests separately from host builds, particularly for dependency upgrades.
+Prefer named red/green/refactor TDD for isolated behavioral changes; do not
+require mechanical tests for prose or generated artifacts. Use a bounded retained spike only for a
 genuine unknown; never silently promote prototype code. Render diagrams,
-validate, perform the profile-specific Ready check, then mark Ready. Later material changes increment
-`plan_version` and append the change log.
+validate, perform the profile-specific Ready check, then mark Ready. Later material scope changes increment
+`plan_version`; update the current plan directly. Use Git for editorial history
+and preserve completed evidence unchanged.
 
 Select policy-version-2 `review_profile`: `focused` for tiny, `delivery` for
 normal single-subsystem work, `readiness-delivery` for cross-subsystem or

@@ -17,8 +17,12 @@ the nearest platform `AGENTS.md` before editing.
 - State the subsystem boundary, implementation pattern, engineering reason, and
   evidence level required by the claims.
 - Change status to In Progress and regenerate the backlog index.
-- Stop for explicit approval before any physical action named by the
-  human-agent contract. Do not broaden task authority.
+- Check scope assumptions and the relevant implementation milestone. Identify
+  deployed runtime before relying on device functionality; continue independent
+  host work while hardware facts remain unresolved.
+- Reuse existing authorization for ordinary in-scope steps under the human-agent
+  contract. Ask before hazardous operations or consequential scope/risk changes;
+  exact-device and physical preconditions remain separate requirements.
 
 ## Execute And Verify
 
@@ -54,7 +58,10 @@ the nearest platform `AGENTS.md` before editing.
 
 ## Finish
 
-Run fresh checks that prove each completion claim, inspect their full results,
+Run focused checks during implementation, then one coherent final validation
+pass that proves completion claims. Reuse valid results when their inputs have
+not changed; repeat only for relevant changes, failures or unresolved uncertainty.
+Inspect their full results,
 and review the acceptance criteria. Obtain and adjudicate any required delivery
 review while the story remains In Progress; apply at most one correction pass
 and rerun targeted checks. Change the story directly from In Progress to Done
@@ -73,6 +80,8 @@ Another review is allowed only for material safety drift, unresolved evidence
 conflict, or owner request. Re-run a safety challenger only after material
 safety drift or contradictory safety evidence.
 
-Use the meaningful-handoff template to distinguish implemented, verified,
+Keep the story front door current: scope, acceptance status, decisions and
+evidence links. Keep raw observations in evidence, not progress appendices.
+Use a proportionate handoff to distinguish implemented, verified,
 unverified, blocked, and remaining work; name the preserved boundary, evidence
 level, owner decisions or approvals, and next dependent action.

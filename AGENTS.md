@@ -18,34 +18,22 @@ cycles. The parent repository records integrated system snapshots and shared
 context; it does not replace the child repositories.
 
 ## Read First
-For system-level or cross-project work, start with:
-- `docs/README.md`
-- `docs/overview/project-summary.md`
-- `docs/overview/system-architecture.md`
-- `docs/overview/capability-roadmap.md`
-- `docs/overview/design-decisions.md`
-- `docs/backlog/README.md`
-- `docs/backlog/workflow.md`
-- `docs/operations/human-agent-working-contract.md`
-- `docs/operations/subagent-orchestration.md`
-- `docs/operations/agentic-development-workflow.md`
-- `docs/operations/agentic-toolchain.md`
-- `docs/interfaces/command-protocol.md`
-- `docs/interfaces/telemetry-protocol.md`
-- `docs/electrical/wiring-and-pinout.md`
-- `docs/verification/known-issues-and-open-questions.md`
-- `docs/reference/component-registry.yaml`
-- `docs/assets/components/README.md`
-- `docs/reference/component-documentation-contract.md`
-- `docs/reference/tool-registry.yaml`
-- `docs/verification/questions/US-002.yaml`
+Read `docs/overview/project-summary.md`, the relevant architecture sections in
+`docs/overview/system-architecture.md`, and
+`docs/operations/human-agent-working-contract.md`. Check Git state and the
+nearest platform `AGENTS.md`; retain this context rather than re-reading it
+unchanged each turn.
 
-The backlog, human-agent contract, and lightweight agentic development harness
-are active. Formal agent evaluation remains deferred until repeated failures
-justify it.
-
-For platform-specific work, also read the nearest `AGENTS.md` inside the target
-submodule.
+Load additional references only when the task depends on them:
+- Story work: story/plan, `docs/backlog/workflow.md`, applicable repository skill.
+- Device/tooling work: `docs/operations/agentic-toolchain.md` and owning platform docs.
+- Protocol changes: relevant `docs/interfaces/` contracts.
+- Physical work/purchases: component/tool registries, wiring, relevant questions
+  and existing evidence. Unknowns block only dependent actions.
+- Delegation/review: `docs/operations/subagent-orchestration.md`.
+- Component curation: component documentation contract and registry.
+Use `docs/README.md` as the map for other references. Repository capabilities
+are not proof of deployed firmware or installed wiring.
 
 ## Ownership Boundaries
 - Android owns operator UI, app state, and client transport lifecycle.
@@ -80,7 +68,9 @@ architecture docs are intentionally updated in the same change.
   result into `docs/`, the appropriate child repo docs, or code comments before
   committing.
 - Prefer `temp/` over ad hoc scratch files in the repo root or canonical docs
-  tree.
+  tree. Build directories are disposable: retain source/configuration identities,
+  commands, useful logs and image hashes, not copied build trees. Preserve
+  unrelated scratch; honor an explicit task-specific workspace preference.
 
 ## Agent Working Rules
 - Treat `docs/` as the source of truth for project-wide context.

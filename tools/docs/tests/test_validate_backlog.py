@@ -67,3 +67,44 @@ class BacklogValidationTests(unittest.TestCase):
  def test_diagram_pairs_exist(self):
   for src in v.BACKLOG.glob("**/diagrams/*.mmd"):self.assertTrue(src.with_suffix(".svg").is_file())
 if __name__=="__main__":unittest.main()
+
+class HistoricalDeliveryInputTests(unittest.TestCase):
+ def test_completed_snapshot_survives_unrelated_current_change(self):
+  from unittest.mock import patch
+  import hashlib
+  with tempfile.TemporaryDirectory() as td:
+   root=Path(td);review=root/'review.md';target=root/'implementation.txt';target.write_text('new content')
+   item={'path':'implementation.txt','sha256':hashlib.sha256(b'reviewed content').hexdigest()}
+   with patch.object(v,'ROOT',root),patch.object(v,'snapshot_bytes',return_value=b'reviewed content'):
+    errors=[];v.workspace_input(item,review,errors,snapshot='committed-review')
+    self.assertEqual([],errors)
+    errors=[];v.workspace_input(item,review,errors)
+    self.assertTrue(any('stale review input' in e for e in errors))
+ def test_tampered_snapshot_hash_is_rejected(self):
+  from unittest.mock import patch
+  with tempfile.TemporaryDirectory() as td:
+   root=Path(td)
+   with patch.object(v,'ROOT',root),patch.object(v,'snapshot_bytes',return_value=b'original'):
+    errors=[];v.workspace_input({'path':'source.txt','sha256':'0'*64},root/'review.md',errors,snapshot='commit')
+    self.assertTrue(any('stale committed review input' in e for e in errors))
+ def test_missing_historical_object_fails_closed(self):
+  from unittest.mock import patch
+  with tempfile.TemporaryDirectory() as td:
+   root=Path(td)
+   with patch.object(v,'ROOT',root),patch.object(v,'snapshot_bytes',side_effect=OSError('missing')):
+    errors=[];v.workspace_input({'path':'source.txt','sha256':'0'*64},root/'review.md',errors,snapshot='commit')
+    self.assertTrue(any('missing committed review input' in e for e in errors))
+
+class ReviewSnapshotSelectionTests(unittest.TestCase):
+ def test_modified_staged_and_untracked_reviews_stay_live(self):
+  from unittest.mock import patch
+  import subprocess
+  for status in [' M review.md\n','M  review.md\n','?? review.md\n']:
+   with patch.object(v.subprocess,'run',return_value=subprocess.CompletedProcess([],0,status,'')) as run:
+    self.assertEqual('',v.committed_review_snapshot(v.ROOT/'review.md'))
+    self.assertEqual(1,run.call_count)
+ def test_clean_review_selects_committed_snapshot(self):
+  from unittest.mock import patch
+  import subprocess
+  with patch.object(v.subprocess,'run',side_effect=[subprocess.CompletedProcess([],0,'',''),subprocess.CompletedProcess([],0,'abc123\n','')]):
+   self.assertEqual('abc123',v.committed_review_snapshot(v.ROOT/'review.md'))

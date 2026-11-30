@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Validate directory story dossiers and the generated backlog index block."""
 from __future__ import annotations
-import argparse,copy,hashlib,json,re,sys
+import argparse,copy,hashlib,json,re,sys,subprocess
 from pathlib import Path
 import jsonschema,yaml
 ROOT=Path(__file__).resolve().parents[2];BACKLOG=ROOT/"docs/backlog";ITEMS=BACKLOG/"items";INDEX=BACKLOG/"README.md"
@@ -31,10 +31,31 @@ def canonical_digest(meta,body,kind):
 def raw_sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 def basis_digest(inputs):
  return hashlib.sha256(json.dumps(sorted(inputs,key=lambda x:x["path"]),sort_keys=True,separators=(",",":")).encode()).hexdigest()
-def workspace_input(item,path,errors,canonical=None):
+def committed_review_snapshot(review_path):
+ """Use the committed review's delivery snapshot; uncommitted reviews stay live."""
+ rel=review_path.relative_to(ROOT).as_posix()
+ status=subprocess.run(["git","-C",str(ROOT),"status","--porcelain","--",rel],capture_output=True,text=True)
+ if status.returncode or status.stdout.strip():return ""
+ result=subprocess.run(["git","-C",str(ROOT),"log","-1","--format=%H","--",rel],capture_output=True,text=True)
+ return result.stdout.strip() if result.returncode==0 else ""
+def snapshot_bytes(revision,rel):
+ """Read parent files or the submodule revision pinned by that parent commit."""
+ parts=Path(rel).parts
+ entry=subprocess.check_output(["git","-C",str(ROOT),"ls-tree",revision,"--",parts[0]],stderr=subprocess.DEVNULL).decode()
+ if entry.startswith("160000 "):
+  child_sha=entry.split()[2]
+  return subprocess.check_output(["git","-C",str(ROOT/parts[0]),"show",child_sha+":"+Path(*parts[1:]).as_posix()],stderr=subprocess.DEVNULL)
+ return subprocess.check_output(["git","-C",str(ROOT),"show",revision+":"+rel],stderr=subprocess.DEVNULL)
+def workspace_input(item,path,errors,canonical=None,snapshot=None):
  rel=item.get("path","");target=(ROOT/rel).resolve()
  try:target.relative_to(ROOT.resolve())
  except ValueError:errors.append(f"{path.relative_to(ROOT)}: input escapes workspace: {rel}");return
+ if snapshot and canonical is None:
+  try:expected=hashlib.sha256(snapshot_bytes(snapshot,rel)).hexdigest()
+  except (subprocess.CalledProcessError,OSError):
+   errors.append(f"{path.relative_to(ROOT)}: missing committed review input {rel}");return
+  if item.get("sha256")!=expected:errors.append(f"{path.relative_to(ROOT)}: stale committed review input {rel}")
+  return
  if not target.is_file():errors.append(f"{path.relative_to(ROOT)}: missing review input {rel}");return
  expected=canonical if canonical is not None else raw_sha(target)
  if item.get("sha256")!=expected:errors.append(f"{path.relative_to(ROOT)}: stale review input {rel}")
@@ -53,11 +74,12 @@ def validate_review(path,expected_type,sid,story,story_body,plan,plan_body,error
  if expected_type!="safety-challenge" and m.get("reviewed_plan_version")!=plan.get("plan_version"):errors.append(f"{path.relative_to(ROOT)}: reviewed_plan_version is stale")
  if expected_type=="safety-challenge" and m.get("reviewed_safety_basis_version")!=plan.get("safety_basis_version"):errors.append(f"{path.relative_to(ROOT)}: safety basis version is stale")
  dd=canonical_digest(story,story_body,"definition");pd=canonical_digest(plan,plan_body,"plan")
+ snapshot=committed_review_snapshot(path) if story.get("status")=="done" and expected_type=="delivery" else None
  seen=set();kinds=[]
  for item in m.get("inputs",[]):
   rel=item.get("path");kinds.append(item.get("kind"))
   if rel in seen:errors.append(f"{path.relative_to(ROOT)}: duplicate review input {rel}")
-  seen.add(rel);canonical=dd if item.get("kind")=="definition" else pd if item.get("kind")=="plan" else None;workspace_input(item,path,errors,canonical)
+  seen.add(rel);canonical=dd if item.get("kind")=="definition" else pd if item.get("kind")=="plan" else None;workspace_input(item,path,errors,canonical,snapshot)
  if expected_type in {"readiness","delivery"}:
   expected_definition=(path.parent.parent/"README.md").relative_to(ROOT).as_posix();expected_plan=(path.parent.parent/"implementation-plan.md").relative_to(ROOT).as_posix()
   definitions=[i for i in m.get("inputs",[]) if i.get("kind")=="definition"];plans=[i for i in m.get("inputs",[]) if i.get("kind")=="plan"]

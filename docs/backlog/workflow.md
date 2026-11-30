@@ -168,8 +168,7 @@ the consequential gaps:
 11. Conclude `ready`, remain `draft`, split, block, or defer.
 
 Questions should be small, contextual, and decision-changing. Unknowns block
-only dependent decisions. Use the consequential-decision and meaningful-handoff
-templates in the [human-agent working contract](../operations/human-agent-working-contract.md).
+only dependent decisions. Use the proportionate decision and handoff rules in the [human-agent working contract](../operations/human-agent-working-contract.md).
 Investigate discoverable facts before asking. Explain why the decision matters,
 the evidence found, viable consequences, and the recommendation before invoking
 a compact question interaction. Persist each accepted answer in the owning
@@ -180,6 +179,15 @@ analysis reveals a material owner choice, `plan-story` pauses only the affected
 planning branch, records the pending decision, and resumes after the answer is
 captured. A story cannot be `ready` while a decision-critical owner question
 remains unresolved.
+
+## Current Story State
+
+Keep active definitions and plans focused on current scope, acceptance status,
+decisions and evidence links. Update them directly rather than accumulating
+chronological progress appendices or duplicate before/after prose. Git records
+ordinary editorial history; immutable physical observations remain append-only.
+Raise consequential scope mismatches when discovered, not only at closure.
+Retain failed observations without promoting them to passing evidence.
 
 ## Story Storage And Traceability
 

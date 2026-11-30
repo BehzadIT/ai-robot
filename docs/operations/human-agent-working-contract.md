@@ -45,6 +45,17 @@ Within the authority granted by a task, agents should independently:
 Unknowns block only their dependent decisions. Unrelated work should continue
 when it remains safe and within scope.
 
+At execution start, check scope, repository state, relevant milestone and the
+assumptions required by the next task. Identify the running application before
+relying on a device capability; independent host work need not wait for hardware.
+Separate repository implementation, observed runtime identity and exact flashed
+binary identity. Select a few critical external smoke tests for migrations.
+
+Use targeted searches and bounded text output. Inspect file types before reading
+unfamiliar files; keep credentials out of output. Inspect command exit results
+individually so a later successful command cannot mask an earlier failure.
+
+
 ## Root And Subagent Interaction
 
 The root orchestrator is the sole human-facing agent. It owns questions,
@@ -114,67 +125,20 @@ or when answering one independently would mislead. Ask safety, physical
 approval, destructive, and immediately blocking decisions separately. Pause
 only the work that depends on the answer.
 
-Before using a compact question interaction, explain the decision in friendly,
-plain language. Include only the relevant parts of this template:
+Explain consequential questions briefly: the discovered fact, why it affects the
+next action, viable choices and the recommendation. Do not ask discoverable
+questions or turn optional preferences into blocking approvals. Persist accepted
+scope/architecture/safety decisions in their owning artifact, updating current
+guidance directly rather than adding a chronological narrative.
 
-```text
-🧭 Situation
-What the agent is trying to decide and why it arose now.
+## Communication And Handoffs
 
-🔎 What I investigated
-The project facts, evidence, precedents, and remaining uncertainty.
-
-⚖️ Options and consequences
-Viable choices with their material advantages, disadvantages, risks, and
-effects on readiness or dependent work.
-
-💡 Recommendation
-The evidence-backed preferred option and why it best fits this project.
-
-❓ Owner input needed
-One complete question per decision. The compact question UI may shorten the
-options, but it must not introduce choices absent from this explanation.
-```
-
-After each accepted answer, update the artifact that owns the decision before
-continuing: the story definition during refinement, `implementation-plan.md`
-during planning, the plan/story/evidence record during execution, or the review
-record and routed artifact during review.
-
-## Meaningful Handoffs
-
-Every phase-ending handoff uses the relevant parts of this template:
-
-```text
-✅ Outcome
-The phase result and lifecycle/readiness state.
-
-📦 Coverage
-What the definition, plan, implementation, or review covers.
-
-🧭 Boundary
-The subsystem boundary preserved or intentionally changed.
-
-🔑 Decisions
-Material decisions made, including whether no owner decisions remain.
-
-🧪 Verification and evidence
-What was checked, at which evidence level, and the result.
-
-⚠️ Remaining uncertainty
-Unverified work, hardware facts, residual risks, blockers, or none.
-
-➡️ Next dependent action
-The next responsible phase, owner, approval, or concrete unblock action.
-```
-
-Use emoji as restrained navigation cues, not decoration. Optional domain cues
-are `⚡` electrical/power, `⚙️` motors/control, `🔩` mechanical, `🤖`
-AI/autonomy, and `💻` software. Durable artifacts remain professional Markdown
-and need not repeat conversational emoji.
-
-The evidence and adaptations behind this protocol are recorded in
-[human-agent interaction practices](human-agent-interaction-practices.md).
+Use short updates for meaningful findings, blockers or changes of direction.
+Continue independent authorized work after an update rather than merely
+proposing the next obvious diagnostic. A handoff states outcome, important
+changes, evidence level/results, remaining uncertainty and next dependent action.
+Use only the fields needed for this task; no fixed headings or repeated template
+are required. Explain embedded concepts only when they affect a decision.
 
 ## Task Treatment
 
@@ -195,6 +159,16 @@ what changed, what was verified, what was not run, remaining hardware
 uncertainty, and the next dependent action.
 
 ## Human Participation And Approval Boundaries
+
+The owner's implementation instruction covers ordinary steps necessary for that
+agreed goal, including routine device operations when the exact target and risk
+are established. Do not require a separate image approval or repeat an existing
+authorization for unchanged scope. Record reused authorization accurately as
+agent-reported existing user instruction, not a newly observed human confirmation.
+Authorization, device identity and physical setup are separate facts: revalidate
+only what changed. A new hazardous action or consequential change still needs
+explicit owner authorization; task approval never substitutes for missing safety
+preconditions or expands the execution environment's permissions.
 
 Owner participation or explicit approval is required before:
 

@@ -197,14 +197,17 @@ def passive_devices() -> list[dict[str, Any]]:
     devices: list[dict[str, Any]] = []
     seen_ports: set[str] = set()
     by_id = Path("/dev/serial/by-id")
-    if by_id.is_dir():
-        for link in sorted(by_id.iterdir()):
-            try:
-                target = str(link.resolve())
-            except OSError:
-                target = "unresolved"
-            seen_ports.add(target)
-            devices.append({"kind": "serial", "stable_id": link.name, "port": target, "source": "serial-by-id", "holders": port_holders(target)})
+    try:
+        links = sorted(by_id.iterdir()) if by_id.is_dir() else []
+    except PermissionError:
+        links = []
+    for link in links:
+        try:
+            target = str(link.resolve())
+        except OSError:
+            target = "unresolved"
+        seen_ports.add(target)
+        devices.append({"kind": "serial", "stable_id": link.name, "port": target, "source": "serial-by-id", "holders": port_holders(target)})
     for pattern in ("ttyACM*", "ttyUSB*"):
         for port in sorted(Path("/dev").glob(pattern)):
             if str(port) not in seen_ports:
@@ -223,6 +226,68 @@ def passive_devices() -> list[dict[str, Any]]:
             if candidate.is_dir() and candidate.name in {"RP2350", "RPI-RP2"}:
                 devices.append({"kind": "uf2", "stable_id": candidate.name, "mount": str(candidate), "source": "mount"})
     return devices
+
+
+def device_visibility(devices: list[dict[str, Any]]) -> dict[str, Any]:
+    """Describe this process's view, never infer physical absence from /dev alone."""
+    visible = {Path(d['port']).name for d in devices if d.get('kind') == 'serial'}
+    try:
+        kernel = {p.name for p in Path('/sys/class/tty').iterdir()
+                  if p.name.startswith(('ttyUSB', 'ttyACM'))}
+        hidden = sorted(kernel - visible)
+        return {'scope': 'current-process', 'status': 'limited' if hidden else 'observed',
+                'kernel_serial_nodes_not_visible': hidden,
+                'absence_is_physical_confirmation': False}
+    except (OSError, PermissionError):
+        return {'scope': 'current-process', 'status': 'unknown',
+                'absence_is_physical_confirmation': False}
+
+
+def resolve_device(alias: str, platform_name: str | None = None) -> dict[str, Any]:
+    config = load_local_config()
+    if alias not in config['device_aliases']:
+        raise ValueError(f'unknown device alias: {alias}')
+    declared = config['device_aliases'][alias]
+    kind = declared['kind']
+    if platform_name and kind not in ({'android', 'adb'} if platform_name == 'android' else {platform_name}):
+        raise ValueError('device alias platform does not match requested operation')
+    identity = declared.get('usb_serial') or declared.get('serial')
+    matches = [d for d in passive_devices()
+               if (d.get('kind') == 'serial' if kind in {'pico','esp32'} else d.get('kind') == 'adb')
+               and d.get('source') != 'transient-device-node'
+               and identity and (identity == str(d.get('stable_id', '')) or
+                   kind in {'pico', 'esp32'} and identity == str(d.get('stable_id', '')).split('-if', 1)[0].rsplit('_', 1)[-1])]
+    if len(matches) != 1:
+        raise ValueError(f'device alias {alias} resolved to {len(matches)} connected devices; expected exactly one stable identity')
+    return {'alias': alias, 'declared': declared, 'observed': matches[0]}
+
+
+def capture_serial(port: str, duration: float, output: Path, *, dtr: bool, rts: bool) -> dict[str, Any]:
+    """One bounded read; platform caller owns console-line settings and reset risk."""
+    import math
+    if not math.isfinite(duration) or not 0 < duration <= 300:
+        raise ValueError('capture duration must be finite and between 0 and 300 seconds')
+    if port_holders(port):
+        raise ValueError('serial port occupied; disconnect the monitor, not its editor')
+    import serial
+    stream = serial.Serial(port=None, baudrate=115200, timeout=min(.25, duration), exclusive=True)
+    stream.dtr, stream.rts, stream.port = dtr, rts, port
+    # Create output exclusively before opening hardware; no accidental log overwrite.
+    output = Path(output)
+    with output.open('xb') as destination:
+        try:
+            stream.open()
+            deadline = time.monotonic() + duration
+            size = 0
+            while time.monotonic() < deadline:
+                chunk = stream.read(4096)
+                destination.write(chunk)
+                size += len(chunk)
+        finally:
+            stream.close()
+    return {'path': str(output), 'sha256': sha256(output), 'bytes': size,
+            'baud': 115200, 'dtr': dtr, 'rts': rts,
+            'identity_claim': 'capture only; inspect application banner, not exact binary identity'}
 
 
 def port_holders(port: str) -> list[int]:
@@ -306,10 +371,14 @@ def resolve_gate(platform_name: str, scenario: str) -> tuple[int, str]:
     for entry in description.get("environment", {}).get("scenarios", []):
         if entry.get("id") == scenario:
             return int(entry.get("gate", 0)), entry.get("description", scenario)
-    return 0, scenario
+    raise ValueError(f"unknown scenario {scenario!r} for {platform_name}; refusing implicit Gate 0")
 
 
-def request_approval(gate: int, platform_name: str, scenario: str, device_alias: str | None, description: str) -> list[str]:
+def request_approval(gate: int, platform_name: str, scenario: str, device_alias: str | None, description: str, authorization: str | None = None) -> list[str]:
+    if authorization is not None:
+        if gate != 1 or not device_alias or not authorization.strip():
+            raise PermissionError("existing authorization is supported only for a resolved ordinary Gate 1 operation; hazardous gates require interactive confirmation")
+        return [f"agent-reported existing user authorization for {scenario} on {platform_name} target {device_alias} at {now()}: {redact(authorization.strip())}"]
     if gate == 0:
         return []
     if not sys.stdin.isatty():

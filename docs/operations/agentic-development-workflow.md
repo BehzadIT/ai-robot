@@ -43,8 +43,8 @@ persistent platform personas are not used:
 | `embedded-mentor` | Teach concise decision-relevant physical and real-time concepts and create useful Mermaid+ELK explanations |
 | `curate-component-documentation` | Create a compact component README from registered vendor sources with exact locators and uncertainty preserved |
 
-All lifecycle skills use the consequential-decision and meaningful-handoff
-templates in [the human-agent working contract](human-agent-working-contract.md).
+All lifecycle skills follow the proportionate decision and communication rules
+in [the human-agent working contract](human-agent-working-contract.md).
 They also use progressive qualification: hardware unknowns stay dormant until
 a current story decision depends on them, then the smallest useful owner
 observation or measurement is requested and reconciled into shared docs.
