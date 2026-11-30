@@ -151,6 +151,14 @@ Implementation requirements:
   - `/ws/stats` later for structured status
   - `/ws/control` later for Android operator-intent transport
 - Keep `/healthz` available.
+- Preserve the ESP-IDF 6 handshake fix: its HTTP server skips the ordinary URI
+  handler during WebSocket upgrade, so admission and client initialization use
+  pre/post-handshake callbacks. A successful HTTP 101 response alone is not a
+  passing connection test. Without Pico UART traffic, verify that two clients
+  each receive readiness text and JSON, `/healthz` reports two registered
+  clients, and disconnecting one leaves the other registered. Repeat these
+  checks when changing ESP-IDF or the WebSocket lifecycle code; see
+  [EV-2026-006](../verification/evidence/EV-2026-006/result.md).
 - Do not forward Android control commands to the Pico in this step.
 
 Success checks:
@@ -164,7 +172,13 @@ Create the first bounded gateway-to-control transport without operator motion
 commands.
 
 Implementation requirements:
+- The connected clean C++ target observed in
+  [EV-2026-005](../verification/evidence/EV-2026-005/result.md) has USB heartbeats
+  only. Assess reusable legacy/migrated UART code before adding this integration;
+  reflashing the existing skeleton alone cannot supply it.
 - Define a tiny UART frame for gateway heartbeat/status.
+- Reconcile framing with the existing Xbox snapshot transport rather than
+  introduce an incompatible parallel protocol without an explicit decision.
 - Include enough metadata for Pico-side freshness checks.
 - Core 0 receives ESP32 UART bytes, parses frames, validates CRC/schema/ranges,
   and publishes fixed-size DTOs into a bounded mailbox.
@@ -172,11 +186,15 @@ Implementation requirements:
   or adopts neutral state.
 - Bad frames must be rejected without disrupting the receive loop.
 - UART ingress/parsing must not run inside the core 1 control loop.
+- Add a bounded Pico-to-ESP32 log/status return path, retaining USB diagnostics;
+  expose receive/error/freshness counters to distinguish silence from bad frames.
 - Do not enable Android operator-intent forwarding or motor output yet.
 
 Success checks:
 - ESP32 sends test heartbeat frames to Pico.
 - Pico logs valid receive, invalid receive, and stale/missing input states.
+- Identifiable Pico-originated lines reach both WebSocket clients; USB-only
+  heartbeats and gateway readiness do not substitute for this end-to-end check.
 - No motor output is enabled.
 - Log flooding does not block UART heartbeat processing or core 1 ticks.
 
@@ -188,6 +206,10 @@ Implementation requirements:
 - Add the bounded operator-intent DTO to the ESP32-to-Pico UART frame.
 - Core 1 admits ESP32-routed operator intent into the clean command-admission
   boundary.
+- Integrate normalized Xbox snapshots into Pico-owned intent mapping. The
+  implementing story must define source ownership/takeover between Xbox and
+  Android/Linux control clients; multiple connections must not imply shared drive
+  authority.
 - Pico owns stale-command stop behavior.
 - Pico owns recover semantics.
 - Pico owns final motor permission, but actuator output remains disabled in
@@ -200,6 +222,9 @@ Success checks:
 - Fresh UART intent can update admitted drive targets in logs/status.
 - Missing or stale ESP32 input causes Pico-side neutral/stop state.
 - ESP32 reconnect does not resume motion without a fresh operator command.
+- With motor output disabled, qualify Xbox pairing/reconnect, advancing frame
+  counts during steady input, stale/disconnect handling, and source takeover;
+  preserve the existing repeated-state heartbeat contract.
 - No motor output is enabled.
 
 ## Step 7: Pico drivetrain logic and hardware-safe motor bring-up
@@ -232,6 +257,8 @@ Implementation requirements:
 - Keep Android reconnect behavior: reconnect must not auto-resume robot motion.
 - Add structured `/ws/stats` output for Android and Linux clients.
 - Include gateway health and Pico-reported control status when available.
+- Distinguish Linux log/status viewers from any client requesting control;
+  viewers may coexist without acquiring Pico command-source ownership.
 - Keep log and stats delivery best-effort and droppable under backpressure.
 - Keep command heartbeat and controller transport independent from log broadcast
   work.
