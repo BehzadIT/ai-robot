@@ -6,8 +6,7 @@ description: Capture or interactively refine an AI robot story into a decision-c
 
 Use the [workflow](../../../docs/backlog/workflow.md), definition
 [template](../../../docs/backlog/templates/story/README.md), and
-[checklist](references/refinement-checklist.md). Also read the consequential
-decision and meaningful handoff sections of the
+[checklist](references/refinement-checklist.md). Also read the Consequential Decisions And Questions and Communication And Handoffs sections of the
 [human-agent contract](../../../docs/operations/human-agent-working-contract.md).
 When independent research is context-heavy or separable, also follow the
 [subagent contract](../../../docs/operations/subagent-orchestration.md). The
@@ -28,8 +27,7 @@ ask the owner or decide product, ownership, safety, or acceptance boundaries.
 
 Number outcomes `AC-NNN`; identify evidence, physical gates, learning, and
 diagrams. Record activated physical questions with the story decision they
-serve; do not create an up-front inventory-clearance phase. Finish with the
-meaningful-handoff template specialized to summarize definition coverage,
+serve; do not create an up-front inventory-clearance phase. Finish with a proportionate handoff summarizing definition coverage,
 boundaries, decisions, remaining unknowns, and planning readiness. Leave the
 story Draft and hand a complete definition to `plan-story`, or explicitly
 remain Draft, split, Block, or Defer it.

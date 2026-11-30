@@ -1,11 +1,11 @@
 # Human-Agent Interaction Practices
 
-## Purpose And Review Window
+## Purpose And Source Basis
 
-This note records recent external practices adapted for consequential questions,
-planning decisions, approval boundaries, and lifecycle handoffs. Sources were
-reviewed on 2026-11-20. The review admitted material published or actively
-maintained since 2026-05-20 and favors primary project or vendor sources.
+This note identifies external practices informing consequential questions,
+planning decisions, authorization and proportional handoffs. The source table
+records inspection dates; the current project contract owns operational rules.
+Prefer primary project or vendor sources and load them only when relevant.
 
 The project contract remains authoritative. External practices inform it; they
 do not import another project's lifecycle or approval model wholesale.
@@ -35,9 +35,10 @@ do not import another project's lifecycle or approval model wholesale.
 - Completed historical stories are not rewritten when practices evolve. Future
   relevant stories may cite this note in their `references` metadata.
 
-## Re-Review Trigger
+## Maintaining This Guidance
 
 Revisit these adaptations after a repeated interaction failure, a material
 change to the Codex question interface, or a new project workflow revision.
-Record newer sources and their review dates rather than silently replacing the
-historical rationale.
+Update current guidance and source references directly rather than appending
+before/after rationale. Git preserves editorial history. Completed story records
+and immutable physical evidence remain unchanged.

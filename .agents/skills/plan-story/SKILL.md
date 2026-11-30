@@ -5,7 +5,7 @@ description: Turn a decision-complete AI robot story into a deterministic implem
 # Plan Story
 
 Read the story, [workflow](../../../docs/backlog/workflow.md), nearest `AGENTS.md`,
-the consequential decision and meaningful handoff sections of the
+the Consequential Decisions And Questions and Communication And Handoffs sections of the
 [human-agent contract](../../../docs/operations/human-agent-working-contract.md),
 and [planning checklist](references/planning-checklist.md). Inspect docs,
 code/tests, Git, and analogues. Record `reuse`, `extend`, `adapt`, `replace`, or
@@ -50,7 +50,7 @@ unrelated plan changes do not invalidate it. Freeze the
 binding review basis before delegation. The root adjudicates findings and may
 apply one correction pass without automatic re-review.
 
-Finish with the meaningful-handoff template specialized to summarize the
+Finish with a proportionate handoff summarizing the
 selected approach, task graph, acceptance coverage, test strategy, evidence
 levels, gates, residual uncertainty, and Ready decision. If no owner decision
 was needed or remains, say so without asking for acknowledgment.

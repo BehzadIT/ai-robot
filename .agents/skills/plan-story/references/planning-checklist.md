@@ -3,7 +3,8 @@
 Preserve ownership. Inspect docs, AGENTS, analogues, tests, and Git. Give every
 task dependencies, repositories, subsystems, AC mapping, test mode, evidence,
 doubles, and parallel safety. Reject cycles and uncovered criteria. Physical
-tasks require approval, safe setup, stop conditions, expected result, and
+tasks require scoped authority under the human-agent contract, safe setup,
+stop conditions, expected result, and
 append-only evidence. Ready means definition and plan passed the applicable
 profile check: a focused root check for `focused` and `delivery`, or independent
 readiness review for `readiness-delivery` and `safety`.

@@ -6,7 +6,7 @@ description: Review an AI robot story for readiness or review its implementation
 # Review Story
 
 Review against the story, [`docs/backlog/workflow.md`](../../../docs/backlog/workflow.md),
-system ownership boundaries, the consequential decision and meaningful handoff
+system ownership boundaries, the Consequential Decisions And Questions and Communication And Handoffs
 sections of the
 [human-agent contract](../../../docs/operations/human-agent-working-contract.md),
 the [subagent contract](../../../docs/operations/subagent-orchestration.md), and

@@ -6,7 +6,7 @@ description: Implement a Ready AI robot backlog story through code, documentatio
 # Execute Story
 
 Read the story, its `implementation-plan.md`, [`docs/backlog/workflow.md`](../../../docs/backlog/workflow.md),
-the consequential decision and meaningful handoff sections of the
+the Consequential Decisions And Questions and Communication And Handoffs sections of the
 [human-agent contract](../../../docs/operations/human-agent-working-contract.md),
 the [subagent contract](../../../docs/operations/subagent-orchestration.md), and
 the nearest platform `AGENTS.md` before editing.
