@@ -20,3 +20,8 @@ reason to lower the procedure standard.
   encoder-level qualification with explicit prerequisites.
 - [`US002-PROC-004`](US002-PROC-004-charger-display-identity.md): separately
   approved charger-display inspection with no battery connected.
+
+## US-006 procedures
+
+- [`US006-PROC-001`](US006-PROC-001-isolated-idf-migration.md): exact-device,
+  isolated ESP-IDF migration verification; no motor power or motion.

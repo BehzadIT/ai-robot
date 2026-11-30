@@ -1,0 +1,5 @@
+{
+  "robot_esp32_platform.bin": "ff9ad52e603e4a5d579bb35695610911c1838ff13a3ee1260fe9d3bffb5850ed",
+  "bootloader/bootloader.bin": "fee2b6bad53c9deeb28d430ebae089f3083c1be271896598591957c95ea34462",
+  "partition_table/partition-table.bin": "5295e8c42d6fb5f95e4e8a185932c6191d27cfc5078322475347e40e71af815a"
+}

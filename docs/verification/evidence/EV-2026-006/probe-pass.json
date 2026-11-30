@@ -1,0 +1,701 @@
+{
+  "host": "192.168.178.44",
+  "checks": [
+    {
+      "expected_clients": 2,
+      "health": {
+        "status": "ok",
+        "wifi_state": "online",
+        "ip": "192.168.178.44",
+        "ws_path": "/ws",
+        "ws_clients": 2,
+        "uart_seen_since_boot": false,
+        "uptime_ms": 4625,
+        "last_uart_line_age_ms": null,
+        "backlog_lines": 0,
+        "dropped_lines": 0,
+        "truncated_lines": 0,
+        "uart_fifo_overflows": 0,
+        "uart_buffer_full_events": 0,
+        "uart_frame_errors": 0,
+        "uart_parity_errors": 0,
+        "backlog_overwrites": 0
+      }
+    },
+    {
+      "expected_clients": 1,
+      "health": {
+        "status": "ok",
+        "wifi_state": "online",
+        "ip": "192.168.178.44",
+        "ws_path": "/ws",
+        "ws_clients": 1,
+        "uart_seen_since_boot": false,
+        "uptime_ms": 4674,
+        "last_uart_line_age_ms": null,
+        "backlog_lines": 0,
+        "dropped_lines": 0,
+        "truncated_lines": 0,
+        "uart_fifo_overflows": 0,
+        "uart_buffer_full_events": 0,
+        "uart_frame_errors": 0,
+        "uart_parity_errors": 0,
+        "backlog_overwrites": 0
+      }
+    },
+    {
+      "expected_clients": 2,
+      "health": {
+        "status": "ok",
+        "wifi_state": "online",
+        "ip": "192.168.178.44",
+        "ws_path": "/ws",
+        "ws_clients": 2,
+        "uart_seen_since_boot": false,
+        "uptime_ms": 4773,
+        "last_uart_line_age_ms": null,
+        "backlog_lines": 0,
+        "dropped_lines": 0,
+        "truncated_lines": 0,
+        "uart_fifo_overflows": 0,
+        "uart_buffer_full_events": 0,
+        "uart_frame_errors": 0,
+        "uart_parity_errors": 0,
+        "backlog_overwrites": 0
+      }
+    },
+    {
+      "expected_clients": 1,
+      "health": {
+        "status": "ok",
+        "wifi_state": "online",
+        "ip": "192.168.178.44",
+        "ws_path": "/ws",
+        "ws_clients": 1,
+        "uart_seen_since_boot": false,
+        "uptime_ms": 4844,
+        "last_uart_line_age_ms": null,
+        "backlog_lines": 0,
+        "dropped_lines": 0,
+        "truncated_lines": 0,
+        "uart_fifo_overflows": 0,
+        "uart_buffer_full_events": 0,
+        "uart_frame_errors": 0,
+        "uart_parity_errors": 0,
+        "backlog_overwrites": 0
+      }
+    },
+    {
+      "expected_clients": 0,
+      "health": {
+        "status": "ok",
+        "wifi_state": "online",
+        "ip": "192.168.178.44",
+        "ws_path": "/ws",
+        "ws_clients": 0,
+        "uart_seen_since_boot": false,
+        "uptime_ms": 4894,
+        "last_uart_line_age_ms": null,
+        "backlog_lines": 0,
+        "dropped_lines": 0,
+        "truncated_lines": 0,
+        "uart_fifo_overflows": 0,
+        "uart_buffer_full_events": 0,
+        "uart_frame_errors": 0,
+        "uart_parity_errors": 0,
+        "backlog_overwrites": 0
+      }
+    },
+    {
+      "expected_clients": 1,
+      "health": {
+        "status": "ok",
+        "wifi_state": "online",
+        "ip": "192.168.178.44",
+        "ws_path": "/ws",
+        "ws_clients": 1,
+        "uart_seen_since_boot": false,
+        "uptime_ms": 4972,
+        "last_uart_line_age_ms": null,
+        "backlog_lines": 0,
+        "dropped_lines": 0,
+        "truncated_lines": 0,
+        "uart_fifo_overflows": 0,
+        "uart_buffer_full_events": 0,
+        "uart_frame_errors": 0,
+        "uart_parity_errors": 0,
+        "backlog_overwrites": 0
+      }
+    },
+    {
+      "expected_clients": 0,
+      "health": {
+        "status": "ok",
+        "wifi_state": "online",
+        "ip": "192.168.178.44",
+        "ws_path": "/ws",
+        "ws_clients": 0,
+        "uart_seen_since_boot": false,
+        "uptime_ms": 5064,
+        "last_uart_line_age_ms": null,
+        "backlog_lines": 0,
+        "dropped_lines": 0,
+        "truncated_lines": 0,
+        "uart_fifo_overflows": 0,
+        "uart_buffer_full_events": 0,
+        "uart_frame_errors": 0,
+        "uart_parity_errors": 0,
+        "backlog_overwrites": 0
+      }
+    },
+    {
+      "expected_clients": 1,
+      "health": {
+        "status": "ok",
+        "wifi_state": "online",
+        "ip": "192.168.178.44",
+        "ws_path": "/ws",
+        "ws_clients": 1,
+        "uart_seen_since_boot": false,
+        "uptime_ms": 5172,
+        "last_uart_line_age_ms": null,
+        "backlog_lines": 0,
+        "dropped_lines": 0,
+        "truncated_lines": 0,
+        "uart_fifo_overflows": 0,
+        "uart_buffer_full_events": 0,
+        "uart_frame_errors": 0,
+        "uart_parity_errors": 0,
+        "backlog_overwrites": 0
+      }
+    },
+    {
+      "expected_clients": 0,
+      "health": {
+        "status": "ok",
+        "wifi_state": "online",
+        "ip": "192.168.178.44",
+        "ws_path": "/ws",
+        "ws_clients": 0,
+        "uart_seen_since_boot": false,
+        "uptime_ms": 5248,
+        "last_uart_line_age_ms": null,
+        "backlog_lines": 0,
+        "dropped_lines": 0,
+        "truncated_lines": 0,
+        "uart_fifo_overflows": 0,
+        "uart_buffer_full_events": 0,
+        "uart_frame_errors": 0,
+        "uart_parity_errors": 0,
+        "backlog_overwrites": 0
+      }
+    },
+    {
+      "expected_clients": 1,
+      "health": {
+        "status": "ok",
+        "wifi_state": "online",
+        "ip": "192.168.178.44",
+        "ws_path": "/ws",
+        "ws_clients": 1,
+        "uart_seen_since_boot": false,
+        "uptime_ms": 5340,
+        "last_uart_line_age_ms": null,
+        "backlog_lines": 0,
+        "dropped_lines": 0,
+        "truncated_lines": 0,
+        "uart_fifo_overflows": 0,
+        "uart_buffer_full_events": 0,
+        "uart_frame_errors": 0,
+        "uart_parity_errors": 0,
+        "backlog_overwrites": 0
+      }
+    },
+    {
+      "expected_clients": 0,
+      "health": {
+        "status": "ok",
+        "wifi_state": "online",
+        "ip": "192.168.178.44",
+        "ws_path": "/ws",
+        "ws_clients": 0,
+        "uart_seen_since_boot": false,
+        "uptime_ms": 5381,
+        "last_uart_line_age_ms": null,
+        "backlog_lines": 0,
+        "dropped_lines": 0,
+        "truncated_lines": 0,
+        "uart_fifo_overflows": 0,
+        "uart_buffer_full_events": 0,
+        "uart_frame_errors": 0,
+        "uart_parity_errors": 0,
+        "backlog_overwrites": 0
+      }
+    },
+    {
+      "expected_clients": 1,
+      "health": {
+        "status": "ok",
+        "wifi_state": "online",
+        "ip": "192.168.178.44",
+        "ws_path": "/ws",
+        "ws_clients": 1,
+        "uart_seen_since_boot": false,
+        "uptime_ms": 5479,
+        "last_uart_line_age_ms": null,
+        "backlog_lines": 0,
+        "dropped_lines": 0,
+        "truncated_lines": 0,
+        "uart_fifo_overflows": 0,
+        "uart_buffer_full_events": 0,
+        "uart_frame_errors": 0,
+        "uart_parity_errors": 0,
+        "backlog_overwrites": 0
+      }
+    },
+    {
+      "expected_clients": 0,
+      "health": {
+        "status": "ok",
+        "wifi_state": "online",
+        "ip": "192.168.178.44",
+        "ws_path": "/ws",
+        "ws_clients": 0,
+        "uart_seen_since_boot": false,
+        "uptime_ms": 5556,
+        "last_uart_line_age_ms": null,
+        "backlog_lines": 0,
+        "dropped_lines": 0,
+        "truncated_lines": 0,
+        "uart_fifo_overflows": 0,
+        "uart_buffer_full_events": 0,
+        "uart_frame_errors": 0,
+        "uart_parity_errors": 0,
+        "backlog_overwrites": 0
+      }
+    },
+    {
+      "expected_clients": 1,
+      "health": {
+        "status": "ok",
+        "wifi_state": "online",
+        "ip": "192.168.178.44",
+        "ws_path": "/ws",
+        "ws_clients": 1,
+        "uart_seen_since_boot": false,
+        "uptime_ms": 5644,
+        "last_uart_line_age_ms": null,
+        "backlog_lines": 0,
+        "dropped_lines": 0,
+        "truncated_lines": 0,
+        "uart_fifo_overflows": 0,
+        "uart_buffer_full_events": 0,
+        "uart_frame_errors": 0,
+        "uart_parity_errors": 0,
+        "backlog_overwrites": 0
+      }
+    },
+    {
+      "expected_clients": 0,
+      "health": {
+        "status": "ok",
+        "wifi_state": "online",
+        "ip": "192.168.178.44",
+        "ws_path": "/ws",
+        "ws_clients": 0,
+        "uart_seen_since_boot": false,
+        "uptime_ms": 5684,
+        "last_uart_line_age_ms": null,
+        "backlog_lines": 0,
+        "dropped_lines": 0,
+        "truncated_lines": 0,
+        "uart_fifo_overflows": 0,
+        "uart_buffer_full_events": 0,
+        "uart_frame_errors": 0,
+        "uart_parity_errors": 0,
+        "backlog_overwrites": 0
+      }
+    },
+    {
+      "expected_clients": 1,
+      "health": {
+        "status": "ok",
+        "wifi_state": "online",
+        "ip": "192.168.178.44",
+        "ws_path": "/ws",
+        "ws_clients": 1,
+        "uart_seen_since_boot": false,
+        "uptime_ms": 5776,
+        "last_uart_line_age_ms": null,
+        "backlog_lines": 0,
+        "dropped_lines": 0,
+        "truncated_lines": 0,
+        "uart_fifo_overflows": 0,
+        "uart_buffer_full_events": 0,
+        "uart_frame_errors": 0,
+        "uart_parity_errors": 0,
+        "backlog_overwrites": 0
+      }
+    },
+    {
+      "expected_clients": 0,
+      "health": {
+        "status": "ok",
+        "wifi_state": "online",
+        "ip": "192.168.178.44",
+        "ws_path": "/ws",
+        "ws_clients": 0,
+        "uart_seen_since_boot": false,
+        "uptime_ms": 5810,
+        "last_uart_line_age_ms": null,
+        "backlog_lines": 0,
+        "dropped_lines": 0,
+        "truncated_lines": 0,
+        "uart_fifo_overflows": 0,
+        "uart_buffer_full_events": 0,
+        "uart_frame_errors": 0,
+        "uart_parity_errors": 0,
+        "backlog_overwrites": 0
+      }
+    },
+    {
+      "expected_clients": 1,
+      "health": {
+        "status": "ok",
+        "wifi_state": "online",
+        "ip": "192.168.178.44",
+        "ws_path": "/ws",
+        "ws_clients": 1,
+        "uart_seen_since_boot": false,
+        "uptime_ms": 5893,
+        "last_uart_line_age_ms": null,
+        "backlog_lines": 0,
+        "dropped_lines": 0,
+        "truncated_lines": 0,
+        "uart_fifo_overflows": 0,
+        "uart_buffer_full_events": 0,
+        "uart_frame_errors": 0,
+        "uart_parity_errors": 0,
+        "backlog_overwrites": 0
+      }
+    },
+    {
+      "expected_clients": 0,
+      "health": {
+        "status": "ok",
+        "wifi_state": "online",
+        "ip": "192.168.178.44",
+        "ws_path": "/ws",
+        "ws_clients": 0,
+        "uart_seen_since_boot": false,
+        "uptime_ms": 5974,
+        "last_uart_line_age_ms": null,
+        "backlog_lines": 0,
+        "dropped_lines": 0,
+        "truncated_lines": 0,
+        "uart_fifo_overflows": 0,
+        "uart_buffer_full_events": 0,
+        "uart_frame_errors": 0,
+        "uart_parity_errors": 0,
+        "backlog_overwrites": 0
+      }
+    },
+    {
+      "expected_clients": 1,
+      "health": {
+        "status": "ok",
+        "wifi_state": "online",
+        "ip": "192.168.178.44",
+        "ws_path": "/ws",
+        "ws_clients": 1,
+        "uart_seen_since_boot": false,
+        "uptime_ms": 6058,
+        "last_uart_line_age_ms": null,
+        "backlog_lines": 0,
+        "dropped_lines": 0,
+        "truncated_lines": 0,
+        "uart_fifo_overflows": 0,
+        "uart_buffer_full_events": 0,
+        "uart_frame_errors": 0,
+        "uart_parity_errors": 0,
+        "backlog_overwrites": 0
+      }
+    },
+    {
+      "expected_clients": 0,
+      "health": {
+        "status": "ok",
+        "wifi_state": "online",
+        "ip": "192.168.178.44",
+        "ws_path": "/ws",
+        "ws_clients": 0,
+        "uart_seen_since_boot": false,
+        "uptime_ms": 6098,
+        "last_uart_line_age_ms": null,
+        "backlog_lines": 0,
+        "dropped_lines": 0,
+        "truncated_lines": 0,
+        "uart_fifo_overflows": 0,
+        "uart_buffer_full_events": 0,
+        "uart_frame_errors": 0,
+        "uart_parity_errors": 0,
+        "backlog_overwrites": 0
+      }
+    },
+    {
+      "expected_clients": 1,
+      "health": {
+        "status": "ok",
+        "wifi_state": "online",
+        "ip": "192.168.178.44",
+        "ws_path": "/ws",
+        "ws_clients": 1,
+        "uart_seen_since_boot": false,
+        "uptime_ms": 6199,
+        "last_uart_line_age_ms": null,
+        "backlog_lines": 0,
+        "dropped_lines": 0,
+        "truncated_lines": 0,
+        "uart_fifo_overflows": 0,
+        "uart_buffer_full_events": 0,
+        "uart_frame_errors": 0,
+        "uart_parity_errors": 0,
+        "backlog_overwrites": 0
+      }
+    },
+    {
+      "expected_clients": 0,
+      "health": {
+        "status": "ok",
+        "wifi_state": "online",
+        "ip": "192.168.178.44",
+        "ws_path": "/ws",
+        "ws_clients": 0,
+        "uart_seen_since_boot": false,
+        "uptime_ms": 6275,
+        "last_uart_line_age_ms": null,
+        "backlog_lines": 0,
+        "dropped_lines": 0,
+        "truncated_lines": 0,
+        "uart_fifo_overflows": 0,
+        "uart_buffer_full_events": 0,
+        "uart_frame_errors": 0,
+        "uart_parity_errors": 0,
+        "backlog_overwrites": 0
+      }
+    },
+    {
+      "expected_clients": 1,
+      "health": {
+        "status": "ok",
+        "wifi_state": "online",
+        "ip": "192.168.178.44",
+        "ws_path": "/ws",
+        "ws_clients": 1,
+        "uart_seen_since_boot": false,
+        "uptime_ms": 6364,
+        "last_uart_line_age_ms": null,
+        "backlog_lines": 0,
+        "dropped_lines": 0,
+        "truncated_lines": 0,
+        "uart_fifo_overflows": 0,
+        "uart_buffer_full_events": 0,
+        "uart_frame_errors": 0,
+        "uart_parity_errors": 0,
+        "backlog_overwrites": 0
+      }
+    },
+    {
+      "expected_clients": 0,
+      "health": {
+        "status": "ok",
+        "wifi_state": "online",
+        "ip": "192.168.178.44",
+        "ws_path": "/ws",
+        "ws_clients": 0,
+        "uart_seen_since_boot": false,
+        "uptime_ms": 6402,
+        "last_uart_line_age_ms": null,
+        "backlog_lines": 0,
+        "dropped_lines": 0,
+        "truncated_lines": 0,
+        "uart_fifo_overflows": 0,
+        "uart_buffer_full_events": 0,
+        "uart_frame_errors": 0,
+        "uart_parity_errors": 0,
+        "backlog_overwrites": 0
+      }
+    },
+    {
+      "expected_clients": 4,
+      "health": {
+        "status": "ok",
+        "wifi_state": "online",
+        "ip": "192.168.178.44",
+        "ws_path": "/ws",
+        "ws_clients": 4,
+        "uart_seen_since_boot": false,
+        "uptime_ms": 6662,
+        "last_uart_line_age_ms": null,
+        "backlog_lines": 0,
+        "dropped_lines": 0,
+        "truncated_lines": 0,
+        "uart_fifo_overflows": 0,
+        "uart_buffer_full_events": 0,
+        "uart_frame_errors": 0,
+        "uart_parity_errors": 0,
+        "backlog_overwrites": 0
+      }
+    },
+    {
+      "expected_clients": 4,
+      "health": {
+        "status": "ok",
+        "wifi_state": "online",
+        "ip": "192.168.178.44",
+        "ws_path": "/ws",
+        "ws_clients": 4,
+        "uart_seen_since_boot": false,
+        "uptime_ms": 6719,
+        "last_uart_line_age_ms": null,
+        "backlog_lines": 0,
+        "dropped_lines": 0,
+        "truncated_lines": 0,
+        "uart_fifo_overflows": 0,
+        "uart_buffer_full_events": 0,
+        "uart_frame_errors": 0,
+        "uart_parity_errors": 0,
+        "backlog_overwrites": 0
+      }
+    },
+    {
+      "expected_clients": 0,
+      "health": {
+        "status": "ok",
+        "wifi_state": "online",
+        "ip": "192.168.178.44",
+        "ws_path": "/ws",
+        "ws_clients": 0,
+        "uart_seen_since_boot": false,
+        "uptime_ms": 6983,
+        "last_uart_line_age_ms": null,
+        "backlog_lines": 0,
+        "dropped_lines": 0,
+        "truncated_lines": 0,
+        "uart_fifo_overflows": 0,
+        "uart_buffer_full_events": 0,
+        "uart_frame_errors": 0,
+        "uart_parity_errors": 0,
+        "backlog_overwrites": 0
+      }
+    }
+  ],
+  "readiness": [
+    [
+      "[bridge] ready ip=192.168.178.44 ws=ws://192.168.178.44/ws uart_seen=no uptime_ms=4531\n",
+      "{\"source\":\"esp32_platform\",\"type\":\"bridge_status\",\"state\":\"ready\",\"ip\":\"192.168.178.44\",\"ws_path\":\"/ws\",\"ws_clients\":0,\"uart_seen_since_boot\":false,\"uptime_ms\":4537}\n"
+    ],
+    [
+      "[bridge] ready ip=192.168.178.44 ws=ws://192.168.178.44/ws uart_seen=no uptime_ms=4564\n",
+      "{\"source\":\"esp32_platform\",\"type\":\"bridge_status\",\"state\":\"ready\",\"ip\":\"192.168.178.44\",\"ws_path\":\"/ws\",\"ws_clients\":1,\"uart_seen_since_boot\":false,\"uptime_ms\":4571}\n"
+    ],
+    [
+      "[bridge] ready ip=192.168.178.44 ws=ws://192.168.178.44/ws uart_seen=no uptime_ms=4740\n",
+      "{\"source\":\"esp32_platform\",\"type\":\"bridge_status\",\"state\":\"ready\",\"ip\":\"192.168.178.44\",\"ws_path\":\"/ws\",\"ws_clients\":1,\"uart_seen_since_boot\":false,\"uptime_ms\":4746}\n"
+    ],
+    [
+      "[bridge] ready ip=192.168.178.44 ws=ws://192.168.178.44/ws uart_seen=no uptime_ms=4939\n",
+      "{\"source\":\"esp32_platform\",\"type\":\"bridge_status\",\"state\":\"ready\",\"ip\":\"192.168.178.44\",\"ws_path\":\"/ws\",\"ws_clients\":0,\"uart_seen_since_boot\":false,\"uptime_ms\":4948}\n"
+    ],
+    [
+      "[bridge] ready ip=192.168.178.44 ws=ws://192.168.178.44/ws uart_seen=no uptime_ms=5149\n",
+      "{\"source\":\"esp32_platform\",\"type\":\"bridge_status\",\"state\":\"ready\",\"ip\":\"192.168.178.44\",\"ws_path\":\"/ws\",\"ws_clients\":0,\"uart_seen_since_boot\":false,\"uptime_ms\":5153}\n"
+    ],
+    [
+      "[bridge] ready ip=192.168.178.44 ws=ws://192.168.178.44/ws uart_seen=no uptime_ms=5279\n",
+      "{\"source\":\"esp32_platform\",\"type\":\"bridge_status\",\"state\":\"ready\",\"ip\":\"192.168.178.44\",\"ws_path\":\"/ws\",\"ws_clients\":0,\"uart_seen_since_boot\":false,\"uptime_ms\":5283}\n"
+    ],
+    [
+      "[bridge] ready ip=192.168.178.44 ws=ws://192.168.178.44/ws uart_seen=no uptime_ms=5447\n",
+      "{\"source\":\"esp32_platform\",\"type\":\"bridge_status\",\"state\":\"ready\",\"ip\":\"192.168.178.44\",\"ws_path\":\"/ws\",\"ws_clients\":0,\"uart_seen_since_boot\":false,\"uptime_ms\":5457}\n"
+    ],
+    [
+      "[bridge] ready ip=192.168.178.44 ws=ws://192.168.178.44/ws uart_seen=no uptime_ms=5585\n",
+      "{\"source\":\"esp32_platform\",\"type\":\"bridge_status\",\"state\":\"ready\",\"ip\":\"192.168.178.44\",\"ws_path\":\"/ws\",\"ws_clients\":0,\"uart_seen_since_boot\":false,\"uptime_ms\":5589}\n"
+    ],
+    [
+      "[bridge] ready ip=192.168.178.44 ws=ws://192.168.178.44/ws uart_seen=no uptime_ms=5752\n",
+      "{\"source\":\"esp32_platform\",\"type\":\"bridge_status\",\"state\":\"ready\",\"ip\":\"192.168.178.44\",\"ws_path\":\"/ws\",\"ws_clients\":0,\"uart_seen_since_boot\":false,\"uptime_ms\":5757}\n"
+    ],
+    [
+      "[bridge] ready ip=192.168.178.44 ws=ws://192.168.178.44/ws uart_seen=no uptime_ms=5862\n",
+      "{\"source\":\"esp32_platform\",\"type\":\"bridge_status\",\"state\":\"ready\",\"ip\":\"192.168.178.44\",\"ws_path\":\"/ws\",\"ws_clients\":0,\"uart_seen_since_boot\":false,\"uptime_ms\":5872}\n"
+    ],
+    [
+      "[bridge] ready ip=192.168.178.44 ws=ws://192.168.178.44/ws uart_seen=no uptime_ms=6003\n",
+      "{\"source\":\"esp32_platform\",\"type\":\"bridge_status\",\"state\":\"ready\",\"ip\":\"192.168.178.44\",\"ws_path\":\"/ws\",\"ws_clients\":0,\"uart_seen_since_boot\":false,\"uptime_ms\":6007}\n"
+    ],
+    [
+      "[bridge] ready ip=192.168.178.44 ws=ws://192.168.178.44/ws uart_seen=no uptime_ms=6173\n",
+      "{\"source\":\"esp32_platform\",\"type\":\"bridge_status\",\"state\":\"ready\",\"ip\":\"192.168.178.44\",\"ws_path\":\"/ws\",\"ws_clients\":0,\"uart_seen_since_boot\":false,\"uptime_ms\":6179}\n"
+    ],
+    [
+      "[bridge] ready ip=192.168.178.44 ws=ws://192.168.178.44/ws uart_seen=no uptime_ms=6304\n",
+      "{\"source\":\"esp32_platform\",\"type\":\"bridge_status\",\"state\":\"ready\",\"ip\":\"192.168.178.44\",\"ws_path\":\"/ws\",\"ws_clients\":0,\"uart_seen_since_boot\":false,\"uptime_ms\":6308}\n"
+    ],
+    [
+      "[bridge] ready ip=192.168.178.44 ws=ws://192.168.178.44/ws uart_seen=no uptime_ms=6471\n",
+      "{\"source\":\"esp32_platform\",\"type\":\"bridge_status\",\"state\":\"ready\",\"ip\":\"192.168.178.44\",\"ws_path\":\"/ws\",\"ws_clients\":0,\"uart_seen_since_boot\":false,\"uptime_ms\":6477}\n"
+    ],
+    [
+      "[bridge] ready ip=192.168.178.44 ws=ws://192.168.178.44/ws uart_seen=no uptime_ms=6501\n",
+      "{\"source\":\"esp32_platform\",\"type\":\"bridge_status\",\"state\":\"ready\",\"ip\":\"192.168.178.44\",\"ws_path\":\"/ws\",\"ws_clients\":1,\"uart_seen_since_boot\":false,\"uptime_ms\":6505}\n"
+    ],
+    [
+      "[bridge] ready ip=192.168.178.44 ws=ws://192.168.178.44/ws uart_seen=no uptime_ms=6572\n",
+      "{\"source\":\"esp32_platform\",\"type\":\"bridge_status\",\"state\":\"ready\",\"ip\":\"192.168.178.44\",\"ws_path\":\"/ws\",\"ws_clients\":2,\"uart_seen_since_boot\":false,\"uptime_ms\":6576}\n"
+    ],
+    [
+      "[bridge] ready ip=192.168.178.44 ws=ws://192.168.178.44/ws uart_seen=no uptime_ms=6598\n",
+      "{\"source\":\"esp32_platform\",\"type\":\"bridge_status\",\"state\":\"ready\",\"ip\":\"192.168.178.44\",\"ws_path\":\"/ws\",\"ws_clients\":3,\"uart_seen_since_boot\":false,\"uptime_ms\":6602}\n"
+    ]
+  ],
+  "outcome": "pass",
+  "scope": "Gateway lifecycle only; no application/control frames sent.",
+  "initial_health": {
+    "status": "ok",
+    "wifi_state": "online",
+    "ip": "192.168.178.44",
+    "ws_path": "/ws",
+    "ws_clients": 0,
+    "uart_seen_since_boot": false,
+    "uptime_ms": 4467,
+    "last_uart_line_age_ms": null,
+    "backlog_lines": 0,
+    "dropped_lines": 0,
+    "truncated_lines": 0,
+    "uart_fifo_overflows": 0,
+    "uart_buffer_full_events": 0,
+    "uart_frame_errors": 0,
+    "uart_parity_errors": 0,
+    "backlog_overwrites": 0
+  },
+  "final_health": {
+    "status": "ok",
+    "wifi_state": "online",
+    "ip": "192.168.178.44",
+    "ws_path": "/ws",
+    "ws_clients": 0,
+    "uart_seen_since_boot": false,
+    "uptime_ms": 7008,
+    "last_uart_line_age_ms": null,
+    "backlog_lines": 0,
+    "dropped_lines": 0,
+    "truncated_lines": 0,
+    "uart_fifo_overflows": 0,
+    "uart_buffer_full_events": 0,
+    "uart_frame_errors": 0,
+    "uart_parity_errors": 0,
+    "backlog_overwrites": 0
+  }
+}

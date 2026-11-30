@@ -52,10 +52,12 @@ Collect every conflict, missing fact, and unresolved assumption that future engi
 
 ### Current architecture versus target gateway architecture
 - Older subsystem notes described ESP32 as a passive telemetry bridge.
-- Current code shows the Pico itself exposing the live control WebSocket and HTTP endpoints.
+- Legacy Pico code implements control WebSocket/HTTP endpoints. The connected
+  Pico observed on 2026-11-30 instead runs the C++ USB-heartbeat skeleton and
+  exposes no UART/control integration.
 - New target split moves wireless gateway duties to the ESP32 while preserving
   Pico command admission, stale-input stop behavior, and motor authority.
-- Impact: future work must distinguish current Pico WebSocket control from the
+- Impact: future work must distinguish legacy Pico WebSocket control from the
   planned ESP32 WebSocket-to-Pico-UART gateway path. Do not assume command
   arbitration or safety decisions happen on the ESP32.
 
@@ -102,3 +104,18 @@ If a statement appears only in rough project notes and cannot be confirmed by co
 - Source file: [pololu-37d-encoder-spec-and-rpm-test-code.txt](../assets/reference/pololu-37d-encoder-spec-and-rpm-test-code.txt)
 - Manual/source file: [DALY smart active-balance BMS manual](../assets/components/power/daly-bms/vendor/daly-smart-active-balance-bms-manual-2024-11-15.pdf)
 - Manual/source file: [robot-project-complete-component-list.txt](../assets/reference/robot-project-complete-component-list.txt)
+
+## US-006 migration observations — 2026-11-30
+
+- IDF 6 skips the ordinary URI handler at WebSocket upgrade. The ESP32 now uses
+  pre/post-handshake callbacks and closes sockets it owns. Gateway lifecycle
+  checks pass in [EV-2026-006](evidence/EV-2026-006/result.md).
+- A first corrected-build probe timed out before subsequent probes passed.
+  Prior resets/timeouts and the flasher crystal estimate are not fully explained;
+  no long-duration or Wi-Fi outage/recovery qualification is claimed.
+- [EV-2026-005](evidence/EV-2026-005/result.md) confirms the Pico C++ skeleton's
+  healthy USB heartbeats. Missing UART traffic does not establish a wiring fault;
+  the current target deliberately has no UART integration.
+- The owner rescaled US-006 to completed migration/gateway work. Pico integration,
+  wider qualification and legacy SDK cleanup remain explicit
+  [deferred work](../backlog/items/US-006-migrate-esp32-platform-to-esp-idf-6-1-1/materials/deferred-work.md).

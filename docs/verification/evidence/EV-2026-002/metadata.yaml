@@ -1,0 +1,131 @@
+{
+  "schema_version": 2,
+  "id": "EV-2026-002",
+  "run_id": "RUN-20261130T184535Z-us006-flash",
+  "started_at": "2026-11-30T18:44:14.669524+00:00",
+  "finished_at": "2026-11-30T18:45:35.498310+00:00",
+  "operator": "Codex executing owner-authorized flash",
+  "observation_origin": [
+    "human",
+    "software",
+    "agent"
+  ],
+  "scenario": {
+    "id": "US006-flash-and-startup",
+    "version": 1
+  },
+  "verification_level": "device",
+  "physical_stage": "safe_bench",
+  "outcome": "pass",
+  "system_identity": {
+    "hardware_revision": null,
+    "harness_revision": null,
+    "repositories": [
+      {
+        "name": "esp32",
+        "sha": "42d8b754b53a8986867b52f36e95a47ddacd2d24",
+        "dirty": true
+      },
+      {
+        "name": "pico",
+        "sha": "073bad55b56ccb8b8507026bf3e8ad437e8c2807",
+        "dirty": false
+      }
+    ],
+    "configuration": "ESP-IDF 6.1.1; classic esp32; image hashes in images.json"
+  },
+  "tools": [],
+  "software_tools": [
+    {
+      "name": "esp-idf",
+      "version": "6.1.1"
+    },
+    {
+      "name": "esptool",
+      "version": "5.6.0"
+    }
+  ],
+  "commands": [
+    [
+      "python",
+      "-m",
+      "esptool",
+      "--chip",
+      "esp32",
+      "--port",
+      "/dev/serial/by-id/usb-Silicon_Labs_CP2102N_USB_to_UART_Bridge_Controller_fa1b9b06ce1aef1186e10c764909ffd0-if00-port0",
+      "--baud",
+      "460800",
+      "--before",
+      "default-reset",
+      "--after",
+      "hard-reset",
+      "write-flash",
+      "@flash_args"
+    ]
+  ],
+  "preconditions": [
+    "Owner confirmed traction/motor-driver power physically disconnected with only USB/logic power connected; human report, not electrical measurement.",
+    "Stable USB serial identity confirmed before flash; app, bootloader and partition hashes matched qualified host build."
+  ],
+  "approvals": [
+    "Owner: \"flash it\".",
+    "Owner answered \"yes\" to the physical isolation confirmation.",
+    "Owner requested removing separate image approval; no additional image-approval request was imposed."
+  ],
+  "measurements": [],
+  "checks": [
+    {
+      "id": "flash.hash-verification",
+      "outcome": "pass",
+      "expected_signal": "esptool exits zero and verifies all three writes",
+      "observed": "Exit zero; all three hashes verified; hard reset issued.",
+      "duration_ms": 0,
+      "failure_category": null,
+      "exit_code": 0
+    },
+    {
+      "id": "startup.sample",
+      "outcome": "pass",
+      "expected_signal": "App startup, controller UART, Bluetooth initialization and Wi-Fi readiness",
+      "observed": "Captured boot; app_main called; controller UART started; Bluetooth discovery enabled; station IP and Bridge ready logged. Single sample only.",
+      "duration_ms": 8000,
+      "failure_category": null
+    }
+  ],
+  "links": {
+    "backlog_ids": [
+      "US-006"
+    ],
+    "component_ids": [
+      "component-esp32-dev-board-01"
+    ],
+    "question_ids": [
+      "Q-US002-004"
+    ],
+    "decision_ids": []
+  },
+  "artifacts": [
+    {
+      "path": "flash.log",
+      "sha256": "f1d94a20f998a9c1e3781e252573be56798ff301a8245eae71bd04d2e6642697",
+      "kind": "log"
+    },
+    {
+      "path": "result.md",
+      "sha256": "da5d75483895133d849c4f3bf585c7bfee30fe06fb4f2cf70855baa36be81f37",
+      "kind": "record"
+    },
+    {
+      "path": "serial-after-flash.redacted.log",
+      "sha256": "b8cd2b91e75456082cf26f1bd6d96bd49493ccb07a785e77f764df13bee52acd",
+      "kind": "log"
+    },
+    {
+      "path": "images.json",
+      "sha256": "16fc0c78b8aacf5c8006ceb5b52d1eff236c8e1be32bae5d8cc5310a0436c76b",
+      "kind": "record"
+    }
+  ],
+  "safe_next_action": "Keep motor power isolated. Continue repeated boot/Wi-Fi, two-client/Pico UART and controller heartbeat qualification; preserve legacy SDK."
+}

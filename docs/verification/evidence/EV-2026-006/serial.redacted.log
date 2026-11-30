@@ -1,0 +1,247 @@
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6100
+load:0x40078000,len:15776
+ho 0 tail 12 room 4
+load:0x40080400,len:3944
+entry 0x4008063c
+I (29) boot: ESP-IDF v6.1.1 2nd stage bootloader
+I (29) boot: compile time Nov 30 2026 20:05:34
+I (30) boot: chip revision: v3.1
+I (30) boot.esp32: SPI Speed      : 40MHz
+I (34) boot.esp32: SPI Mode       : DIO
+I (38) boot.esp32: SPI Flash Size : 4MB
+I (41) boot: Partition Table:
+I (44) boot: ## Label            Usage          Type ST Offset   Length
+I (50) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (57) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (63) boot:  2 factory          factory app      00 00 00010000 00177000
+I (70) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=2fe74h (196212) map
+I (147) esp_image: segment 1: paddr=0003fe9c vaddr=3ffbdb60 size=0017ch (   380) load
+I (148) esp_image: segment 2: paddr=00040020 vaddr=400d0020 size=d5fd4h (876500) map
+I (464) esp_image: segment 3: paddr=00115ffc vaddr=3ffbdcdc size=06274h ( 25204) load
+I (474) esp_image: segment 4: paddr=0011c278 vaddr=40080000 size=1abdch (109532) load
+I (519) esp_image: segment 5: paddr=00136e5c vaddr=50000000 size=00028h (    40) load
+I (533) boot: Loaded app from partition at offset 0x10000
+I (539) cpu_start: Multicore app
+I (547) cpu_start: GPIO 3 and 1 are used as console UART I/O pins
+I (548) cpu_start: Pro cpu start user code
+I (548) cpu_start: cpu freq: 160000000 Hz
+I (550) app_init: Application information:
+I (553) app_init: Project name:     robot_esp32_platform
+I (558) app_init: App version:      42d8b75-dirty
+I (563) app_init: Compile time:     Nov 30 2026 20:05:25
+I (568) app_init: ELF file SHA256:  720659337...
+I (572) app_init: ESP-IDF:          v6.1.1
+I (576) efuse_init: Min chip rev:     v0.0
+I (580) efuse_init: Max chip rev:     v3.99 
+I (584) efuse_init: Chip rev:         v3.1
+I (588) heap_init: Initializing. RAM available for dynamic allocation:
+I (594) heap_init: At 3FFAFF10 len 000000F0 (0 KiB): DRAM
+I (599) heap_init: At 3FFB6388 len 00001C78 (7 KiB): DRAM
+I (604) heap_init: At 3FFB9A20 len 00004108 (16 KiB): DRAM
+I (609) heap_init: At 3FFDB728 len 000048D8 (18 KiB): DRAM
+I (615) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+I (620) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+I (625) heap_init: At 4009ABDC len 00005424 (21 KiB): IRAM
+I (632) spi_flash: detected chip: generic
+I (634) spi_flash: flash io: dio
+I (638) coexist: coex firmware version: eec362d
+I (642) main_task: Started on CPU0
+I (642) main_task: Calling app_main()
+I (642) PLATFORM_RT: Starting robot ESP32 platform runtime
+I (652) PLATFORM_RT: Bluepad32 commit=e9b755faabc240585da42e6d26164bb2cdd064d3 btstack commit=5d4d8cc7b1d35a90bbd6d5ffd2d3050b2bfc861c
+I (702) wifi:wifi driver task: 3ffe3498, prio:23, stack:6656, core=0
+I (712) wifi:wifi firmware version: 5bb751d
+I (712) wifi:wifi certification version: v7.0
+I (712) wifi:config NVS flash: enabled
+I (712) wifi:config nano formatting: disabled
+I (722) wifi:Init data frame dynamic rx buffer num: 32
+I (722) wifi:Init static rx mgmt buffer num: 5
+I (722) wifi:Init management short buffer num: 32
+I (732) wifi:Init dynamic tx buffer num: 32
+I (732) wifi:Init static rx buffer size: 1600
+I (742) wifi:Init static rx buffer num: 10
+I (742) wifi:Init dynamic rx buffer num: 32
+I (752) wifi_init: rx ba win: 6
+I (752) wifi_init: accept mbox: 6
+I (752) wifi_init: tcpip mbox: 32
+I (752) wifi_init: udp mbox: 6
+I (762) wifi_init: tcp mbox: 6
+I (762) wifi_init: tcp tx win: 5760
+I (762) wifi_init: tcp rx win: 5760
+I (772) wifi_init: tcp mss: 1440
+[network configuration line omitted]
+I (782) phy_init: phy_version 4863,a3a4459,Oct 28 2025,14:30:06
+I (862) wifi:mode : sta (90:15:06:94:41:ec)
+I (862) wifi:enable tsf
+I (872) wifi:Set ps type: 0, coexist: 0
+
+I (872) BRIDGE_NET: Wi-Fi started, connecting...
+I (872) uart: queue free spaces: 20
+I (872) TELEMETRY: Telemetry bridge started
+I (882) �]�I (892) uart: queue free spaces: 10
+Bluepad32 (C) 2016-2025 Ricardo Quesada and contributors.
+Version: v4.2.0
+BTstack: Copyright (C) 2017 BlueKitchen GmbH.
+Version: v1.6.2
+Platform: robot-esp32-platform
+I (902) CTRL_GATEWAY: custom platform init
+I (902) wifi:state: auth -> assoc (0x0)
+Max connected gamepads: 1
+BR/EDR support: enabled
+BLE support: enabled
+Device ID SDP service record size: 64
+Gap security level: 2
+Periodic Inquiry: max=5, min=4, len=3
+I (912) wifi:state: assoc -> run (0x10)
+I (922) BTDM_INIT: BT controller compile version [919c7f4]
+I (942) BTDM_INIT: Bluetooth MAC: 90:15:06:94:41:ee
+[network configuration line omitted]
+I (962) wifi:security: WPA2-PSK, phy: bgn, rssi: -43, cipher(pairwise:CCMP, group:CCMP), pmf:0
+I (962) wifi:pm start, type: 0
+
+I (972) wifi:dp: 1, bi: 102400, li: 3, scale listen interval from 307200 us to 307200 us
+I (972) BRIDGE_NET: Wi-Fi connected, waiting for IP...
+I (982) wifi:Coexist!!! Wi-Fi station would only keep waked when available
+
+I (1022) wifi:<ba-add>idx:0 (ifx:0, 24:99:00:62:af:21), tid:0, ssn:0, winSize:64
+I (1042) wifi:AP's beacon interval = 102400 us, DTIM period = 1
+Bluetooth Allowlist: Disabled
+I (1492) CTRL_TX: controller UART started uart=1 tx=25 rx=26 baud=115200
+BTstack up and running at 90:15:06:94:41:EE
+HCI not ready, cannot send packet, will again try later. Current state idx=1
+I (1522) CTRL_GATEWAY: bluetooth init complete; enabling discovery
+BR/EDR scan -> 1
+BLE scan -> 1
+I (1522) CTRL_GATEWAY: bluetooth enabled=1
+Deleting stored BR/EDR link keys:
+.
+Deleting stored BLE link keys:
+.
+I (2062) esp_netif_handlers: sta ip: <network-address>, mask: <network-address>, gw: <network-address>
+I (2062) BRIDGE_NET: Bridge ready ip=<network-address> ws=ws://<network-address>/ws
+I (5072) wifi:<ba-add>idx:1 (ifx:0, 24:99:00:62:af:21), tid:6, ssn:2, winSize:64
+I (5142) BRIDGE_NET: WS client disconnected fd=57
+I (5162) BRIDGE_NET: WS connect send fd=57 label=ready_text err=ESP_OK
+I (5162) BRIDGE_NET: WS connect send fd=57 label=ready_json err=ESP_OK
+I (5162) BRIDGE_NET: WS client connected fd=57
+I (5192) BRIDGE_NET: WS connect send fd=58 label=ready_text err=ESP_OK
+I (5202) BRIDGE_NET: WS connect send fd=58 label=ready_json err=ESP_OK
+I (5202) BRIDGE_NET: WS client connected fd=58
+I (5272) BRIDGE_NET: WS client disconnected fd=59
+W (5282) httpd_ws: httpd_ws_get_frame_type: Failed to read header byte (socket FD invalid), closing socket now
+I (5292) BRIDGE_NET: WS client disconnected fd=57
+I (5342) BRIDGE_NET: WS client disconnected fd=59
+I (5372) BRIDGE_NET: WS connect send fd=57 label=ready_text err=ESP_OK
+I (5372) BRIDGE_NET: WS connect send fd=57 label=ready_json err=ESP_OK
+I (5382) BRIDGE_NET: WS client connected fd=57
+W (5452) httpd_ws: httpd_ws_get_frame_type: Failed to read header byte (socket FD invalid), closing socket now
+I (5452) BRIDGE_NET: WS client disconnected fd=59
+I (5462) BRIDGE_NET: WS client disconnected fd=58
+I (5502) BRIDGE_NET: WS client disconnected fd=58
+W (5502) httpd_ws: httpd_ws_get_frame_type: Failed to read header byte (socket FD invalid), closing socket now
+I (5512) BRIDGE_NET: WS client disconnected fd=57
+I (5552) BRIDGE_NET: WS client disconnected fd=58
+I (5572) BRIDGE_NET: WS connect send fd=57 label=ready_text err=ESP_OK
+I (5572) BRIDGE_NET: WS connect send fd=57 label=ready_json err=ESP_OK
+I (5582) BRIDGE_NET: WS client connected fd=57
+W (5672) httpd_ws: httpd_ws_get_frame_type: Failed to read header byte (socket FD invalid), closing socket now
+I (5672) BRIDGE_NET: WS client disconnected fd=58
+I (5682) BRIDGE_NET: WS client disconnected fd=57
+I (5702) BRIDGE_NET: WS client disconnected fd=57
+I (5772) BRIDGE_NET: WS connect send fd=57 label=ready_text err=ESP_OK
+I (5782) BRIDGE_NET: WS connect send fd=57 label=ready_json err=ESP_OK
+I (5782) BRIDGE_NET: WS client connected fd=57
+I (5852) BRIDGE_NET: WS client disconnected fd=58
+W (5852) httpd_ws: httpd_ws_get_frame_type: Failed to read header byte (socket FD invalid), closing socket now
+I (5862) BRIDGE_NET: WS client disconnected fd=57
+I (5892) BRIDGE_NET: WS client disconnected fd=57
+I (5902) BRIDGE_NET: WS connect send fd=57 label=ready_text err=ESP_OK
+I (5912) BRIDGE_NET: WS connect send fd=57 label=ready_json err=ESP_OK
+I (5912) BRIDGE_NET: WS client connected fd=57
+W (5982) httpd_ws: httpd_ws_get_frame_type: Failed to read header byte (socket FD invalid), closing socket now
+I (5982) BRIDGE_NET: WS client disconnected fd=58
+I (5992) BRIDGE_NET: WS client disconnected fd=57
+I (6052) BRIDGE_NET: WS client disconnected fd=57
+I (6082) BRIDGE_NET: WS connect send fd=57 label=ready_text err=ESP_OK
+I (6082) BRIDGE_NET: WS connect send fd=57 label=ready_json err=ESP_OK
+I (6082) BRIDGE_NET: WS client connected fd=57
+W (6162) httpd_ws: httpd_ws_get_frame_type: Failed to read header byte (socket FD invalid), closing socket now
+I (6162) BRIDGE_NET: WS client disconnected fd=58
+I (6172) BRIDGE_NET: WS client disconnected fd=57
+I (6192) BRIDGE_NET: WS client disconnected fd=57
+I (6212) BRIDGE_NET: WS connect send fd=57 label=ready_text err=ESP_OK
+I (6212) BRIDGE_NET: WS connect send fd=57 label=ready_json err=ESP_OK
+I (6222) BRIDGE_NET: WS client connected fd=57
+W (6282) httpd_ws: httpd_ws_get_frame_type: Failed to read header byte (socket FD invalid), closing socket now
+I (6292) BRIDGE_NET: WS client disconnected fd=58
+I (6302) BRIDGE_NET: WS client disconnected fd=57
+I (6362) BRIDGE_NET: WS client disconnected fd=57
+I (6382) BRIDGE_NET: WS connect send fd=57 label=ready_text err=ESP_OK
+I (6382) BRIDGE_NET: WS connect send fd=57 label=ready_json err=ESP_OK
+I (6382) BRIDGE_NET: WS client connected fd=57
+W (6412) httpd_ws: httpd_ws_get_frame_type: Failed to read header byte (socket FD invalid), closing socket now
+I (6422) BRIDGE_NET: WS client disconnected fd=58
+I (6432) BRIDGE_NET: WS client disconnected fd=57
+I (6472) BRIDGE_NET: WS client disconnected fd=57
+I (6492) BRIDGE_NET: WS connect send fd=57 label=ready_text err=ESP_OK
+I (6502) BRIDGE_NET: WS connect send fd=57 label=ready_json err=ESP_OK
+I (6502) BRIDGE_NET: WS client connected fd=57
+W (6572) httpd_ws: httpd_ws_get_frame_type: Failed to read header byte (socket FD invalid), closing socket now
+I (6572) BRIDGE_NET: WS client disconnected fd=58
+I (6592) BRIDGE_NET: WS client disconnected fd=57
+I (6612) BRIDGE_NET: WS client disconnected fd=57
+I (6632) BRIDGE_NET: WS connect send fd=57 label=ready_text err=ESP_OK
+I (6632) BRIDGE_NET: WS connect send fd=57 label=ready_json err=ESP_OK
+I (6632) BRIDGE_NET: WS client connected fd=57
+W (6702) httpd_ws: httpd_ws_get_frame_type: Failed to read header byte (socket FD invalid), closing socket now
+I (6702) BRIDGE_NET: WS client disconnected fd=58
+I (6712) BRIDGE_NET: WS client disconnected fd=57
+I (6782) BRIDGE_NET: WS client disconnected fd=57
+I (6802) BRIDGE_NET: WS connect send fd=57 label=ready_text err=ESP_OK
+I (6802) BRIDGE_NET: WS connect send fd=57 label=ready_json err=ESP_OK
+I (6812) BRIDGE_NET: WS client connected fd=57
+W (6872) httpd_ws: httpd_ws_get_frame_type: Failed to read header byte (socket FD invalid), closing socket now
+I (6882) BRIDGE_NET: WS client disconnected fd=58
+I (6892) BRIDGE_NET: WS client disconnected fd=57
+I (6912) BRIDGE_NET: WS client disconnected fd=57
+I (6932) BRIDGE_NET: WS connect send fd=57 label=ready_text err=ESP_OK
+I (6942) BRIDGE_NET: WS connect send fd=57 label=ready_json err=ESP_OK
+I (6942) BRIDGE_NET: WS client connected fd=57
+I (7002) BRIDGE_NET: WS client disconnected fd=58
+W (7012) httpd_ws: httpd_ws_get_frame_type: Failed to read header byte (socket FD invalid), closing socket now
+I (7022) BRIDGE_NET: WS client disconnected fd=57
+I (7082) BRIDGE_NET: WS client disconnected fd=58
+I (7102) BRIDGE_NET: WS connect send fd=57 label=ready_text err=ESP_OK
+I (7102) BRIDGE_NET: WS connect send fd=57 label=ready_json err=ESP_OK
+I (7102) BRIDGE_NET: WS client connected fd=57
+I (7132) BRIDGE_NET: WS connect send fd=58 label=ready_text err=ESP_OK
+I (7132) BRIDGE_NET: WS connect send fd=58 label=ready_json err=ESP_OK
+I (7132) BRIDGE_NET: WS client connected fd=58
+I (7202) BRIDGE_NET: WS connect send fd=59 label=ready_text err=ESP_OK
+I (7202) BRIDGE_NET: WS connect send fd=59 label=ready_json err=ESP_OK
+I (7202) BRIDGE_NET: WS client connected fd=59
+I (7222) BRIDGE_NET: WS connect send fd=60 label=ready_text err=ESP_OK
+I (7232) BRIDGE_NET: WS connect send fd=60 label=ready_json err=ESP_OK
+I (7232) BRIDGE_NET: WS client connected fd=60
+I (7302) BRIDGE_NET: WS client disconnected fd=61
+W (7322) httpd_uri: httpd_uri: ws_pre_handshake_cb failed
+I (7332) BRIDGE_NET: WS client disconnected fd=61
+W (7402) httpd_ws: httpd_ws_get_frame_type: Failed to read header byte (socket FD invalid), closing socket now
+W (7402) httpd_ws: httpd_ws_get_frame_type: Failed to read header byte (socket FD invalid), closing socket now
+W (7412) httpd_ws: httpd_ws_get_frame_type: Failed to read header byte (socket FD invalid), closing socket now
+W (7412) httpd_ws: httpd_ws_get_frame_type: Failed to read header byte (socket FD invalid), closing socket now
+I (7422) BRIDGE_NET: WS client disconnected fd=61
+I (7442) BRIDGE_NET: WS client disconnected fd=57
+I (7452) BRIDGE_NET: WS client disconnected fd=58
+W (7462) httpd: httpd_queue_work: ctrl socket queue full, work not queued
+I (7472) BRIDGE_NET: WS client disconnected fd=59
+I (7472) BRIDGE_NET: WS client disconnected fd=60
+I (7492) BRIDGE_NET: WS client disconnected fd=57
+I (7622) BRIDGE_NET: WS client disconnected fd=57
+I (7642) BRIDGE_NET: WS client disconnected fd=57

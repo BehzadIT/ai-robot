@@ -4,8 +4,9 @@
 This documentation set is the canonical working reference for the DIY tracked robot project spanning mechanics, power, firmware, telemetry, and operator control.
 
 ## Current status
-- `Implemented`: Raspberry Pi Pico 2 W firmware in MicroPython drives the robot, exposes control endpoints, and emits logs.
-- `Implemented`: ESP32 firmware relays Pico UART logs over Wi-Fi via WebSocket.
+- `Observed 2026-11-30`: the connected Pico runs the C++ `robot_pico_control_no_wifi` skeleton with USB service/control heartbeats; UART integration and drivetrain behavior are not implemented in that target.
+- `Legacy implementation`: MicroPython motor control, control endpoints and UART logging remain in the repository; they are not the application observed on the connected Pico.
+- `Verified 2026-11-30`: ESP32 builds/runs with ESP-IDF 6.1.1 and passes WebSocket readiness, multiple-client, reconnect and capacity checks. Pico UART forwarding remains implemented in ESP32 code but is not end-to-end qualified with the connected skeleton.
 - `Implemented`: Android app sends drive and stop commands over WebSocket.
 - `Planned`: next clean-start C++ architecture moves robot wireless gateway
   duties to the ESP32 and keeps Pico Wi-Fi/CYW43 out of the reliable control
@@ -22,7 +23,7 @@ This documentation set is the canonical working reference for the DIY tracked ro
 - Which unknowns still block deeper engineering work.
 
 ## Project snapshot
-The robot is a tracked crawler platform with the Pico as the real-time controller. The Pico owns motors, encoder feedback, drive behavior, command admission, stale-input stop behavior, and safety authority. The current Pico firmware still exposes the live control API, but the target clean-start architecture moves robot wireless endpoints to the ESP32 gateway. The Android app is an operator client, not an autonomy layer.
+The robot is a tracked crawler platform with the Pico as the real-time controller. The Pico owns motors, encoder feedback, drive behavior, command admission, stale-input stop behavior, and safety authority. The legacy Pico application implements the control API. The connected clean-start C++ skeleton currently exposes USB diagnostics only; its future UART/control integration moves wireless endpoints to the ESP32 gateway. The Android app is an operator client, not an autonomy layer.
 
 The ESP32 firmware code now lives in the broader `robot-esp32-platform` repo. That repo identity is intentionally wider than the original telemetry bridge because ESP32 is the target owner for Wi-Fi/WebSocket gateway duties, controller transport, diagnostics, and best-effort logs/stats while preserving Pico control authority.
 
@@ -51,3 +52,9 @@ exploratory direction are maintained separately in
 - System architecture: `system-architecture.md`
 - Capability roadmap: `capability-roadmap.md`
 - Known issues: `../verification/known-issues-and-open-questions.md`
+
+## Observed snapshot evidence
+
+See [EV-2026-005](../verification/evidence/EV-2026-005/result.md) for connected
+Pico runtime identity and [EV-2026-006](../verification/evidence/EV-2026-006/result.md)
+for ESP32 gateway qualification and its limits.

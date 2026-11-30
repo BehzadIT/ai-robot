@@ -1,0 +1,92 @@
+{
+  "approvals": [],
+  "artifacts": [],
+  "checks": [
+    {
+      "command": null,
+      "duration_ms": 0,
+      "exit_code": null,
+      "expected_signal": "passive device enumeration",
+      "failure_category": null,
+      "id": "inventory.passive",
+      "observed": "observed 2 dynamic device(s)",
+      "outcome": "pass"
+    },
+    {
+      "command": null,
+      "duration_ms": 0,
+      "exit_code": null,
+      "expected_signal": "valid optional local configuration",
+      "failure_category": null,
+      "id": "inventory.config",
+      "observed": "0 alias(es) configured",
+      "outcome": "pass"
+    }
+  ],
+  "command": "inventory",
+  "devices": [
+    {
+      "holders": [],
+      "kind": "serial",
+      "port": "/dev/ttyACM0",
+      "source": "serial-by-id",
+      "stable_id": "usb-Raspberry_Pi_Pico_B88903E69DE70868-if00"
+    },
+    {
+      "holders": [
+        39164
+      ],
+      "kind": "serial",
+      "port": "/dev/ttyUSB0",
+      "source": "serial-by-id",
+      "stable_id": "usb-Silicon_Labs_CP2102N_USB_to_UART_Bridge_Controller_fa1b9b06ce1aef1186e10c764909ffd0-if00-port0"
+    }
+  ],
+  "environment": {
+    "canonical_registries": [
+      "components",
+      "tools"
+    ],
+    "configured_aliases": []
+  },
+  "evidence_id": null,
+  "finished_at": "2026-11-30T18:59:10.293181Z",
+  "outcome": "pass",
+  "physical_stage": null,
+  "repositories": [
+    {
+      "branch": "main",
+      "dirty": true,
+      "name": "parent",
+      "path": ".",
+      "sha": "a7b69d4057d45f9c49154c4564a2d62773fce4fc"
+    },
+    {
+      "branch": "main",
+      "dirty": false,
+      "name": "android",
+      "path": "robot-android-app",
+      "sha": "46077315b87ce084198b0491c27378f6c4c4bbf4"
+    },
+    {
+      "branch": "main",
+      "dirty": true,
+      "name": "esp32",
+      "path": "robot-esp32-platform",
+      "sha": "42d8b754b53a8986867b52f36e95a47ddacd2d24"
+    },
+    {
+      "branch": "main",
+      "dirty": false,
+      "name": "pico",
+      "path": "robot-pico-platform",
+      "sha": "073bad55b56ccb8b8507026bf3e8ad437e8c2807"
+    }
+  ],
+  "safe_next_action": null,
+  "scenario": null,
+  "scenario_version": null,
+  "schema_version": 1,
+  "started_at": "2026-11-30T18:59:09.984446Z",
+  "verification_level": "static"
+}

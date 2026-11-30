@@ -23,3 +23,13 @@ live in `../../robot-esp32-platform/docs/telemetry-bridge.md`.
 - Parent ESP32 role: `../control-and-apps/esp32-telemetry-bridge.md`
 - Pico implementation: `../../robot-pico-platform/docs/logging-and-telemetry.md`
 - ESP32 implementation: `../../robot-esp32-platform/docs/telemetry-bridge.md`
+
+## Observed deployment — 2026-11-30
+
+The connected Pico runs the clean C++ USB-heartbeat skeleton, not the legacy
+MicroPython application. The legacy protocol/logging implementations described
+below are retained contracts, not proof they are active on that board. Pico
+UART/controller/control integration remains unfinished. ESP32 readiness and
+WebSocket client lifecycle pass on IDF 6.1.1; full robot integration is not
+qualified. See [Pico runtime evidence](../verification/evidence/EV-2026-005/result.md)
+and [gateway evidence](../verification/evidence/EV-2026-006/result.md).

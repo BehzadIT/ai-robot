@@ -3,6 +3,16 @@
 ## Purpose
 Document the current control commands that future tooling must respect.
 
+## Observed deployment — 2026-11-30
+
+The connected Pico runs the clean C++ USB-heartbeat skeleton, not the legacy
+MicroPython application. The legacy protocol/logging implementations described
+below are retained contracts, not proof they are active on that board. Pico
+UART/controller/control integration remains unfinished. ESP32 readiness and
+WebSocket client lifecycle pass on IDF 6.1.1; full robot integration is not
+qualified. See [Pico runtime evidence](../verification/evidence/EV-2026-005/result.md)
+and [gateway evidence](../verification/evidence/EV-2026-006/result.md).
+
 ## Current status
 - `Implemented`: Pico accepts WebSocket and HTTP drive/stop commands.
 - `Implemented`: Android sends JSON WebSocket drive and stop commands.

@@ -30,7 +30,7 @@ sources:
     title: ESP32 Platform SDK Configuration
     kind: code
     path: robot-esp32-platform/sdkconfig
-    sha256: dd87acc6beb8b2bf5aefa751b95c11e48997edd034da17151ae1fe52c915d799
+    sha256: ce47d2f5c3a2fc3ef9fa7b557df9b2e678ae0df329207de4b75a398a132f1127
     manufacturer: null
     model_scope: ESP32 platform build target
     revision: repository content

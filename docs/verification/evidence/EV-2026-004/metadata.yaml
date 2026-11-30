@@ -1,0 +1,135 @@
+{
+  "schema_version": 2,
+  "id": "EV-2026-004",
+  "run_id": "RUN-20261130T185229Z-us006-passive-network-retry",
+  "started_at": "2026-11-30T18:51:38.570461+00:00",
+  "finished_at": "2026-11-30T18:52:07.209253+00:00",
+  "operator": "Codex executing owner-authorized flash",
+  "observation_origin": [
+    "human",
+    "software",
+    "agent"
+  ],
+  "scenario": {
+    "id": "US006-passive-network-observation",
+    "version": 1
+  },
+  "verification_level": "device",
+  "physical_stage": null,
+  "outcome": "inconclusive",
+  "system_identity": {
+    "hardware_revision": null,
+    "harness_revision": null,
+    "repositories": [
+      {
+        "name": "esp32",
+        "sha": "42d8b754b53a8986867b52f36e95a47ddacd2d24",
+        "dirty": true
+      },
+      {
+        "name": "pico",
+        "sha": "073bad55b56ccb8b8507026bf3e8ad437e8c2807",
+        "dirty": false
+      }
+    ],
+    "configuration": "ESP-IDF 6.1.1; classic esp32; image hashes in images.json"
+  },
+  "tools": [],
+  "software_tools": [
+    {
+      "name": "esp-idf",
+      "version": "6.1.1"
+    },
+    {
+      "name": "esptool",
+      "version": "5.6.0"
+    }
+  ],
+  "commands": [
+    [
+      "websocat",
+      "-n",
+      "ws://192.168.178.44/ws"
+    ],
+    [
+      "python3",
+      "standard-library socket HTTP Upgrade probe"
+    ]
+  ],
+  "preconditions": [
+    "Owner elected to retain motor power with tracks raised. This is not the isolated US006-PROC-001 setup.",
+    "Passive network requests only; no application controller/drive messages, serial reset or flash."
+  ],
+  "approvals": [
+    "Owner requested continuing passive checks with the connected setup."
+  ],
+  "measurements": [],
+  "checks": [
+    {
+      "id": "health.retry",
+      "outcome": "pass",
+      "expected_signal": "health response",
+      "observed": "Wi-Fi online; UART not seen; no errors/drops reported; uptime approximately 35 to 40 seconds during observation.",
+      "duration_ms": 0,
+      "failure_category": null
+    },
+    {
+      "id": "websocket.retry",
+      "outcome": "inconclusive",
+      "expected_signal": "two established clients and readiness frames",
+      "observed": "Both websocat processes remained alive but zero bytes received and client count zero. Direct handshake A returned HTTP 101; subsequent connection attempt reset by peer. No simultaneous two-client stream demonstrated.",
+      "duration_ms": 5000,
+      "failure_category": "runtime_observation_inconclusive"
+    }
+  ],
+  "links": {
+    "backlog_ids": [
+      "US-006"
+    ],
+    "component_ids": [
+      "component-esp32-dev-board-01"
+    ],
+    "question_ids": [
+      "Q-US002-004"
+    ],
+    "decision_ids": []
+  },
+  "artifacts": [
+    {
+      "path": "handshake-a-response.bin",
+      "sha256": "5fe5f13173efbcd33aa5824251001bec923376be5b46ea1dcdf92a985a5a9ebb",
+      "kind": "observation"
+    },
+    {
+      "path": "handshake-observations.json",
+      "sha256": "d1f619176a823371a57e1fb166f69d7b2ad3018971b1be004f0bf599cf5aee38",
+      "kind": "observation"
+    },
+    {
+      "path": "result.md",
+      "sha256": "194d7c62af67f797352ec279e4b18ad0dd878101fea15a10ff7a3fabc7ae57fb",
+      "kind": "observation"
+    },
+    {
+      "path": "clients-ws-a.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "observation"
+    },
+    {
+      "path": "procedure.md",
+      "sha256": "7e3727a395d6ccea6fe0b741f6d3f7c0105488676f1e32f384cb8de3d1dc4169",
+      "kind": "observation"
+    },
+    {
+      "path": "clients-ws-b.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "observation"
+    },
+    {
+      "path": "clients-observations.json",
+      "sha256": "ad6c0084aaafd701c7a16adaef4021e01dbe2fa2a245ee89ba486f669154ad9c",
+      "kind": "observation"
+    }
+  ],
+  "safe_next_action": "Confirm ESP32 remains online and Pico logic/UART availability. Restore motor isolation before any reset/recovery or formal bench qualification."
+}

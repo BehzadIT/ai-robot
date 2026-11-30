@@ -1,0 +1,127 @@
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6100
+load:0x40078000,len:15776
+ho 0 tail 12 room 4
+load:0x40080400,len:3944
+entry 0x4008063c
+I (29) boot: ESP-IDF v6.1.1 2nd stage bootloader
+I (29) boot: compile time Nov 30 2026 19:37:23
+I (30) boot: chip revision: v3.1
+I (30) boot.esp32: SPI Speed      : 40MHz
+I (34) boot.esp32: SPI Mode       : DIO
+I (38) boot.esp32: SPI Flash Size : 4MB
+I (41) boot: Partition Table:
+I (44) boot: ## Label            Usage          Type ST Offset   Length
+I (50) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (57) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (63) boot:  2 factory          factory app      00 00 00010000 00177000
+I (70) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=2ffa4h (196516) map
+I (147) esp_image: segment 1: paddr=0003ffcc vaddr=3ffbdb60 size=0004ch (    76) load
+I (148) esp_image: segment 2: paddr=00040020 vaddr=400d0020 size=d613ch (876860) map
+I (464) esp_image: segment 3: paddr=00116164 vaddr=3ffbdbac size=06394h ( 25492) load
+I (474) esp_image: segment 4: paddr=0011c500 vaddr=40080000 size=1abdch (109532) load
+I (519) esp_image: segment 5: paddr=001370e4 vaddr=50000000 size=00028h (    40) load
+I (533) boot: Loaded app from partition at offset 0x10000
+I (539) cpu_start: Multicore app
+I (548) cpu_start: GPIO 3 and 1 are used as console UART I/O pins
+I (548) cpu_start: Pro cpu start user code
+I (548) cpu_start: cpu freq: 160000000 Hz
+I (550) app_init: Application information:
+I (554) app_init: Project name:     robot_esp32_platform
+I (559) app_init: App version:      42d8b75-dirty
+I (563) app_init: Compile time:     Nov 30 2026 19:37:14
+I (568) app_init: ELF file SHA256:  b325bcfca...
+I (572) app_init: ESP-IDF:          v6.1.1
+I (576) efuse_init: Min chip rev:     v0.0
+I (580) efuse_init: Max chip rev:     v3.99 
+I (584) efuse_init: Chip rev:         v3.1
+I (588) heap_init: Initializing. RAM available for dynamic allocation:
+I (594) heap_init: At 3FFAFF10 len 000000F0 (0 KiB): DRAM
+I (599) heap_init: At 3FFB6388 len 00001C78 (7 KiB): DRAM
+I (604) heap_init: At 3FFB9A20 len 00004108 (16 KiB): DRAM
+I (610) heap_init: At 3FFDB718 len 000048E8 (18 KiB): DRAM
+I (615) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+I (620) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+I (626) heap_init: At 4009ABDC len 00005424 (21 KiB): IRAM
+I (632) spi_flash: detected chip: generic
+I (635) spi_flash: flash io: dio
+I (639) coexist: coex firmware version: eec362d
+I (643) main_task: Started on CPU0
+I (643) main_task: Calling app_main()
+I (643) PLATFORM_RT: Starting robot ESP32 platform runtime
+I (653) PLATFORM_RT: Bluepad32 commit=e9b755faabc240585da42e6d26164bb2cdd064d3 btstack commit=5d4d8cc7b1d35a90bbd6d5ffd2d3050b2bfc861c
+I (703) wifi:wifi driver task: 3ffe3488, prio:23, stack:6656, core=0
+I (713) wifi:wifi firmware version: 5bb751d
+I (713) wifi:wifi certification version: v7.0
+I (713) wifi:config NVS flash: enabled
+I (713) wifi:config nano formatting: disabled
+I (723) wifi:Init data frame dynamic rx buffer num: 32
+I (723) wifi:Init static rx mgmt buffer num: 5
+I (733) wifi:Init management short buffer num: 32
+I (733) wifi:Init dynamic tx buffer num: 32
+I (733) wifi:Init static rx buffer size: 1600
+I (743) wifi:Init static rx buffer num: 10
+I (743) wifi:Init dynamic rx buffer num: 32
+I (753) wifi_init: rx ba win: 6
+I (753) wifi_init: accept mbox: 6
+I (753) wifi_init: tcpip mbox: 32
+I (753) wifi_init: udp mbox: 6
+I (763) wifi_init: tcp mbox: 6
+I (763) wifi_init: tcp tx win: 5760
+I (763) wifi_init: tcp rx win: 5760
+I (773) wifi_init: tcp mss: 1440
+[network configuration line omitted]
+I (783) phy_init: phy_version 4863,a3a4459,Oct 28 2025,14:30:06
+I (863) wifi:mode : sta (90:15:06:94:41:ec)
+I (863) wifi:enable tsf
+I (873) wifi:Set ps type: 0, coexist: 0
+
+I (873) BRIDGE_NET: Wi-Fi started, connecting...
+I (873) uart: queue free spaces: 20
+I (873) TELEMETRY: Telemetry bridge started
+I (883) ���I (893) uart: queue free spaces: 10
+Bluepad32 (C) 2016-2025 Ricardo Quesada and contributors.
+Version: v4.2.0
+BTstack: Copyright (C) 2017 BlueKitchen GmbH.
+Version: v1.6.2
+Platform: robot-esp32-platform
+I (903) CTRL_GATEWAY: custom platform init
+Max connected gamepads: 1
+I (903) wifi:state: auth -> assoc (0x0)
+BR/EDR support: enabled
+BLE support: enabled
+Device ID SDP service record size: 64
+Gap security level: 2
+Periodic Inquiry: max=5, min=4, len=3
+I (923) wifi:state: assoc -> run (0x10)
+I (933) BTDM_INIT: BT controller compile version [919c7f4]
+I (943) BTDM_INIT: Bluetooth MAC: 90:15:06:94:41:ee
+[network configuration line omitted]
+I (963) wifi:security: WPA2-PSK, phy: bgn, rssi: -38, cipher(pairwise:CCMP, group:CCMP), pmf:0
+I (963) wifi:pm start, type: 0
+
+I (963) wifi:dp: 1, bi: 102400, li: 3, scale listen interval from 307200 us to 307200 us
+I (973) wifi:AP's beacon interval = 102400 us, DTIM period = 1
+I (983) wifi:Coexist!!! Wi-Fi station would only keep waked when available
+
+I (1043) wifi:<ba-add>idx:0 (ifx:0, 24:99:00:62:af:21), tid:0, ssn:0, winSize:64
+I (983) BRIDGE_NET: Wi-Fi connected, waiting for IP...
+Bluetooth Allowlist: Disabled
+I (1493) CTRL_TX: controller UART started uart=1 tx=25 rx=26 baud=115200
+BTstack up and running at 90:15:06:94:41:EE
+HCI not ready, cannot send packet, will again try later. Current state idx=1
+I (1523) CTRL_GATEWAY: bluetooth init complete; enabling discovery
+BR/EDR scan -> 1
+BLE scan -> 1
+I (1523) CTRL_GATEWAY: bluetooth enabled=1
+Deleting stored BR/EDR link keys:
+.
+Deleting stored BLE link keys:
+.
+I (2083) esp_netif_handlers: sta ip: <network-address>, mask: <network-address>, gw: <network-address>
+I (2093) BRIDGE_NET: Bridge ready ip=<network-address> ws=ws://<network-address>/ws

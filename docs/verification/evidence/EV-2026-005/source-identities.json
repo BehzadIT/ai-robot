@@ -1,0 +1,26 @@
+{
+  "idf6": {
+    "path": "/home/behzad/.espressif/v6.1.1/esp-idf/components/esp_http_server/src/httpd_uri.c",
+    "sha256": "f336daea98adb1dfc32c31ce45e05749a48737f50ecb8b7ae792a08b4973d093"
+  },
+  "idf5": {
+    "path": "/home/behzad/Projects/esp-idf/components/esp_http_server/src/httpd_uri.c",
+    "sha256": "1b8f7f1fca1e2d096d06e514bdc6456846d49383d602f69e7caf7333a21e2b70"
+  },
+  "esp32": {
+    "path": "robot-esp32-platform/components/network/bridge_network.c",
+    "sha256": "77a100e1646c145d404b495ad506ad76b287a6539df76756f1b8a2f7b343ef69"
+  },
+  "sdkconfig": {
+    "path": "robot-esp32-platform/sdkconfig",
+    "sha256": "469ff402e6bff760cecbd1cd8ba342d9ca475e7c979b1b0ea4e5d2b141a6b1ed"
+  },
+  "pico-main": {
+    "path": "robot-pico-platform/cpp/firmware/apps/pico_control_no_wifi/main.cpp",
+    "sha256": "19251664c8a1b6bd6a2125b9d9983083cccbe1a4680c181d664e496b07acde1f"
+  },
+  "pico-cmake": {
+    "path": "robot-pico-platform/cpp/firmware/apps/pico_control_no_wifi/CMakeLists.txt",
+    "sha256": "b9db40cea9bd17e1a5f36622891ded21f4135c282bd67f0935e4e5faef8428de"
+  }
+}

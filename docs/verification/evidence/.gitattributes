@@ -1,0 +1,3 @@
+# Preserve hashed captures byte-for-byte, including original line endings and spaces.
+*.log -text -whitespace
+*.bin -text -diff -whitespace

@@ -64,3 +64,15 @@ all be retained when they are useful evidence.
 The CLI records human confirmations as human observations. It never treats
 them as instrument measurements. Android and ESP32 remain intent/transport
 systems; Pico retains final control and safety authority.
+
+## ESP32 baseline and bounded gateway probe
+
+ESP-IDF 6.1.1 is the sole supported ESP32 project baseline. The platform adapter
+uses explicit `IDF_PATH` first; otherwise it resolves EIM's selected finished
+installation. Doctor reports the actual activated version. Retaining an old SDK
+installation for separately approved cleanup does not enable project fallback.
+
+`robot-esp32-platform/tools/ws_lifecycle_probe.py --host <bridge-ip> --output <capture.json>`
+checks gateway readiness/client lifecycle without application control frames.
+The older structured adapter entries `ESP32-WS-001` and `BACKPRESSURE-001` remain
+placeholders; this direct probe does not qualify live Pico UART/controller paths.

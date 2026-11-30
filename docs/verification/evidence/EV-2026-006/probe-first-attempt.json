@@ -1,0 +1,31 @@
+{
+  "host": "192.168.178.44",
+  "checks": [],
+  "readiness": [
+    [
+      "[bridge] ready ip=192.168.178.44 ws=ws://192.168.178.44/ws uart_seen=no uptime_ms=9404\n",
+      "{\"source\":\"esp32_platform\",\"type\":\"bridge_status\",\"state\":\"ready\",\"ip\":\"192.168.178.44\",\"ws_path\":\"/ws\",\"ws_clients\":0,\"uart_seen_since_boot\":false,\"uptime_ms\":9411}\n"
+    ]
+  ],
+  "outcome": "fail",
+  "scope": "Gateway lifecycle only; no application/control frames sent.",
+  "initial_health": {
+    "status": "ok",
+    "wifi_state": "online",
+    "ip": "192.168.178.44",
+    "ws_path": "/ws",
+    "ws_clients": 0,
+    "uart_seen_since_boot": false,
+    "uptime_ms": 9343,
+    "last_uart_line_age_ms": null,
+    "backlog_lines": 0,
+    "dropped_lines": 0,
+    "truncated_lines": 0,
+    "uart_fifo_overflows": 0,
+    "uart_buffer_full_events": 0,
+    "uart_frame_errors": 0,
+    "uart_parity_errors": 0,
+    "backlog_overwrites": 0
+  },
+  "error": "timed out"
+}

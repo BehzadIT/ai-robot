@@ -1,0 +1,94 @@
+esptool --chip esp32 --port /dev/serial/by-id/usb-Silicon_Labs_CP2102N_USB_to_UART_Bridge_Controller_fa1b9b06ce1aef1186e10c764909ffd0-if00-port0 --baud 460800 --before default-reset --after hard-reset write-flash --flash-mode dio --flash-freq 40m --flash-size 4MB 0x1000 bootloader/bootloader.bin 0x8000 partition_table/partition-table.bin 0x10000 robot_esp32_platform.bin
+esptool v5.6.0
+Serial port /dev/serial/by-id/usb-Silicon_Labs_CP2102N_USB_to_UART_Bridge_Controller_fa1b9b06ce1aef1186e10c764909ffd0-if00-port0:
+Connecting.....
+Connected to ESP32 on /dev/serial/by-id/usb-Silicon_Labs_CP2102N_USB_to_UART_Bridge_Controller_fa1b9b06ce1aef1186e10c764909ffd0-if00-port0:
+Chip type:          ESP32-D0WD-V3 (revision v3.1)
+Features:           Wi-Fi, BT, Dual Core + LP Core, 240MHz, Vref calibration in eFuse, Coding Scheme None
+WARNING: Detected crystal freq 41.01 MHz is quite different to normalized freq 40 MHz. Unsupported crystal in use?
+Crystal frequency:  40MHz
+MAC:                90:15:06:94:41:ec
+
+Uploading stub flasher...
+Running stub flasher...
+Stub flasher running.
+Changing baud rate to 460800...
+Changed.
+
+Configuring flash size...
+
+Writing 'bootloader/bootloader.bin' at 0x00001000...
+SHA digest in image updated.
+Flash will be erased from 0x00001000 to 0x00007fff...
+Compressed 25904 bytes to 16471...
+Writing at 0x000074c0 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╸  99.5% 16.00kB/16.08kB [0s] 
+Writing at 0x00007530 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100.0% 16.08kB/16.08kB [0s] 
+Wrote 25904 bytes (16471 compressed) at 0x00001000 in 0.8 seconds (251.1 kbit/s).
+Verifying written data...
+Hash of data verified.
+
+Writing 'partition_table/partition-table.bin' at 0x00008000...
+Flash will be erased from 0x00008000 to 0x00008fff...
+Compressed 3072 bytes to 105...
+Writing at 0x00008c00 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100.0% 105B/105B [0s] 
+Wrote 3072 bytes (105 compressed) at 0x00008000 in 0.1 seconds (353.9 kbit/s).
+Verifying written data...
+Hash of data verified.
+
+Writing 'robot_esp32_platform.bin' at 0x00010000...
+Flash will be erased from 0x00010000 to 0x00137fff...
+Compressed 1208624 bytes to 791727...
+Writing at 0x0001c4fd ╸                                2.1% 16.00kB/773.17kB [0s] 
+Writing at 0x00029635 ━                                4.1% 32.00kB/773.17kB [0s] 
+Writing at 0x000331dd ━╸                               6.2% 48.00kB/773.17kB [1s] 
+Writing at 0x0003a3a4 ━━                               8.3% 64.00kB/773.17kB [1s] 
+Writing at 0x00042c2e ━━━                             10.3% 80.00kB/773.17kB [2s] 
+Writing at 0x00047e63 ━━━╸                            12.4% 96.00kB/773.17kB [2s] 
+Writing at 0x0004d502 ━━━━                            14.5% 112.00kB/773.17kB [2s] 
+Writing at 0x00052bd2 ━━━━╸                           16.6% 128.00kB/773.17kB [3s] 
+Writing at 0x00058bb8 ━━━━━╸                          18.6% 144.00kB/773.17kB [3s] 
+Writing at 0x0005e120 ━━━━━━                          20.7% 160.00kB/773.17kB [3s] 
+Writing at 0x00063418 ━━━━━━╸                         22.8% 176.00kB/773.17kB [4s] 
+Writing at 0x00068758 ━━━━━━━                         24.8% 192.00kB/773.17kB [4s] 
+Writing at 0x0006daca ━━━━━━━━                        26.9% 208.00kB/773.17kB [5s] 
+Writing at 0x000732c0 ━━━━━━━━╸                       29.0% 224.00kB/773.17kB [5s] 
+Writing at 0x00078d7e ━━━━━━━━━                       31.0% 240.00kB/773.17kB [5s] 
+Writing at 0x0007e2bf ━━━━━━━━━╸                      33.1% 256.00kB/773.17kB [6s] 
+Writing at 0x00083d0a ━━━━━━━━━━╸                     35.2% 272.00kB/773.17kB [6s] 
+Writing at 0x00089246 ━━━━━━━━━━━                     37.2% 288.00kB/773.17kB [6s] 
+Writing at 0x0008e9cf ━━━━━━━━━━━╸                    39.3% 304.00kB/773.17kB [7s] 
+Writing at 0x00094385 ━━━━━━━━━━━━                    41.4% 320.00kB/773.17kB [7s] 
+Writing at 0x00099ce0 ━━━━━━━━━━━━━                   43.5% 336.00kB/773.17kB [8s] 
+Writing at 0x0009f157 ━━━━━━━━━━━━━╸                  45.5% 352.00kB/773.17kB [8s] 
+Writing at 0x000a46ea ━━━━━━━━━━━━━━                  47.6% 368.00kB/773.17kB [8s] 
+Writing at 0x000aa35e ━━━━━━━━━━━━━━╸                 49.7% 384.00kB/773.17kB [9s] 
+Writing at 0x000afe8e ━━━━━━━━━━━━━━━╸                51.7% 400.00kB/773.17kB [9s] 
+Writing at 0x000b55dd ━━━━━━━━━━━━━━━━                53.8% 416.00kB/773.17kB [9s] 
+Writing at 0x000bb016 ━━━━━━━━━━━━━━━━╸               55.9% 432.00kB/773.17kB [10s] 
+Writing at 0x000c0d38 ━━━━━━━━━━━━━━━━━               57.9% 448.00kB/773.17kB [10s] 
+Writing at 0x000c5e89 ━━━━━━━━━━━━━━━━━━              60.0% 464.00kB/773.17kB [11s] 
+Writing at 0x000cb299 ━━━━━━━━━━━━━━━━━━╸             62.1% 480.00kB/773.17kB [11s] 
+Writing at 0x000d039b ━━━━━━━━━━━━━━━━━━━             64.2% 496.00kB/773.17kB [11s] 
+Writing at 0x000d56ca ━━━━━━━━━━━━━━━━━━━╸            66.2% 512.00kB/773.17kB [12s] 
+Writing at 0x000da89a ━━━━━━━━━━━━━━━━━━━━            68.3% 528.00kB/773.17kB [12s] 
+Writing at 0x000dfa4e ━━━━━━━━━━━━━━━━━━━━━           70.4% 544.00kB/773.17kB [12s] 
+Writing at 0x000e4e0a ━━━━━━━━━━━━━━━━━━━━━╸          72.4% 560.00kB/773.17kB [13s] 
+Writing at 0x000ea847 ━━━━━━━━━━━━━━━━━━━━━━          74.5% 576.00kB/773.17kB [13s] 
+Writing at 0x000f0513 ━━━━━━━━━━━━━━━━━━━━━━╸         76.6% 592.00kB/773.17kB [14s] 
+Writing at 0x000f5efe ━━━━━━━━━━━━━━━━━━━━━━━╸        78.6% 608.00kB/773.17kB [14s] 
+Writing at 0x000fb932 ━━━━━━━━━━━━━━━━━━━━━━━━        80.7% 624.00kB/773.17kB [14s] 
+Writing at 0x00101e10 ━━━━━━━━━━━━━━━━━━━━━━━━╸       82.8% 640.00kB/773.17kB [15s] 
+Writing at 0x0010a0d9 ━━━━━━━━━━━━━━━━━━━━━━━━━       84.8% 656.00kB/773.17kB [15s] 
+Writing at 0x0010f3d7 ━━━━━━━━━━━━━━━━━━━━━━━━━━      86.9% 672.00kB/773.17kB [15s] 
+Writing at 0x00114aca ━━━━━━━━━━━━━━━━━━━━━━━━━━╸     89.0% 688.00kB/773.17kB [16s] 
+Writing at 0x0011e770 ━━━━━━━━━━━━━━━━━━━━━━━━━━━     91.1% 704.00kB/773.17kB [16s] 
+Writing at 0x00124079 ━━━━━━━━━━━━━━━━━━━━━━━━━━━╸    93.1% 720.00kB/773.17kB [17s] 
+Writing at 0x001295c9 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━╸   95.2% 736.00kB/773.17kB [17s] 
+Writing at 0x0012f51d ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━   97.3% 752.00kB/773.17kB [17s] 
+Writing at 0x00135198 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╸  99.3% 768.00kB/773.17kB [18s] 
+Writing at 0x00137130 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100.0% 773.17kB/773.17kB [18s] 
+Wrote 1208624 bytes (791727 compressed) at 0x00010000 in 18.4 seconds (525.8 kbit/s).
+Verifying written data...
+Hash of data verified.
+
+Hard resetting via RTS pin...

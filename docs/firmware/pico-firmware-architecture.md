@@ -10,8 +10,12 @@ Detailed Pico module layout and runtime implementation notes live in
 - Pico is the robot's real-time control authority.
 - Pico owns motor control, encoder interpretation, safety stop behavior,
   drivetrain timing, and command freshness handling.
-- Pico currently also hosts the live command server used by the Android app.
-- Pico emits logs and telemetry that the ESP32 can bridge for bench visibility.
+- The legacy Pico application implements the Android command server. The
+  connected board observed on 2026-11-30 runs the clean C++ USB-heartbeat
+  skeleton; it has no UART transport, command server or drivetrain output yet.
+- Legacy Pico logging can feed the ESP32 bridge; integration into the connected
+  clean-start target remains future work. See
+  [EV-2026-005](../verification/evidence/EV-2026-005/result.md).
 
 ## Boundary With Other Subsystems
 - Android sends operator intent and owns app transport lifecycle.

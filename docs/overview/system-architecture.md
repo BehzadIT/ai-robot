@@ -25,7 +25,16 @@ decide actuator output.
 
 ## Architecture At A Glance
 
-### Current deployed paths
+### Observed bench snapshot — 2026-11-30
+
+The connected Pico identifies as `robot_pico_control_no_wifi`: USB service/control
+heartbeats only, without UART, encoders or motor output in that target. The
+ESP32 runs the IDF 6.1.1 gateway; readiness, concurrent-client, reconnect and
+capacity checks pass. No complete controller/log/control path into the connected
+Pico is claimed. See [EV-2026-005](../verification/evidence/EV-2026-005/result.md)
+and [EV-2026-006](../verification/evidence/EV-2026-006/result.md).
+
+### Legacy implemented paths (not the observed Pico application)
 
 ```text
 Android --WebSocket operator intent--> Pico --PWM/DIR--> motor driver --> motors
@@ -37,8 +46,9 @@ Pico --UART logs--> ESP32 --WebSocket--> bench clients
 Xbox controller --Bluetooth--> ESP32 --UART snapshots--> Pico
 ```
 
-The active Pico firmware also exposes legacy HTTP control endpoints. The
-MicroPython runtime and staged C++ paths coexist.
+The legacy MicroPython application also implements HTTP control endpoints. It
+coexists in the repository with the migrated C++ runtime and clean-start C++
+skeleton; those targets must not be treated as interchangeable deployed firmware.
 
 ### Approved clean-start target
 
@@ -61,7 +71,7 @@ authority away from Pico.
 | --- | --- |
 | Identity | `robot-android-app`; deployable Android application |
 | Purpose | Present robot state and convert operator actions into bounded operator intent |
-| Current behavior | Connects directly to the Pico WebSocket endpoint and sends drive, stop, and recover messages |
+| Current behavior | Implements direct-to-legacy-Pico WebSocket drive/stop/recover; this route is unavailable on the observed Pico skeleton |
 | Target behavior | Connects to the ESP32 wireless gateway without changing operator-intent semantics |
 | Ownership | Operator experience, app state, and client connection lifecycle |
 | Non-responsibilities | Motor authority, safety policy, drivetrain mixing, and command admission |
@@ -77,7 +87,7 @@ authority away from Pico.
 | --- | --- |
 | Identity | `robot-esp32-platform`; deployable ESP-IDF firmware |
 | Purpose | Isolate wireless, controller, telemetry, and diagnostic concerns from real-time control |
-| Current behavior | Bridges Pico UART logs to WebSocket clients and forwards normalized controller snapshots to Pico over a dedicated UART |
+| Current behavior | Gateway readiness/client lifecycle verified on IDF 6.1.1; UART logging and controller forwarding exist in ESP32 code, but the connected Pico skeleton has no corresponding integration |
 | Target behavior | Terminates robot Wi-Fi/WebSocket services and forwards bounded operator-intent DTOs to Pico |
 | Ownership | Wi-Fi, WebSocket gateway, Bluetooth controller connectivity, normalization, diagnostics, and bounded transport |
 | Non-responsibilities | Final command admission, motor control, safety policy, and timing-critical drivetrain behavior |
@@ -93,7 +103,7 @@ authority away from Pico.
 | --- | --- |
 | Identity | `robot-pico-platform`; Raspberry Pi Pico 2 W firmware and real-time control boundary |
 | Purpose | Convert admitted intent and encoder feedback into safe, deterministic drivetrain output |
-| Current behavior | Hosts the live control API, admits commands, runs control logic, handles encoders, drives motors, and emits logs |
+| Current behavior | Connected clean-start C++ skeleton emits USB heartbeats only; legacy/migrated code contains richer control functionality that is not running on this target |
 | Target behavior | Runs as a no-network C++ controller with service/transport work isolated from the deterministic control task |
 | Ownership | Command admission, freshness, stop/recover state, watchdog behavior, encoders, PID, motor output, and final safety authority |
 | Non-responsibilities | Operator UI, public wireless services, Bluetooth connectivity, and gateway routing in the clean-start target |
@@ -125,7 +135,7 @@ authority away from Pico.
 | --- | --- |
 | Identity | End-to-end transport for Android drive, stop, and recover intent |
 | Purpose | Deliver fresh operator intent to Pico without transferring admission or safety authority |
-| Current behavior | Android sends compact JSON over WebSocket directly to Pico; legacy Pico HTTP endpoints remain available |
+| Current behavior | Legacy implementation supports direct Android-to-Pico WebSocket/HTTP commands; the connected clean-start Pico does not host those endpoints |
 | Target behavior | ESP32 terminates WebSocket and forwards validated, bounded transport DTOs over UART to Pico |
 | Ownership | Android owns its client lifecycle, ESP32 owns the target gateway session/transport, and Pico owns admission and execution |
 | Non-responsibilities | Transport success is not motion permission; ESP32 must not synthesize safe state or resume motion after reconnect |
@@ -141,7 +151,7 @@ authority away from Pico.
 | --- | --- |
 | Identity | Pico log/status production, ESP32 forwarding, and Android/bench consumption |
 | Purpose | Make runtime and failure behavior observable without coupling observability to control timing |
-| Current behavior | Pico emits line-oriented and structured telemetry over UART; ESP32 broadcasts it over `/ws` |
+| Current behavior | Legacy Pico logger and ESP32 UART broadcast code exist; current Pico skeleton emits USB only. Gateway readiness and client lifecycle are verified, live Pico telemetry is not |
 | Target behavior | ESP32 exposes compatible logs plus structured stats and diagnostics through one bounded gateway service |
 | Ownership | Pico owns control truth, ESP32 owns gateway/bridge health and delivery, and clients own presentation |
 | Non-responsibilities | Telemetry delivery is not a command heartbeat, safety acknowledgement, or prerequisite for stopping |
@@ -157,7 +167,7 @@ authority away from Pico.
 | --- | --- |
 | Identity | Xbox-compatible controller through ESP32/Bluepad32 and dedicated UART to Pico |
 | Purpose | Provide a second operator-intent source while preserving one Pico-owned control boundary |
-| Current behavior | ESP32 connects to the controller, normalizes snapshots, and sends framed snapshots to Pico; Pico maps them into drivetrain intent |
+| Current behavior | ESP32 and legacy Pico implement the snapshot path; the connected clean-start Pico has no receiver/mapping and this combination is not end-to-end qualified |
 | Target behavior | Preserve the bounded transport and integrate it with explicit Pico source admission alongside gateway commands |
 | Ownership | ESP32 owns connectivity and normalization; Pico owns source admission, freshness, mapping into control state, and motor output |
 | Non-responsibilities | Controller connection state on ESP32 does not grant motion authority or replace Pico stale-input handling |

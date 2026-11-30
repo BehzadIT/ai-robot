@@ -1,0 +1,2 @@
+# Evidence logs are durable, hashed artifacts, not local scratch logs.
+!*.log

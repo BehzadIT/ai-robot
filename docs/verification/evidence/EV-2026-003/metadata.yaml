@@ -1,0 +1,132 @@
+{
+  "schema_version": 2,
+  "id": "EV-2026-003",
+  "run_id": "RUN-20261130T185003Z-us006-passive-network",
+  "started_at": "2026-11-30T18:49:11.709237+00:00",
+  "finished_at": "2026-11-30T18:50:03.777807+00:00",
+  "operator": "Codex executing owner-authorized flash",
+  "observation_origin": [
+    "human",
+    "software",
+    "agent"
+  ],
+  "scenario": {
+    "id": "US006-passive-network-observation",
+    "version": 1
+  },
+  "verification_level": "device",
+  "physical_stage": null,
+  "outcome": "inconclusive",
+  "system_identity": {
+    "hardware_revision": null,
+    "harness_revision": null,
+    "repositories": [
+      {
+        "name": "esp32",
+        "sha": "42d8b754b53a8986867b52f36e95a47ddacd2d24",
+        "dirty": true
+      },
+      {
+        "name": "pico",
+        "sha": "073bad55b56ccb8b8507026bf3e8ad437e8c2807",
+        "dirty": false
+      }
+    ],
+    "configuration": "ESP-IDF 6.1.1; classic esp32; image hashes in images.json"
+  },
+  "tools": [],
+  "software_tools": [
+    {
+      "name": "esp-idf",
+      "version": "6.1.1"
+    },
+    {
+      "name": "esptool",
+      "version": "5.6.0"
+    }
+  ],
+  "commands": [
+    [
+      "curl",
+      "--max-time",
+      "5",
+      "http://192.168.178.44/healthz"
+    ],
+    [
+      "websocat",
+      "-U",
+      "ws://192.168.178.44/ws"
+    ]
+  ],
+  "preconditions": [
+    "Owner elected to retain motor power with tracks raised. This is not the isolated US006-PROC-001 setup.",
+    "Passive network requests only; no application controller/drive messages, serial reset or flash."
+  ],
+  "approvals": [
+    "Owner requested continuing passive checks with the connected setup."
+  ],
+  "measurements": [],
+  "checks": [
+    {
+      "id": "health.initial",
+      "outcome": "pass",
+      "expected_signal": "health endpoint responds",
+      "observed": "status ok; Wi-Fi online; zero clients; no UART data since boot",
+      "duration_ms": 0,
+      "failure_category": null
+    },
+    {
+      "id": "two-client-attempt",
+      "outcome": "inconclusive",
+      "expected_signal": "two established clients and readiness frames",
+      "observed": "The -U client processes exited with zero bytes and health counts remained zero; this does not demonstrate a firmware client failure. Retry preflight and final curl received connection reset by peer.",
+      "duration_ms": 5000,
+      "failure_category": "runtime_observation_inconclusive"
+    }
+  ],
+  "links": {
+    "backlog_ids": [
+      "US-006"
+    ],
+    "component_ids": [
+      "component-esp32-dev-board-01"
+    ],
+    "question_ids": [
+      "Q-US002-004"
+    ],
+    "decision_ids": []
+  },
+  "artifacts": [
+    {
+      "path": "result.md",
+      "sha256": "4465788de7edc0983d8a335c12e78bda9631ba420588467fb727526d9224305c",
+      "kind": "observation"
+    },
+    {
+      "path": "procedure.md",
+      "sha256": "ffc8e660aca19e2d8e405eeb783fc44f87a043f488666fe2c45092fea81523e9",
+      "kind": "observation"
+    },
+    {
+      "path": "1-ws-a.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "observation"
+    },
+    {
+      "path": "1-ws-b.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "observation"
+    },
+    {
+      "path": "1-observations.json",
+      "sha256": "c2ea95bbeac6ada4a059342bec672f82c6d609d62f122163a53ee2204a9b5d8f",
+      "kind": "observation"
+    },
+    {
+      "path": "2-observations.json",
+      "sha256": "e719f1d2828e48083cd3206d50e16dce60ed761ddebcf0391c64660691294117",
+      "kind": "observation"
+    }
+  ],
+  "safe_next_action": "Confirm ESP32 remains online and Pico logic/UART availability. Restore motor isolation before any reset/recovery or formal bench qualification."
+}

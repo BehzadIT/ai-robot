@@ -3,6 +3,16 @@
 ## Purpose
 Document the observable telemetry and logging formats used between the Pico, ESP32, and bench tools.
 
+## Observed deployment — 2026-11-30
+
+The connected Pico runs the clean C++ USB-heartbeat skeleton, not the legacy
+MicroPython application. The legacy protocol/logging implementations described
+below are retained contracts, not proof they are active on that board. Pico
+UART/controller/control integration remains unfinished. ESP32 readiness and
+WebSocket client lifecycle pass on IDF 6.1.1; full robot integration is not
+qualified. See [Pico runtime evidence](../verification/evidence/EV-2026-005/result.md)
+and [gateway evidence](../verification/evidence/EV-2026-006/result.md).
+
 ## Current status
 - `Implemented`: line-oriented UART log stream.
 - `Implemented`: JSON telemetry packets from the Pico logger helper.

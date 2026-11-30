@@ -1,0 +1,2 @@
+[bridge] ready ip=192.168.178.44 ws=ws://192.168.178.44/ws uart_seen=no uptime_ms=36189
+{"source":"esp32_platform","type":"bridge_status","state":"ready","ip":"192.168.178.44","ws_path":"/ws","ws_clients":1,"uart_seen_since_boot":false,"uptime_ms":36194}

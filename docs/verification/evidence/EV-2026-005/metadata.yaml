@@ -1,0 +1,133 @@
+{
+  "schema_version": 2,
+  "id": "EV-2026-005",
+  "run_id": "RUN-20261130T190015Z-us006-root-cause",
+  "started_at": "2026-11-30T18:59:10.352932+00:00",
+  "finished_at": "2026-11-30T19:00:15.217656+00:00",
+  "operator": "Codex executing owner-authorized flash",
+  "observation_origin": [
+    "human",
+    "software",
+    "agent"
+  ],
+  "scenario": {
+    "id": "US006-root-cause-investigation",
+    "version": 1
+  },
+  "verification_level": "device",
+  "physical_stage": null,
+  "outcome": "pass",
+  "system_identity": {
+    "hardware_revision": null,
+    "harness_revision": null,
+    "repositories": [
+      {
+        "name": "esp32",
+        "sha": "42d8b754b53a8986867b52f36e95a47ddacd2d24",
+        "dirty": true
+      },
+      {
+        "name": "pico",
+        "sha": "073bad55b56ccb8b8507026bf3e8ad437e8c2807",
+        "dirty": false
+      }
+    ],
+    "configuration": "ESP-IDF 6.1.1; classic esp32; image hashes in images.json"
+  },
+  "tools": [],
+  "software_tools": [
+    {
+      "name": "esp-idf",
+      "version": "6.1.1"
+    },
+    {
+      "name": "esptool",
+      "version": "5.6.0"
+    }
+  ],
+  "commands": [
+    [
+      "python3",
+      "tools/robot.py",
+      "inventory",
+      "--json"
+    ],
+    [
+      "python",
+      "pyserial receive-only",
+      "115200",
+      "DTR off then on"
+    ]
+  ],
+  "preconditions": [
+    "Both devices connected by USB; stable identities verified.",
+    "Motor-power isolation not asserted; receive-only Pico USB and source inspection; no explicit resets, flash or control commands."
+  ],
+  "approvals": [
+    "Owner requested autonomous investigation without further interaction."
+  ],
+  "measurements": [],
+  "checks": [
+    {
+      "id": "pico.runtime.identity",
+      "outcome": "pass",
+      "expected_signal": "identify application from USB output",
+      "observed": "robot_pico_control_no_wifi control and service heartbeats advancing; USB DTR required for output",
+      "duration_ms": 10000,
+      "failure_category": null
+    },
+    {
+      "id": "esp32.handshake.control-flow",
+      "outcome": "pass",
+      "expected_signal": "locate reason for missing readiness and client registration",
+      "observed": "IDF 6 returns before ordinary URI handler; project lacks post-handshake callback and keeps setup in GET branch",
+      "duration_ms": 0,
+      "failure_category": null
+    }
+  ],
+  "links": {
+    "backlog_ids": [
+      "US-006"
+    ],
+    "component_ids": [
+      "component-esp32-dev-board-01"
+    ],
+    "question_ids": [
+      "Q-US002-004"
+    ],
+    "decision_ids": []
+  },
+  "artifacts": [
+    {
+      "path": "source-identities.json",
+      "sha256": "e6e47dfa392df11613cedf15b1a5999995397125874bf8588f7c52db1b6eacbe",
+      "kind": "observation"
+    },
+    {
+      "path": "result.md",
+      "sha256": "a9e7c2e1608d449e8bf261e90e703dfd3cbe47b04dc585e9f847e66cdc728ad7",
+      "kind": "observation"
+    },
+    {
+      "path": "procedure.md",
+      "sha256": "f28de9ce50b18afacd97323f3d93acfe322580862e89b7fbba9346c6f6b4e1d1",
+      "kind": "observation"
+    },
+    {
+      "path": "pico-dtr-off.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "observation"
+    },
+    {
+      "path": "pico-dtr-on.log",
+      "sha256": "658ab5387acaaac20e3e968c4b34b75158d919038fe5f3363ec4bf37a8499539",
+      "kind": "observation"
+    },
+    {
+      "path": "inventory.json",
+      "sha256": "11296272c96e538f4a38ce5a4c1da8e57840f8d20ebfaf0e056b1f3a74a4fb8a",
+      "kind": "observation"
+    }
+  ],
+  "safe_next_action": "Reconcile ESP32 runtime handshake adaptation into US-006 plan. Treat missing Pico UART integration separately; retain legacy SDK. Re-test resets/stability after handshake correction."
+}

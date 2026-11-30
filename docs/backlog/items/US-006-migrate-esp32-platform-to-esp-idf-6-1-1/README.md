@@ -1,187 +1,167 @@
 ---
 id: US-006
 title: Migrate ESP32 Platform To ESP-IDF 6.1.1
-status: ready
+status: done
 priority: high
 risk_class: normal
 owner: esp32-plus-parent-toolchain
-created: "2026-11-19"
-updated: "2026-11-19"
-dependencies: [{id: US-002, kind: informs}, {id: US-003, kind: informs}]
-references: [robot-esp32-platform/AGENTS.md, robot-esp32-platform/docs/README.md, docs/overview/system-architecture.md, docs/operations/agentic-toolchain.md, docs/reference/toolchain-requirements.yaml, docs/reference/component-registry.yaml]
-diagrams: [{path: diagrams/migration-gates.mmd, kind: deployment}, {path: diagrams/task-graph.mmd, kind: task-graph}]
+created: '2026-11-19'
+updated: '2026-11-30'
+dependencies:
+- id: US-002
+  kind: informs
+- id: US-003
+  kind: informs
+references:
+- robot-esp32-platform/AGENTS.md
+- robot-esp32-platform/docs/README.md
+- docs/overview/system-architecture.md
+- docs/operations/agentic-toolchain.md
+- docs/reference/toolchain-requirements.yaml
+- docs/reference/component-registry.yaml
+diagrams:
+- path: diagrams/migration-gates.mmd
+  kind: deployment
+- path: diagrams/task-graph.mmd
+  kind: task-graph
+review_policy_version: 2
+review_profile: delivery
+completed: '2026-11-30'
+evidence:
+- EV-2026-002
+- EV-2026-005
+- EV-2026-006
+- reviews/delivery.md
+- materials/closure-validation.md
+- materials/integrated-snapshot.md
 ---
 # US-006: Migrate ESP32 Platform To ESP-IDF 6.1.1
 
 ## User Story
+
 As the robot platform maintainer, I want ESP-IDF 6.1.1 to be the sole supported
-ESP32 SDK so the gateway firmware builds and runs against one current,
-reproducible toolchain without changing transport contracts or moving control
-authority away from the Pico.
+SDK baseline for the classic ESP32 gateway, with reproducible builds, accurate
+SDK discovery and working WebSocket connection lifecycle, while preserving
+Pico control and safety ownership.
+
+## Owner-Approved Scope — 2026-11-30
+
+The owner selected **“Rescope to the completed migration”** after reviewing the
+outstanding original criteria. This version covers the implemented SDK
+migration and the resulting WebSocket lifecycle repair. It does not claim
+completion of the original broader physical/integration/SDK-removal plan.
+The [pre-rescope definition](materials/definition-before-owner-rescope.md) and
+[pre-rescope plan](materials/implementation-plan-before-owner-rescope.md) retain
+that history. No prior evidence bundle was rewritten.
+
+The owner will create separate stories for Pico UART/controller/control
+integration. Extended Wi-Fi loss/recovery, controlled boot/reset repetition,
+Bluetooth pairing/reconnect and controller heartbeat qualification, investigation
+of intermittent resets/timeouts, and audited external SDK removal are explicitly
+deferred. Their boundaries and reactivation conditions are retained in
+[deferred work](materials/deferred-work.md). No future story ID is invented here.
+
+The old ESP-IDF installation remains installed. “Sole supported baseline” means
+this project's adapter, build and documentation require 6.1.1; it does not mean
+6.1.1 is the only SDK installed on the host. Deletion requires its own audited
+manifest, backup and explicit owner authorization.
 
 ## Current And Target Behavior
 
-### Current
+Before migration the tracked config/lock and adapter selected or reported 5.5,
+and the adapter used a hard-coded checkout fallback. Project component
+requirements relied on aggregate/transitive drivers.
 
-- The ESP32 repository records ESP-IDF 5.5 in `sdkconfig`, the shared
-  toolchain requirements, and `tools/robot_adapter.py`.
-- The adapter checks `IDF_PATH` and then a hard-coded
-  `/home/behzad/Projects/esp-idf` fallback; it neither follows the installation
-  selected by EIM nor rejects an unsupported ESP-IDF version.
-- Component declarations mix legacy aggregate driver dependencies with some
-  ESP-IDF 5/6 split driver components. The lock file uses the existing format
-  and identity.
-- The current firmware implements Pico UART log forwarding, multi-client
-  WebSocket telemetry, Wi-Fi, Bluepad32 controller connectivity, and controller
-  snapshot forwarding with a heartbeat no slower than 100 ms.
-- ESP-IDF 6.1.1 is already selected in EIM, while a legacy 5.5 checkout,
-  environments, constraints file, and registry residue may still exist.
+The resulting ESP32 build uses 6.1.1-generated config and format-3 lock state,
+direct UART/GPIO components, explicit SDK selection and actual version reporting.
+IDF 6 skips the ordinary URI handler during WebSocket upgrade; pre/post-handshake
+callbacks now perform admission and readiness/client registration. The custom
+close callback also closes its underlying socket, repairing a pre-existing leak
+found while testing reconnects. Existing text/JSON readiness formats and the
+four-client limit are preserved.
 
-### Target
-
-- ESP-IDF 6.1.1 is the only supported and documented SDK version for the
-  classic `esp32` target.
-- Project-owned components declare each ESP-IDF 6 split component they consume
-  directly, starting with `esp_driver_uart`; additional migration errors are
-  resolved by the same direct-dependency rule rather than compatibility shims.
-- `sdkconfig` and `dependencies.lock` are regenerated by 6.1.1 while preserving
-  the intended target, Bluetooth controller-only mode, Bluepad32 custom
-  platform, Wi-Fi/WebSocket support, UART assignments, partition layout,
-  logging, and timing behavior. The ESP-IDF 6 lwIP minimum is accepted only
-  after device behavior passes.
-- The adapter selects `IDF_PATH` when explicitly set; otherwise it reads the
-  selected, finished installation from `~/.espressif/tools/eim_idf.json`. It
-  reports the activated SDK's actual version and accepts exactly 6.1.1.
-- The 5.5 installation is removed only after host and device verification
-  passes, a fresh legacy audit finds no unique material, the registry is backed
-  up, and the owner explicitly approves deletion outside the workspace.
+The connected Pico identifies as `robot_pico_control_no_wifi`: USB service/control
+heartbeats only, without the UART/control integration assumed by the old story.
+This was an unfinished implementation, not evidence of broken UART wiring.
 
 ## Boundaries And Non-Goals
 
-- ESP32 continues to own Wi-Fi/WebSocket services, Pico log forwarding,
-  Bluetooth controller connectivity and normalization, controller snapshot
-  transport, diagnostics, and platform support.
-- Pico continues to own command admission, freshness, stale-input behavior,
-  stop/recover semantics, motor output, encoders, timing-sensitive control, and
-  final safety authority.
-- Android continues to own operator UI, app state, and client transport
-  lifecycle.
-- Command, telemetry, controller snapshot, heartbeat, wiring, UART assignment,
-  and subsystem ownership interfaces do not change.
-- Dual-version compatibility, ESP-IDF 5.5 fallback behavior, target migration
-  away from classic `esp32`, dependency upgrades unrelated to ESP-IDF 6.1.1,
-  protocol redesign, wiring changes, and powered traction or motion testing are
-  out of scope.
-- EIM `core` and `ide` remain installed. `test-specific`, `ci`, `docs`, and the
-  local `mcp` feature remain disabled.
+ESP32 owns gateway connectivity, normalized controller transport, diagnostics
+and SDK support. Pico retains command admission, source selection, freshness,
+stop/recover, encoders, motor outputs and final safety authority. Android retains
+operator UI and client lifecycle. No Pico/Android production source, command or
+telemetry schema, UART pin/framing, controller heartbeat, wiring or motor/control
+behavior changes in this story. No motion qualification or firmware migration
+of the Pico is included.
 
 ## Acceptance Criteria
 
-- **AC-001:** A clean configuration and build from an empty build directory
-  completes under the activated ESP-IDF 6.1.1 installation without a
-  project-owned missing-component error or obsolete project Kconfig value.
-- **AC-002:** BTstack, controller transport, and any other affected component
-  name the ESP-IDF 6 split components they directly consume, beginning with
-  `esp_driver_uart`, without adding a 5.5 compatibility path.
-- **AC-003:** The regenerated `sdkconfig` identifies ESP-IDF 6.1.1 and classic
-  `esp32` and preserves Bluetooth controller-only mode, the Bluepad32 custom
-  platform, Wi-Fi/WebSocket support, UART assignments, partition layout,
-  logging, and timing settings.
-- **AC-004:** The regenerated `dependencies.lock` uses the ESP-IDF 6 lock
-  format and records the ESP-IDF 6.1.1 identity for target `esp32`.
-- **AC-005:** Adapter tests prove `IDF_PATH` precedence, selected EIM
-  installation discovery, a clear missing-installation result, and rejection
-  of every activated version other than exactly 6.1.1; doctor output reports
-  the actual activated version rather than a configured constant.
-- **AC-006:** ESP32-local and shared toolchain documentation declare 6.1.1 as
-  the sole baseline, and review finds no change to command, telemetry,
-  controller snapshot, heartbeat, UART, wiring, or subsystem ownership
-  contracts.
-- **AC-007:** Before any flash, execution pauses until the exact ESP32 serial
-  device is connected and confirmed and the owner grants Gate 1 approval. The
-  flash and all device checks run on a power-isolated bench with traction/motor
-  power physically disabled.
-- **AC-008:** Retained device observations show repeated boots with expected
-  serial logging and successful Wi-Fi connection, loss, and recovery using the
-  ESP-IDF 6.1.1 firmware.
-- **AC-009:** Retained integration observations show simultaneous WebSocket
-  telemetry to two clients and Pico UART log forwarding without changing the
-  existing telemetry contract.
-- **AC-010:** Retained integration observations show Bluetooth controller
-  pairing and reconnection plus controller snapshot forwarding, including the
-  unchanged repeated-state heartbeat cadence.
-- **AC-011:** Any failed or inconclusive device or integration check leaves the
-  migration incomplete and preserves every ESP-IDF 5.5 installation artifact;
-  build success alone cannot satisfy or bypass the device criteria.
-- **AC-012:** Immediately before cleanup, a fresh audit confirms that
-  `/home/behzad/Projects/esp-idf` contains no unique material: its untracked
-  BTstack matches the vendored project copy and `hello_world` matches the
-  upstream example. Any unique or unexplained material aborts cleanup.
-- **AC-013:** After all prior criteria pass and the owner explicitly approves
-  the exact outside-workspace deletion list, the EIM registry is backed up into
-  the ignored parent `temp/` area and only the audited 5.5 checkout, both 5.5
-  Python environments, the 5.5 constraints file, and stale 5.5 registry entries
-  are removed.
-- **AC-014:** With 6.1.1 activated, `idf_tools.py uninstall --dry-run` output is
-  retained and reviewed before removing only tool versions and archives that
-  6.1.1 does not use.
-- **AC-015:** Post-cleanup checks show EIM still selects an activatable 6.1.1,
-  no project or inspected shell configuration references 5.5, adapter doctor
-  passes, and a second clean build from an empty build directory passes.
+- **AC-001:** An empty-directory configure/build succeeds with actual ESP-IDF
+  6.1.1 for classic `esp32`, without missing project component dependencies.
+- **AC-002:** Direct consumers declare `esp_driver_uart` and
+  `esp_driver_gpio`. Disabled BTstack audio excludes its unused ES8388 codec;
+  optional audio's real legacy I2C dependency is conditional, not a 5.5 fallback.
+- **AC-003:** Regenerated `sdkconfig` identifies 6.1.1 and preserves the named
+  Bluetooth controller-only/custom Bluepad32, Wi-Fi/WebSocket, flash/partition,
+  logging, FreeRTOS and transport settings. SDK-required changes are explained;
+  first-generation `IDF_INIT_VERSION` remains historical provenance.
+- **AC-004:** Generated `dependencies.lock` records IDF 6.1.1, classic `esp32`
+  and the current lock format 3.0.0.
+- **AC-005:** Host tests prove explicit `IDF_PATH` precedence without fallback,
+  finished selected EIM discovery, invalid/missing selection failures and exact
+  activated-version enforcement. Both doctor commands report the actual 6.1.1.
+- **AC-006:** Platform and shared docs agree on the baseline, observed deployed
+  runtimes, preserved ownership and explicitly unfinished integration work.
+- **AC-007:** Flash evidence records the exact USB identity, image hashes,
+  owner authorization and reported setup accurately. Write verification passes.
+  No motor-isolated qualification is inferred for the later owner-selected
+  powered-track setup, and no Pico or actuator firmware change occurs.
+- **AC-008:** Serial evidence shows initial startup, Bluetooth initialization,
+  Wi-Fi connection and bridge readiness using the corrected firmware. This is
+  initial startup evidence, not repeated outage/recovery or pairing qualification.
+- **AC-009:** Actual device checks verify readiness on two simultaneous clients,
+  registered counts, disconnect/reconnect, ten reconnect cycles, four-client
+  capacity and fifth-client rejection. Ordinary `websocat` clients also receive
+  both readiness messages. No live Pico stream is claimed.
+- **AC-010:** Host checks exercise pre-upgrade admission, both readiness-send
+  failure paths without registration, successful registration and socket cleanup.
+  Protocol formatters and controller framing/heartbeat source stay unchanged.
+- **AC-011:** Failed/inconclusive attempts and remaining uncertainty are retained;
+  all legacy SDK artifacts remain intact. Durable evidence is append-only.
+  Task scratch/build artifacts are confined to the ignored story `local-work/`;
+  canonical source, documentation and evidence remain in their owning locations.
+- **AC-012:** Final tests, documentation/evidence validation, diagrams and
+  independent delivery review pass before Done. Commit the ESP32 repository
+  first, then record its exact pointer and shared docs in the parent; push the
+  child before the parent. No unrelated child work is included.
 
-## Evidence And Approval Gates
+## Verification And Evidence
 
-| Stage | Required evidence | Gate or stop condition |
-| --- | --- | --- |
-| Static and host | Adapter unit tests; configuration diff; lock-file identity; clean configure/build logs; documentation and interface review | Stop on an unsupported SDK identity, obsolete project Kconfig value, unexplained configuration loss, or project-owned dependency error. |
-| Device and isolated bench | Exact serial-device identity; Gate 1 approval; flash log; repeated boot/serial, Wi-Fi recovery, two-client WebSocket, Pico UART, Bluetooth reconnect, and heartbeat observations | Keep traction/motor power disabled. Stop on device ambiguity, unexpected power or motion, unstable serial identity, or any failed/inconclusive behavior check. Preserve 5.5. |
-| Legacy cleanup | Fresh content audit, ignored registry backup, exact deletion manifest and approval, reviewed `uninstall --dry-run`, post-cleanup doctor and clean-build results | Stop on unique material, an unreviewed target, missing backup, missing approval, or any pre-cleanup verification failure. Do not delete outside-workspace files. |
+[EV-2026-005](../../../verification/evidence/EV-2026-005/result.md) establishes the
+Pico runtime and IDF handshake incompatibility.
+[EV-2026-006](../../../verification/evidence/EV-2026-006/result.md) retains the
+corrected flash, 28 successful gateway observations, ordinary-websocat results,
+initial failed attempt and limitations. Earlier bundles remain linked through
+[execution history](materials/definition-before-owner-rescope.md).
 
-Physical observations must be retained in a new append-only evidence bundle;
-host build output cannot be promoted to device or bench evidence.
+[Host execution](materials/host-execution-2026-11-30.md) and the
+[WebSocket correction record](materials/websocket-correction.md) separate host,
+device and unverified claims. Fourteen ESP32 host tests pass in final closure validation. See the
+[closure validation record](materials/closure-validation.md); final delivery
+disposition is recorded in `reviews/delivery.md` before Done.
 
-## Dependencies And Assumptions
+## Decisions And Remaining Uncertainty
 
-- US-002 informs exact board identity, connected-device facts, and power
-  isolation; it does not block host migration work. The exact board remains
-  unverified until physical evidence closes `Q-US002-004`.
-- US-003 informs adapter result contracts, Gate 1 behavior, scenario naming,
-  and evidence promotion; it does not transfer ESP-IDF ownership away from the
-  ESP32 repository.
-- The observed EIM registry is format version 3.0 and currently selects a
-  finished installation named `v6.1.1`. The adapter must treat malformed,
-  missing, unselected, unfinished, or non-6.1.1 entries as explicit failures.
-- The new lwIP minimum is acceptable only if AC-008 through AC-010 pass; no
-  source-level assumption substitutes for those observations.
-- Cleanup paths and contents are execution-time facts. The implementation plan
-  must resolve and validate an exact manifest before requesting destructive
-  approval; this story does not pre-authorize deletion.
-
-## Unknowns And Decisions
-
-- **Decided:** Use exact-version selection, not a compatible range: 6.1.1 is
-  the sole supported baseline.
-- **Decided:** Use explicit direct component dependencies for ESP-IDF 6 split
-  drivers; do not hide missing declarations through transitive dependencies.
-- **Decided:** Preserve the current runtime interfaces and the ESP32
-  gateway/transport-only boundary.
-- **Decided:** Device verification gates legacy cleanup, and any failed or
-  inconclusive device result retains 5.5 and leaves the story open.
-- **Decided:** No motor-power or motion test is permitted. If verification
-  unexpectedly requires one, stop and refine separate safety-control work.
-- **Open until execution:** Exact serial device identity, fresh device
-  availability, the legacy deletion manifest, and whether the cleanup audit
-  discovers unique material.
+Exact-version support and the gateway/control boundary are unchanged. The owner
+waived a separate image-approval interaction and explicitly authorized flashing;
+this is not a blanket change to the shared physical/safety workflow. Initial
+flash isolation was human-confirmed; later powered-track observations are
+recorded without an isolated-bench claim. Extended stability, clock accuracy,
+Wi-Fi recovery and complete robot integration remain unqualified.
 
 ## Learning To Retain
 
-Document the ESP-IDF 6 direct-dependency rule and the difference between a
-configured SDK version and the version actually activated by EIM. These are
-toolchain-maintenance lessons; no new control, electrical, or motion concept is
-introduced by this story.
-
-## Refinement Outcome
-
-Definition refinement and planning are complete. The reviewed implementation
-plan supplies the task DAG, test strategy, exact evidence capture, cleanup
-manifest procedure, and readiness gates; the story is `ready`.
+Use SDK lifecycle callbacks rather than assuming old handler ordering. A clean
+build does not establish runtime compatibility. Distinguish implemented repository
+code from the application actually running on a board, and distinguish project
+SDK support from host installation inventory.
