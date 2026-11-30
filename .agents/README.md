@@ -1,7 +1,9 @@
 # Repository Skills
 
-The AI robot workspace uses six focused skills instead of persistent
-specialist-agent personas:
+The AI robot workspace combines six focused skills with dynamically created
+subagents. Skills define reusable procedures; subagents provide bounded work or
+independent context. The root remains the human-facing orchestrator. Persistent
+platform personas are not used.
 
 - `$refine-story`: capture and refine the story definition.
 - `$plan-story`: create its deterministic implementation plan and make it Ready.
@@ -15,3 +17,6 @@ Skills share the active contracts in `docs/backlog/workflow.md` and
 decision and meaningful handoff templates. Their external practice basis is in
 `docs/operations/human-agent-interaction-practices.md`. Platform-specific work
 also follows the nearest child repository's `AGENTS.md`.
+
+Delegation, write containment, messaging, reviewer roles, and root-only human
+interaction follow `docs/operations/subagent-orchestration.md`.

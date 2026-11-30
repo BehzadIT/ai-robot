@@ -46,6 +46,7 @@ project.
 - `backlog/README.md`
 - `backlog/workflow.md`
 - `operations/human-agent-working-contract.md`
+- `operations/subagent-orchestration.md`
 - `electrical/wiring-and-pinout.md`
 - `verification/known-issues-and-open-questions.md`
 - `reference/source-index.md`
@@ -63,3 +64,9 @@ links verified claims to an append-only evidence bundle.
 Use Mermaid diagrams with explicit `layout: elk` when they materially clarify
 system structure, state, timing, dependencies, or wiring. Diagrams do not
 replace schematics, harness drawings, measurements, or as-built evidence.
+
+For policy-version-2 story work, preserve root-only human interaction and use
+the risk-proportional review profile and bounded delegation contract in
+`operations/subagent-orchestration.md`. Do not treat a skill as an independent
+reviewer, a reviewer recommendation as lifecycle authority, or a challenge
+recommendation as physical approval.

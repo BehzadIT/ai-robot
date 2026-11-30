@@ -42,7 +42,10 @@ story is process or tooling work.
 
 ## Definition Of Ready
 
-- Definition refinement is complete and `implementation-plan.md` has passed review.
+- Definition refinement is complete and `implementation-plan.md` has passed
+  the profile-specific Ready check: a focused root check for `focused` and
+  `delivery`, or independent readiness review for `readiness-delivery` and
+  `safety`.
 - The user or system outcome is clear.
 - Current and desired behavior are separated.
 - The owning subsystem and affected boundaries are identified.
@@ -94,6 +97,44 @@ can energize, move, cut, drill, charge, or otherwise create risk.
 - Reusable lessons become tests, concise learning notes, checklists, or decisions.
 - A known-good integrated snapshot is recorded when system behavior changes.
 
+## Independent Review And Subagents
+
+Skills define lifecycle procedures; dynamically created subagents provide
+bounded work or independent context. The root orchestrator remains responsible
+for owner interaction, approvals, integration, lifecycle state, and the final
+handoff. Follow `../operations/subagent-orchestration.md` for delegation
+packets, messaging, write containment, conflicts, and reviewer roles.
+
+`review_policy_version: 2` activates one risk-proportional `review_profile`:
+
+- `focused`: tiny work uses a stated same-context root check;
+- `delivery`: normal single-subsystem work uses one independent delivery review;
+- `readiness-delivery`: cross-subsystem, architectural, or ownership-sensitive
+  work uses one readiness and one delivery review;
+- `safety`: safety-control, future-autonomy, hazardous, destructive, or
+  irreversible work additionally uses one safety challenge.
+
+Tiny work defaults to `focused`; normal work defaults to `delivery`; and safety
+risk classes require `safety`. Escalation to a stronger profile is allowed only
+with `review_profile_rationale`. A normal story cannot use `focused`.
+
+Readiness is current when consumed at the Ready transition; it need not remain
+hash-current throughout In Progress. Delivery reviews the final implementation
+and required evidence. Safety challenge currency follows only the plan's
+`safety_basis_version`. Superseded records move under `reviews/history/` and
+never act as current gates.
+
+Reviewers return recommendations against a frozen binding basis. Safety stories
+retain that basis in the plan's `safety_basis_path`; the challenge must hash
+that exact file, so unrelated plan edits do not invalidate it. The root
+verifies evidence and records each finding as accepted, rejected, or deferred;
+severity alone does not change lifecycle state. Each gate permits one review
+and one root-managed correction pass. A second review is allowed only for
+material safety drift, unresolved evidence conflict, or owner request.
+Before round two replaces a current artifact, retain round one at
+`reviews/history/<type>-round-1-<delegation>.md`. The validator requires exactly
+one retained round-one artifact and rejects additional policy-v2 rounds.
+
 ## Dependencies
 
 Each dependency has an ID and one of two kinds:
@@ -122,7 +163,8 @@ the consequential gaps:
 8. Identify approval gates and stop conditions.
 9. Add a diagram and concise learning note when they materially improve understanding.
 10. Hand the completed definition to `plan-story` for pattern analysis, task
-    decomposition, test strategy, and readiness review.
+    decomposition, test strategy, profile selection, and any required readiness
+    review.
 11. Conclude `ready`, remain `draft`, split, block, or defer.
 
 Questions should be small, contextual, and decision-changing. Unknowns block

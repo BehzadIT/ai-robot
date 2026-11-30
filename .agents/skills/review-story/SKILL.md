@@ -9,8 +9,10 @@ Review against the story, [`docs/backlog/workflow.md`](../../../docs/backlog/wor
 system ownership boundaries, the consequential decision and meaningful handoff
 sections of the
 [human-agent contract](../../../docs/operations/human-agent-working-contract.md),
-and the actual changed files and evidence. Lead with actionable findings rather
-than a walkthrough.
+the [subagent contract](../../../docs/operations/subagent-orchestration.md), and
+the actual changed files and evidence. Select and read the applicable
+[reviewer contract](references/reviewer-contracts.md). Lead with actionable
+findings rather than a walkthrough.
 
 ## Select The Review
 
@@ -31,16 +33,16 @@ Select only relevant lenses:
 - safety gates, stop conditions, and evidence integrity;
 - documentation, diagrams, and decision-relevant learning.
 
-For broad, cross-subsystem, or safety-relevant work, use a fresh isolated
-reviewer when delegation is available and authorized. Give it the story, diff,
-raw evidence, and relevant contracts—not the implementing agent's conclusions.
-The coordinating agent must verify findings before reporting them.
+Policy-version-2 uses the story's review profile. `delivery` uses delivery only;
+`readiness-delivery` uses readiness and delivery; `safety` adds the separate
+challenger. Give reviewers the frozen binding basis and raw artifacts—not
+implementer conclusions. Reviewers are read-only advisers; the root verifies,
+disposes, and persists findings.
 
-Order findings by severity and cite files, lines, concrete code paths, physical
-principles, or missing evidence. Separate demonstrated defects, concerns, and
-questions. Classify unresolved items as defects, evidence gaps, research gaps,
-or owner decision gaps and route them to execution, verification, research, or
-planning respectively. Use the contract's contextual decision request only
+Order findings by severity and cite binding rules plus files, lines, concrete
+code paths, physical principles, or missing evidence. Separate demonstrated
+defects from observations and uncertainty. Do not invent requirements or make
+optional hardening a gate. Use the contract's contextual decision request only
 when review exposes a consequential owner choice; findings do not become
 preference questions merely because they need correction.
 
@@ -51,7 +53,6 @@ and minimum evidence needed. Review physical gates at the hazardous operation,
 not as a demand for inventory-wide qualification.
 
 Never infer device or bench qualification from builds or agent reports. Finish
-with the meaningful-handoff template specialized to the readiness or delivery
-verdict, evidence reviewed, affected boundary, dispositions, residual
-limitations, and next responsible phase. If no findings or owner decisions
-remain, state that explicitly without requesting acknowledgment.
+with a `proceed`, `changes-recommended`, or `do-not-proceed` recommendation,
+evidence reviewed, affected boundary, findings, residual limitations, and next
+phase. The root owns dispositions and lifecycle state.

@@ -8,7 +8,8 @@ description: Implement a Ready AI robot backlog story through code, documentatio
 Read the story, its `implementation-plan.md`, [`docs/backlog/workflow.md`](../../../docs/backlog/workflow.md),
 the consequential decision and meaningful handoff sections of the
 [human-agent contract](../../../docs/operations/human-agent-working-contract.md),
-and the nearest platform `AGENTS.md` before editing.
+the [subagent contract](../../../docs/operations/subagent-orchestration.md), and
+the nearest platform `AGENTS.md` before editing.
 
 ## Start
 
@@ -25,6 +26,10 @@ and the nearest platform `AGENTS.md` before editing.
   protocol, wiring, safety, or ownership change.
 - Execute the task DAG and update task status honestly. Work in small observable slices. Use the repository-owned platform command or
   `tools/robot.py` scenario when available.
+- Delegate only bounded, non-overlapping tasks using the
+  [worker contract](references/delegated-worker.md). The root snapshots dirty
+  state, serializes writers per Git repository, audits every returned diff, and
+  alone owns shared artifacts, integration, lifecycle state, and owner contact.
 - Distinguish static/host, runtime, connected-device, bench/HIL, and ground
   motion evidence. A lower level never qualifies a higher-level claim.
 - Explain unfamiliar embedded concepts briefly when they affect a choice:
@@ -50,12 +55,23 @@ and the nearest platform `AGENTS.md` before editing.
 ## Finish
 
 Run fresh checks that prove each completion claim, inspect their full results,
-and review the acceptance criteria. Change the story directly from In Progress
-to Done only when its required evidence exists. Otherwise leave it In Progress
-with explicit unverified work. A dependent task may be blocked while other work
+and review the acceptance criteria. Obtain and adjudicate any required delivery
+review while the story remains In Progress; apply at most one correction pass
+and rerun targeted checks. Change the story directly from In Progress to Done
+only after that gate and all required evidence are complete. Otherwise leave it
+In Progress with explicit unverified work. A dependent task may be blocked while other work
 continues; mark the whole story Blocked only when the activated fact prevents
 all remaining required paths, with the blocker owner and unblock condition.
 Regenerate and validate the backlog index.
+
+For policy-version-2 `delivery`, `readiness-delivery`, and `safety` profiles,
+obtain one fresh read-only delivery review before the Done transition from the frozen requirements, raw
+diff, checks, documentation, and evidence. The root verifies locators, records
+accepted/rejected/deferred dispositions, and closes accepted findings with one
+targeted correction pass and fresh checks. Do not automatically re-review.
+Another review is allowed only for material safety drift, unresolved evidence
+conflict, or owner request. Re-run a safety challenger only after material
+safety drift or contradictory safety evidence.
 
 Use the meaningful-handoff template to distinguish implemented, verified,
 unverified, blocked, and remaining work; name the preserved boundary, evidence

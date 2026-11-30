@@ -34,4 +34,5 @@ Only the section between the markers below is generated. Edit the rest normally.
 | `US-002` | [Hardware, Workshop, Manuals, And Evidence](items/US-002-hardware-workshop-manual-and-evidence-system/README.md) | high | US-001 (blocks) |
 | `US-004` | [Lightweight Agentic Development Harness](items/US-004-lightweight-agentic-development-harness/README.md) | high | US-001 (blocks), US-002 (informs), US-003 (informs) |
 | `US-005` | [Directory-Based Story Dossiers And Deterministic Engineering Plans](items/US-005-directory-story-dossiers/README.md) | high | US-004 (blocks) |
+| `US-007` | [Independent Subagent Orchestration And Review](items/US-007-independent-subagent-orchestration/README.md) | high | US-004 (blocks), US-005 (blocks) |
 <!-- END GENERATED STORY INDEX -->

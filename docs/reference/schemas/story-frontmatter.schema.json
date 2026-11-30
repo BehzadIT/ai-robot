@@ -26,6 +26,9 @@
     "risk_class": {
       "enum": ["tiny", "normal", "safety-control", "future-autonomy"]
     },
+    "review_policy_version": {"const": 2},
+    "review_profile": {"enum": ["focused", "delivery", "readiness-delivery", "safety"]},
+    "review_profile_rationale": {"type": "string", "minLength": 1},
     "owner": {"type": "string", "minLength": 1},
     "created": {"type": "string", "format": "date"},
     "updated": {"type": "string", "format": "date"},
@@ -62,6 +65,42 @@
     "reactivation_trigger": {"type": "string", "minLength": 1}
   },
   "allOf": [
+    {
+      "if": {"required": ["review_policy_version"]},
+      "then": {"required": ["review_profile"]}
+    },
+    {
+      "if": {"properties": {"risk_class": {"const": "tiny"}, "review_policy_version": {"const": 2}}, "required": ["review_policy_version"]},
+      "then": {"properties": {"review_profile": {"enum": ["focused", "delivery", "readiness-delivery"]}}}
+    },
+    {
+      "if": {"properties": {"risk_class": {"enum": ["safety-control", "future-autonomy"]}, "review_policy_version": {"const": 2}}, "required": ["review_policy_version"]},
+      "then": {"properties": {"review_profile": {"const": "safety"}}}
+    },
+    {
+      "if": {"properties": {"risk_class": {"const": "normal"}, "review_policy_version": {"const": 2}}, "required": ["review_policy_version"]},
+      "then": {"properties": {"review_profile": {"enum": ["delivery", "readiness-delivery"]}}}
+    },
+    {
+      "if": {
+        "properties": {
+          "risk_class": {"const": "tiny"},
+          "review_profile": {"enum": ["delivery", "readiness-delivery"]}
+        },
+        "required": ["review_policy_version", "review_profile"]
+      },
+      "then": {"required": ["review_profile_rationale"]}
+    },
+    {
+      "if": {
+        "properties": {
+          "risk_class": {"const": "normal"},
+          "review_profile": {"const": "readiness-delivery"}
+        },
+        "required": ["review_policy_version", "review_profile"]
+      },
+      "then": {"required": ["review_profile_rationale"]}
+    },
     {
       "if": {"properties": {"status": {"const": "done"}}},
       "then": {"required": ["completed", "evidence"]}

@@ -9,6 +9,9 @@ Use the [workflow](../../../docs/backlog/workflow.md), definition
 [checklist](references/refinement-checklist.md). Also read the consequential
 decision and meaningful handoff sections of the
 [human-agent contract](../../../docs/operations/human-agent-working-contract.md).
+When independent research is context-heavy or separable, also follow the
+[subagent contract](../../../docs/operations/subagent-orchestration.md). The
+root retains owner interaction and story state.
 
 Inspect relevant context before asking. Play back the owner's intent and current
 versus target behavior. Ask only for unresolved owner decisions identified by
@@ -20,6 +23,8 @@ readiness. Before a compact question interaction, explain the situation,
 investigation, options and consequences, recommendation, and readiness effect.
 Use at most three tightly related decisions; isolate safety, destructive, and
 blocking decisions. Persist each answer in the definition before continuing.
+Research workers return raw findings and uncertainty to the root; they do not
+ask the owner or decide product, ownership, safety, or acceptance boundaries.
 
 Number outcomes `AC-NNN`; identify evidence, physical gates, learning, and
 diagrams. Record activated physical questions with the story decision they

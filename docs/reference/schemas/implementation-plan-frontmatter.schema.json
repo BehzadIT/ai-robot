@@ -4,7 +4,7 @@
   "required": ["story_id", "plan_version", "updated", "tasks"],
   "properties": {
     "story_id": {"type":"string","pattern":"^US-[0-9]{3}$"}, "plan_version":{"type":"integer","minimum":1},
-    "updated":{"type":"string","format":"date"}, "tasks":{"type":"array","minItems":1,"items":{"$ref":"#/$defs/task"}}
+    "updated":{"type":"string","format":"date"}, "safety_basis_version":{"type":"integer","minimum":1}, "safety_basis_path":{"type":"string","pattern":"^materials/.+\\.md$"}, "tasks":{"type":"array","minItems":1,"items":{"$ref":"#/$defs/task"}}
   },
   "$defs": {
     "support":{"type":"object","additionalProperties":false,"required":["kind","seam","purpose","limitation"],"properties":{"kind":{"enum":["dummy","stub","fake","spy","mock","simulator","fixture"]},"seam":{"type":"string","minLength":1},"purpose":{"type":"string","minLength":1},"limitation":{"type":"string","minLength":1}}},

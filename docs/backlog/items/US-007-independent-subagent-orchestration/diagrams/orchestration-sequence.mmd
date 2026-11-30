@@ -1,0 +1,64 @@
+---
+config:
+  layout: elk
+---
+sequenceDiagram
+    actor Owner
+    participant Root as Root orchestrator
+    participant Worker as Bounded subagent
+    participant ReadyReview as Fresh readiness reviewer
+    participant Challenger as Fresh safety challenger
+    participant DeliveryReview as Fresh delivery reviewer
+    participant Story as Story dossier
+    participant Gate as Action/lifecycle gate
+
+    Owner->>Root: Intent, decision, or approval
+    Root->>Story: Read authoritative state
+    Root->>Root: Snapshot Git/content baseline
+    alt Required delegation unavailable
+        Root->>Story: Record unavailable and preserve state
+    else Delegation available
+        Root->>Worker: Bounded task packet and path allowlist
+        Worker-->>Root: Result or structured escalation
+    end
+    Root->>Root: Audit post-worker diff against baseline
+    opt Out-of-scope write found
+        Root->>Story: Reject handoff and preserve owner work
+    end
+    opt Readiness-delivery or safety profile
+        Root->>ReadyReview: Frozen basis and raw plan
+        ReadyReview-->>Root: Advisory recommendation and findings
+        Root->>Root: Adjudicate findings
+    end
+    opt Safety profile
+        Root->>Challenger: Raw plan and challenger contract
+        Challenger-->>Root: Advisory recommendation (not approval)
+    end
+    Root->>Story: Persist current review and dispositions
+    Root->>Gate: Request lifecycle transition
+    Gate-->>Root: Validate profile artifacts and root dispositions
+    opt Before hazardous or irreversible action
+        Root->>Gate: Revalidate identity, method, setup, and stop conditions
+        alt Material drift or contradictory evidence
+            Gate-->>Root: Pause dependent action
+            Root->>Challenger: Exceptional safety rechallenge
+            Challenger-->>Root: New recommendation
+        else Accepted basis remains current
+            Gate-->>Root: Continue to existing human approval gate
+        end
+    end
+    Root->>DeliveryReview: Raw delivery diff, tests, and evidence
+    DeliveryReview-->>Root: Advisory recommendation and findings
+    Root->>Root: Adjudicate and apply one correction pass
+    Root->>Story: Persist delivery review and dispositions
+    opt Worker and reviewer claims conflict
+        Root->>Root: Resolve evidence or record exceptional re-review
+        Root->>Gate: Block while safety or acceptance conflict remains
+    end
+    alt Consequential owner decision remains
+        Root->>Owner: Contextual decision request
+        Owner-->>Root: Decision or approval
+        Root->>Story: Persist accepted decision
+    else No owner decision remains
+        Root->>Story: Advance only if gates pass
+    end

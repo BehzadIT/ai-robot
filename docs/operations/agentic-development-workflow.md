@@ -30,11 +30,13 @@ flowchart LR
     Mentor --> Execute
 ```
 
-Use skills for repeatable work rather than persistent specialist personas:
+Use skills for repeatable procedures and dynamically instantiated subagents for
+bounded work or independent context. The root orchestrator remains human-facing;
+persistent platform personas are not used:
 
 | Skill | Responsibility |
 | --- | --- |
-| `refine-story` | Capture a Draft, discover context, ask consequential questions, and produce a decision-complete Ready story |
+| `refine-story` | Capture and refine a decision-complete Draft definition, then hand it to planning without changing it to Ready |
 | `plan-story` | Turn a decision-complete story into a deterministic task and verification plan |
 | `execute-story` | Implement a Ready story within ownership and approval boundaries, collecting claim-matched evidence |
 | `review-story` | Review readiness or delivery using only the technical lenses relevant to the risk |
@@ -49,10 +51,16 @@ observation or measurement is requested and reconciled into shared docs.
 The recent primary-source practices adapted into that contract are retained in
 [human-agent interaction practices](human-agent-interaction-practices.md).
 
-A fresh isolated reviewer is useful for broad, cross-subsystem, or
-safety-relevant changes. A standing fleet of firmware, electrical, mechanical,
-documentation, and safety agents would duplicate context and is not justified
-for the current solo project.
+Policy-version-2 stories use risk-proportional profiles: normal single-subsystem
+work receives delivery review, cross-subsystem or ownership-sensitive work adds
+readiness review, and hazardous or irreversible work adds a separate
+safety/irreversibility challenger. The root adjudicates recommendations and
+stops after one correction pass unless an explicit exceptional trigger exists.
+Platform research or
+implementation workers are created only for bounded tasks; a standing fleet of
+firmware, electrical, mechanical, documentation, and safety personas would
+duplicate context and is not justified. See `subagent-orchestration.md` for the
+manager contract, handoffs, messaging, and write containment.
 
 ## Embedded Evidence Ladder
 

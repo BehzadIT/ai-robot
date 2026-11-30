@@ -10,6 +10,8 @@ the consequential decision and meaningful handoff sections of the
 and [planning checklist](references/planning-checklist.md). Inspect docs,
 code/tests, Git, and analogues. Record `reuse`, `extend`, `adapt`, `replace`, or
 `no precedent`; retain non-trivial analysis under `materials/`.
+Follow the [subagent contract](../../../docs/operations/subagent-orchestration.md)
+for delegated research and independent readiness review.
 
 Resolve repository and precedent facts independently. When investigation
 reveals an unresolved owner decision that materially affects architecture,
@@ -29,8 +31,19 @@ ratings for planning when their scope and conditions are preserved; require
 physical evidence only for the as-built fact the decision needs.
 Prefer named red/green/refactor TDD. Use a bounded retained spike only for a
 genuine unknown; never silently promote prototype code. Render diagrams,
-validate, review, then mark Ready. Later material changes increment
+validate, perform the profile-specific Ready check, then mark Ready. Later material changes increment
 `plan_version` and append the change log.
+
+Select policy-version-2 `review_profile`: `focused` for tiny, `delivery` for
+normal single-subsystem work, `readiness-delivery` for cross-subsystem or
+ownership-sensitive work, and `safety` for safety-control, future-autonomy,
+hazardous, destructive, or irreversible work. Only the latter two profiles use
+a fresh readiness reviewer. `safety` also requires a challenger and
+`safety_basis_version` plus `safety_basis_path`; its recommendation is not
+physical approval. Retain the challenge basis in that dedicated file so
+unrelated plan changes do not invalidate it. Freeze the
+binding review basis before delegation. The root adjudicates findings and may
+apply one correction pass without automatic re-review.
 
 Finish with the meaningful-handoff template specialized to summarize the
 selected approach, task graph, acceptance coverage, test strategy, evidence

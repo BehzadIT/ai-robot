@@ -4,6 +4,8 @@ title: Concise Outcome Title
 status: draft
 priority: medium
 risk_class: normal
+review_policy_version: 2
+review_profile: delivery
 owner: parent-workspace
 created: "YYYY-MM-DD"
 updated: "YYYY-MM-DD"

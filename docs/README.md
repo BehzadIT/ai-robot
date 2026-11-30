@@ -63,6 +63,8 @@ Platform implementation details live in the child repositories.
   adapted for consequential questions, owner decisions, and lifecycle handoffs.
 - `operations/agentic-development-workflow.md`: active lightweight harness,
   repository skills, evidence ladder, learning, and diagram conventions.
+- `operations/subagent-orchestration.md`: root/subagent authority, delegation,
+  independent reviewers, messaging, handoffs, and write containment.
 - `learning/`: concise reusable embedded, electrical, control, measurement, and
   mechanical learning notes.
 - `verification/`: known issues, checklists, and project change notes.

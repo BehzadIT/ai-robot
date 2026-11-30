@@ -45,6 +45,26 @@ Within the authority granted by a task, agents should independently:
 Unknowns block only their dependent decisions. Unrelated work should continue
 when it remains safe and within scope.
 
+## Root And Subagent Interaction
+
+The root orchestrator is the sole human-facing agent. It owns questions,
+approvals, lifecycle state, integration, and final synthesis. Subagents perform
+bounded research, implementation, independent review, or adversarial challenge
+work and return structured handoffs to the root.
+
+Subagents never ask the owner directly, grant physical approval, broaden task
+scope, or mutate story state. They may message the root during work for missing
+authoritative input, conflicting evidence, a safety/irreversibility discovery,
+an ownership conflict, or a blocker. The root investigates before deciding
+whether the consequential-decision protocol requires owner input.
+
+Reviewer independence and challenge recommendations do not replace human or
+root authority. The root verifies evidence, records accepted, rejected, or
+deferred findings, and terminates ordinary review after one correction pass.
+Another reviewer is reserved for material safety drift, unresolved evidence
+conflict, or owner request. Detailed delegation and shared-workspace
+containment rules are in `subagent-orchestration.md`.
+
 ## Progressive Hardware Qualification
 
 A registry unknown is dormant context, not a standing assignment or project
