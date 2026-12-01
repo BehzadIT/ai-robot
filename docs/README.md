@@ -48,6 +48,9 @@ Platform implementation details live in the child repositories.
 - `assets/reference/`: component lists and general project source material.
 
 ## Operations And Verification
+
+- [ESP32–Pico architecture reassessment](operations/esp32-pico-architecture-reassessment.md):
+  current primary-source checks and implementation boundaries for US-008–US-014.
 - `operations/`: bring-up, troubleshooting, calibration, maintenance, and bench
   debugging workflows.
 - `operations/development-workspace.md`: canonical integrated VS Code workspace,

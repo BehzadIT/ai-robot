@@ -1,0 +1,14 @@
+---
+config:
+  layout: elk
+---
+flowchart LR
+    B["Boot / session reset"] --> N["Neutral: new acquisition generation"]
+    N -->|"Fresh eligible intent bound to current generation"| O["Owned by one source"]
+    O -->|"Fresh owner intent"| O
+    O -->|"Contender intent rejected; never queued"| O
+    O -->|"Release / timeout / session loss"| T["Neutral transition; invalidate cached intent"]
+    T -->|"Pico observes neutral"| N
+    O -->|"Control fault"| F["Faulted; output disabled"]
+    N -->|"Control fault"| F
+    F -->|"Eligible recover completes"| T

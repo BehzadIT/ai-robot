@@ -44,6 +44,21 @@ firmware should be treated as a no-network controller. It should not own
 Bluetooth, Wi-Fi, HTTP, or WebSocket responsibilities. Those network-facing
 roles belong to the ESP32 wireless gateway.
 
+### Clean-start messages separate control truth from diagnostics
+The 2026-12-01 planning baseline retains separate command/controller and raw-log
+UART paths, pending verification of actual wiring. Typed commands, status and
+completions use the command link; text logs are best-effort diagnostics. Fixed-size
+handoff and service-owned formatting keep transport and output waits outside the
+Pico control task. This adapts the existing small protocol rather than importing
+a vehicle middleware stack; see the [architecture reassessment](../operations/esp32-pico-architecture-reassessment.md).
+
+### Command sources use neutral handoff
+The owner selected release/timeout, a Pico-observed neutral transition, then fresh
+post-release intent before source acquisition. Sources do not preempt each other.
+An acquisition-generation fence must reject delayed pre-release contender intent;
+gateway receipt time alone cannot establish freshness. Viewer connections and
+recover actions do not acquire drive authority.
+
 ### Non-halting debug is preferred
 Breakpoint-style debugging is avoided for control-loop work because halting execution distorts PWM, encoder timing, and robot behavior.
 

@@ -10,6 +10,38 @@ shown fragile startup behavior. The next control firmware should be able to
 boot, enumerate over USB, and run the control loop without requiring Pico
 Wi-Fi/CYW43 initialization.
 
+## Roadmap And Story Ownership
+
+This file remains the cross-platform roadmap. Steps 1–3 remain Done; their
+completion is retained without requalification in this decomposition. Remaining
+work is tracked by the seven stories below. US-008 is Ready; US-009–US-014 remain Draft. Story definitions own scope and acceptance criteria; their implementation plans own tasks, tests and gates. Draft capture does not mean refinement or Ready planning is complete.
+
+Initial implementation plans for all seven stories were added on 2026-12-01
+without a separate refinement pass, as requested. They include task DAGs, AC
+coverage, test doubles, evidence and physical gates. US-008 subsequently completed definition refinement, concrete acceptance limits and its focused root Ready check. The other six definitions remain Draft until remaining contract/acceptance decisions and their Ready checks are closed.
+The [architecture reassessment](esp32-pico-architecture-reassessment.md) records
+current primary-source research and the concrete reuse/adaptation decisions.
+
+| Original step | Current scope / story |
+| --- | --- |
+| 4 | Partially covered by completed US-006; [US-008: gateway log access](../backlog/items/US-008-gateway-log-access/README.md) finishes the log route and preserves the lifecycle baseline. |
+| 5 | [US-009: bounded heartbeat/status transport](../backlog/items/US-009-bounded-esp32-pico-transport/README.md), including real Pico return telemetry. |
+| 6 | [US-010: command admission and source ownership](../backlog/items/US-010-pico-command-admission-source-ownership/README.md), with motor output disabled. |
+| 7, encoder slice | [US-011: clean Pico encoder feedback](../backlog/items/US-011-clean-pico-encoder-feedback/README.md), with motor output disabled. |
+| 7, motion slice | [US-012: safe drivetrain control](../backlog/items/US-012-safe-clean-pico-drivetrain/README.md), after admission, encoder and motor-disabled Android qualification. |
+| 8, control slice | [US-013: Android through ESP32](../backlog/items/US-013-android-control-through-esp32/README.md), moved before motor bring-up and qualified with output disabled. |
+| 8, diagnostics slice | [US-014: structured gateway diagnostics](../backlog/items/US-014-structured-gateway-diagnostics/README.md), independent of motor enable. |
+
+The recorded 2026-11-30 baseline is a clean Pico USB-heartbeat skeleton and an
+IDF 6.1.1 ESP32 gateway with qualified WebSocket lifecycle behavior. Legacy UART,
+controller and drivetrain implementations are reuse candidates, not proof of
+clean-runtime integration. See EV-2026-005 and EV-2026-006 below.
+
+US-006's remaining extended Wi-Fi outage/recovery, boot/reset repetition and
+intermittent timeout investigation stay separate follow-ups. Destructive legacy
+SDK cleanup is also outside these seven stories. Their reactivation conditions
+remain in [US-006 deferred work](../backlog/items/US-006-migrate-esp32-platform-to-esp-idf-6-1-1/materials/deferred-work.md).
+
 ## Architecture target
 - Android and Linux clients connect to ESP32 WebSocket endpoints.
 - ESP32 owns Wi-Fi, WebSocket routing, logs, stats, diagnostics, BLE controller
@@ -35,6 +67,11 @@ Wi-Fi/CYW43 initialization.
   I/O.
 - Protect shared resources such as USB logging, UART peripherals, queues, and
   shared status snapshots with short critical sections only.
+- Core 1 publishes fixed-size log records/status without waiting; core 0 service
+  work owns formatting and USB/UART output in bounded batches. Replace the
+  skeleton's synchronous control-task logging before transport integration.
+  Existing mailbox spinlocks and string/vector DTOs are not automatically
+  suitable for deterministic inter-core use.
 - Prefer dropping best-effort logs/status over delaying command freshness or
   the control loop.
 
@@ -48,6 +85,14 @@ Wi-Fi/CYW43 initialization.
   no-network runtime skeleton and a planned bounded ESP32-to-Pico handoff.
 - Keep every step small enough that a boot, RTOS, transport, or safety failure
   can be isolated without debugging the full old migrated firmware again.
+- Preserve step numbers for traceability rather than treating them as a strict
+  execution order. The main chain is US-008 -> US-009 -> US-010 -> US-013 ->
+  US-012. US-011 can be developed independently with motor output disabled and
+  also gates US-012. US-014 follows US-009 and can proceed without motor enable,
+  reporting unavailable control state explicitly until admission is integrated.
+- Qualify production Android routing and Pico admission with motor output
+  disabled before motor bring-up. Do not infer motion qualification from that
+  integration; US-012 owns the physical motion and stop evidence.
 
 ## Step 1 (Done): C++ bench loop tooling
 Add a clean Pico SDK app and host-side flash/reboot helper before rebuilding
@@ -141,15 +186,19 @@ Success checks:
 Add the smallest ESP32 gateway shape needed before Pico control logic depends
 on the new transport boundary.
 
+Status: partially covered by US-006 / EV-2026-006 for existing `/ws` lifecycle,
+readiness, reconnect and capacity. US-008 owns the remaining log-route work;
+this step is not marked Done because `/ws/logs` and its data path remain open.
+
 Implementation requirements:
 - Keep current `/ws` telemetry behavior working for existing bench tools.
 - Confirm or preserve multiple connected WebSocket clients.
 - Prefer one ESP32 HTTP/WebSocket server with multiple routes rather than
   multiple independent servers.
-- Introduce planned routes in this order:
+- Introduce planned routes as separate capabilities:
   - `/ws/logs` for line-oriented logs
-  - `/ws/stats` later for structured status
-  - `/ws/control` later for Android operator-intent transport
+  - `/ws/control` in US-013 after motor-disabled admission is qualified
+  - `/ws/stats` in US-014, independently of motor enable
 - Keep `/healthz` available.
 - Preserve the ESP-IDF 6 handshake fix: its HTTP server skips the ordinary URI
   handler during WebSocket upgrade, so admission and client initialization use
@@ -179,11 +228,18 @@ Implementation requirements:
 - Define a tiny UART frame for gateway heartbeat/status.
 - Reconcile framing with the existing Xbox snapshot transport rather than
   introduce an incompatible parallel protocol without an explicit decision.
+- Retain separate command/controller and raw-log UART paths as the planning
+  baseline. Extend the existing version/type/length/CRC envelope while preserving
+  snapshot bytes; typed status and completions return on the command link rather
+  than being inferred from log text. Confirm physical return wiring just in time.
+  Shared golden byte fixtures must agree on both MCU implementations.
 - Include enough metadata for Pico-side freshness checks.
 - Core 0 receives ESP32 UART bytes, parses frames, validates CRC/schema/ranges,
   and publishes fixed-size DTOs into a bounded mailbox.
 - Core 1 consumes mailbox DTOs during its control tick but initially only logs
   or adopts neutral state.
+- Core 1 emits only bounded records/snapshots for later service-side logging;
+  it does not call printf/fflush or block on diagnostic I/O.
 - Bad frames must be rejected without disrupting the receive loop.
 - UART ingress/parsing must not run inside the core 1 control loop.
 - Add a bounded Pico-to-ESP32 log/status return path, retaining USB diagnostics;
@@ -202,6 +258,10 @@ Success checks:
 Import the old Pico command-admission semantics into the clean control task,
 but keep actuator output disabled.
 
+US-010 owns admission and source policy using bounded test intent. US-013 owns
+the production WebSocket control route and Android integration; it is not a
+prerequisite for US-010, avoiding a circular dependency.
+
 Implementation requirements:
 - Add the bounded operator-intent DTO to the ESP32-to-Pico UART frame.
 - Core 1 admits ESP32-routed operator intent into the clean command-admission
@@ -210,6 +270,14 @@ Implementation requirements:
   implementing story must define source ownership/takeover between Xbox and
   Android/Linux control clients; multiple connections must not imply shared drive
   authority.
+- Owner selected neutral handoff on 2026-12-01: no preemption; the owner source
+  releases or times out, Pico observes neutral, then a fresh post-release command
+  may acquire ownership. Previously rejected contender intent is never replayed.
+  Retain source-scoped operator stop and independent Pico-local fault/stale stop.
+- Keep transport liveness separate from operator freshness. Use local monotonic
+  receive age and per-source/session sequence fencing; unrelated MCU clocks and
+  global cross-source sequence magnitudes cannot decide admission. Valid steady
+  Xbox heartbeat frames remain acceptable with repeated input-state sequence.
 - Pico owns stale-command stop behavior.
 - Pico owns recover semantics.
 - Pico owns final motor permission, but actuator output remains disabled in
@@ -231,6 +299,11 @@ Success checks:
 Import drivetrain, encoder, PID, watchdog, and motor-output logic from the old
 Pico C++ tree into the clean app in hardware-safe slices.
 
+US-011 owns encoder feedback with motor output disabled. US-012 owns drivetrain
+and motor enable, and depends on US-010, US-011 and the motor-disabled Android
+path in US-013. The original step number does not put motion before Android
+integration.
+
 Implementation requirements:
 - Reuse old Pico control logic only through the clean control-task boundary.
 - Keep transport/protocol code outside the drivetrain and motor authority.
@@ -248,7 +321,9 @@ Success checks:
 
 ## Step 8: Android through ESP32 and gateway diagnostics
 Move Android wireless control to the ESP32 gateway after the Pico clean control
-path has proven command admission and safe motor behavior.
+path has proven motor-disabled command admission, and before motor bring-up.
+US-013 qualifies this path without actuator output. US-014 separately adds
+structured diagnostics; neither requires motion to demonstrate its outcome.
 
 Implementation requirements:
 - Android remains a WebSocket client.
@@ -262,11 +337,18 @@ Implementation requirements:
 - Keep log and stats delivery best-effort and droppable under backpressure.
 - Keep command heartbeat and controller transport independent from log broadcast
   work.
+- A separate route on one server does not establish scheduling isolation. Bound
+  outstanding telemetry work and sends, release client-registry locks before I/O,
+  and measure control admission/timeout behavior under slow-reader/log load.
+- Correlate acknowledgements to Pico results and the exact client session;
+  gateway receipt or a successful WebSocket send is not Pico acceptance.
 
 Success checks:
 - Android can connect to ESP32 gateway.
 - Android can send drive, stop, and recover intent through ESP32 to Pico.
 - Pico remains the system that admits, rejects, times out, and executes motion.
+- In US-013, admission and target/stop state are observed with motor output
+  disabled; physical execution and stopping evidence belongs to US-012.
 - Android or a Linux client can view stats while logs are active.
 - Log flooding does not block command heartbeat.
 - Stats continue across client reconnects.

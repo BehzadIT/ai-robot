@@ -1,0 +1,10 @@
+---
+config:
+  layout: elk
+---
+flowchart LR
+    T001["T001 Baseline"] --> T002["T002 Contract gate"]
+    T002 --> T003["T003 Isolated behavior"]
+    T003 --> T004["T004 Integration and faults"]
+    T004 --> T005["T005 Device or bench evidence"]
+    T005 --> T006["T006 Closure and review"]

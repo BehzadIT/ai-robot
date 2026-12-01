@@ -215,6 +215,15 @@ authority away from Pico.
 - Pico command freshness and stop behavior do not depend on Android, ESP32, log
   delivery, or client reconnection.
 - Logs and statistics are best-effort and may be dropped under backpressure.
+- Clean-start planning uses separate command/controller and raw-log UART paths;
+  typed control results/status use the command link, while text logs never act
+  as command acknowledgements. Actual wiring is verified before dependent use.
+- Core 1 publishes bounded fixed-size records/snapshots without waiting on
+  formatting, logging or transport I/O; service work drains diagnostics in
+  bounded batches. Core affinity alone does not establish timing isolation.
+- Command-source handoff requires release/timeout, a Pico-observed neutral
+  transition and fresh post-release intent. Rejected contender intent is not
+  queued for takeover. Gateway liveness does not renew operator command age.
 - Transport parsing and other unbounded service work do not run in the
   timing-critical control loop.
 - Current behavior, approved target behavior, and exploratory capabilities are
@@ -233,4 +242,6 @@ authority away from Pico.
 - Telemetry protocol: `../interfaces/telemetry-protocol.md`
 - Clean-start implementation sequence:
   `../operations/esp32-gateway-pico-control-clean-start-plan.md`
+- Researched clean-start implementation baseline:
+  `../operations/esp32-pico-architecture-reassessment.md`
 - Known issues: `../verification/known-issues-and-open-questions.md`

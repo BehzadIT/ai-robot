@@ -1,0 +1,20 @@
+---
+config:
+  layout: elk
+---
+flowchart LR
+    A["Android / control clients"] --> W["ESP32 WebSocket control adapter"]
+    X["Bluetooth controller"] --> N["ESP32 normalized snapshot"]
+    W --> U["Single command UART owner"]
+    N --> U
+    U <-->|"Framed intent / heartbeat / typed results"| P["Pico core 0 bounded parser and TX"]
+    P --> M["Fixed DTOs: latest state plus reserved events"]
+    M --> C["Pico core 1 admission and control"]
+    C --> O["Pico-only motor HAL; disabled until US-012"]
+    C --> S["Bounded typed status and log records"]
+    S --> P
+    P -->|"Separate best-effort log UART"| L["ESP32 bounded log bridge"]
+    L --> V["Log viewers: /ws and /ws/logs"]
+    P --> D["Local USB diagnostics"]
+    U --> T["Gateway stats adapter"]
+    T --> Q["Android / Linux stats viewers"]

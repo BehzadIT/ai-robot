@@ -14,6 +14,23 @@ US-NNN`; `Review US-NNN for readiness`.
 Only the section between the markers below is generated. Edit the rest normally.
 
 <!-- BEGIN GENERATED STORY INDEX -->
+### Draft
+
+| ID | Title | Priority | Dependencies |
+| --- | --- | --- | --- |
+| `US-009` | [Bounded ESP32–Pico Heartbeat And Status Transport](items/US-009-bounded-esp32-pico-transport/README.md) | high | US-008 (blocks), US-003 (informs) |
+| `US-010` | [Pico Command Admission And Source Ownership Without Motor Output](items/US-010-pico-command-admission-source-ownership/README.md) | high | US-009 (blocks), US-003 (informs) |
+| `US-011` | [Clean Pico Encoder Feedback](items/US-011-clean-pico-encoder-feedback/README.md) | high | US-003 (informs), US-010 (informs) |
+| `US-012` | [Safe Clean Pico Drivetrain Control](items/US-012-safe-clean-pico-drivetrain/README.md) | high | US-010 (blocks), US-011 (blocks), US-013 (blocks), US-003 (informs) |
+| `US-013` | [Android Control Through ESP32 With Motor Output Disabled](items/US-013-android-control-through-esp32/README.md) | high | US-010 (blocks), US-008 (informs), US-003 (informs) |
+| `US-014` | [Structured Gateway Diagnostics](items/US-014-structured-gateway-diagnostics/README.md) | medium | US-009 (blocks), US-010 (informs), US-013 (informs) |
+
+### Ready
+
+| ID | Title | Priority | Dependencies |
+| --- | --- | --- | --- |
+| `US-008` | [ESP32 Gateway Log Access](items/US-008-gateway-log-access/README.md) | high | US-006 (blocks) |
+
 ### In Progress
 
 | ID | Title | Priority | Dependencies |
