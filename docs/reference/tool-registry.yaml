@@ -294,3 +294,23 @@ tools:
         locator: Enventor Ratcheting Wrench Set
     question_ids: [Q-US002-012, Q-US002-015]
     notes: []
+  - id: tool-bondhus-10999-01
+    name: Bondhus 10999 metric ball-end hex key set
+    category: hand-tool
+    manufacturer: Bondhus
+    model: "10999 / 763MBLX9"
+    availability: available
+    condition: needs-check
+    owner_familiarity: unknown
+    capabilities: [Metric internal hex fastener assembly, angled access using ball end]
+    ranges_and_accuracy: ["1.5, 2, 2.5, 3, 4, 5, 6, 8, 10 mm; no torque measurement"]
+    limitations: [Exact Amazon ASIN and current listing availability unverified, actual condition unverified]
+    compatible_materials: []
+    accessories: [Red storage holder]
+    safety_requirements: [Use straight end for high torque, avoid rounded fasteners, isolate electrical power before service]
+    suitable_robot_tasks: [Chassis fasteners, motor mount service, PCB mounting]
+    unsuitable_tasks: [Calibrated torque application, energized electrical work]
+    provenance:
+      - owner_report: "2026-12-01: owner supplied Amazon.de purchase listing screenshot; model and nine sizes visible. High identification confidence; exact ASIN unresolved."
+    question_ids: [Q-US002-012, Q-US002-015]
+    notes: ["Commercial title: Bondhus 10999 763MBLX9 9pc Hex Key Set Ball End 1.5-10mm, Red. Manufacturer reference: https://bondhus.com/; exact product documentation not independently verified."]
