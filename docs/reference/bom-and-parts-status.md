@@ -23,6 +23,7 @@ record's questions and claim provenance before relying on a hardware fact.
 | `component-hcsr04-sensors-01` | HC-SR04 ultrasonic sensors | sensor | documented-unverified | unknown | not-tested |
 | `component-vl53l0x-sensors-01` | VL53L0X time-of-flight sensor modules | sensor | documented-unverified | unknown | not-tested |
 | `component-dyp-a02-sensor-01` | DYP-A02-V2.0 waterproof ultrasonic sensor | sensor | documented-unverified | unknown | not-tested |
+| `component-dollatek-tca9548a-01` | DollaTek TCA9548A eight-channel I2C multiplexer | interface | owner-reported | unknown | not-tested |
 | `component-legacy-520-motors-01` | Legacy 520 encoder DC gearmotors | actuator | documented-unverified | legacy | unknown |
 | `component-power-protection-01` | Power fuse, disconnect, switch, connectors, and high-current wiring | power | suspected-missing | unknown | unknown |
 | `component-prototyping-stock-01` | Electronics prototyping stock | consumable | documented-unverified | not-applicable | not-tested |
