@@ -37,6 +37,18 @@ legacy and must not be used for the upgraded drivetrain.
   It does not establish the current expanded width, hole locations, tolerances,
   or as-built clearances.
 
+## Canonical geometry reference and evidence boundary
+
+| Geometry | Dimensions (mm) | Authority |
+| --- | --- | --- |
+| Original stock vehicle envelope | 273 × 193 × 94 | Vendor nominal; not current robot |
+| Original base plate | 270 × 143 | Vendor drawing; not current robot |
+| Proposed expansion | 300 length; 100 to 172 internal width | Historical generated design note; not owner measurement |
+| Current assembled robot overall length, width and height | Unknown | Owner has not confirmed exact dimensions |
+| Current internal clearances and deck dimensions | Unknown | Physical measurement required |
+
+The owner clarified on 2026-12-01 that no exact current overall chassis dimensions were supplied in this session. Retain the [historical expansion design](../../../mechanical/robot-chassis-expansion-design.txt) as a candidate design reference only. Do not equate its 172 mm internal width with overall vehicle width, or its 300 mm length with a measured assembled envelope. Do not derive current robot dimensions from bracket dimensions. The historical 16-bracket count, 36 mm per-side expansion and 2 mm plate thickness are not confirmed as built. Its proposed 2.5 mm washer bore is not a normal M3 clearance hole and requires verification before use. This section is the common reference for chassis geometry until owner measurements supersede it.
+
 ## Safety, Fit, and Inspection
 
 Secure the tracks and chassis before powered motion, fitting, cutting, or
@@ -89,8 +101,7 @@ states and provenance.
 
 Metal brackets were used to extend the chassis because the original internal
 space was insufficient. Existing expansion-note dimensions remain design
-values, not measured as-built geometry. The exact purchased bracket listing
-is not identified by the supplied screenshots.
+values, not measured as-built geometry. A later supplied screenshot identifies the Dayalo commercial product; whether every installed bracket is that exact variant remains unverified.
 
 Magnets are intended for a possible future removable upper cover, not a
 confirmed installed feature. Exact magnet identity, quantity, retention
