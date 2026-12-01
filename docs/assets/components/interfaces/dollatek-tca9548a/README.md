@@ -83,3 +83,9 @@ A successful address scan alone does not qualify ranging or safety behavior.
   and [datasheet](https://www.ti.com/lit/ds/symlink/tca9548a.pdf).
   Original vendor PDF acquisition, hash registration and formal curation
   remain pending; these external links are navigation, not a curated source pack.
+
+## Visual geometry references
+
+Supplemental SVGs for identification only; not verified manufacturing geometry or wiring diagrams.
+
+![dollatek-hw617.svg](../../geometry/dollatek-hw617.svg)
