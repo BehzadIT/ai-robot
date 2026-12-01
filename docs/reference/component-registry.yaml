@@ -391,10 +391,17 @@ components:
       - key: modification.expanded_width
         value: 172
         unit: mm
-        state: documented-unverified
+        state: planned
+        notes: Historical proposed internal width only; current assembled internal and overall dimensions are unknown.
         provenance:
           - source_id: source-chassis-expansion-note
             locator: Chassis Dimensions
+      - key: geometry.current_envelope
+        value: {length_mm: null, width_mm: null, height_mm: null}
+        state: unknown
+        provenance:
+          - owner_report: "2026-12-01: owner clarified exact assembled dimensions were not supplied in this session."
+        notes: Canonical chassis dossier separates original vendor envelope, historical proposed internal dimensions and unknown current geometry.
       - key: modification.bracket_purpose
         value: "Metal brackets used to extend chassis because original internal space was insufficient; existing expansion design remains candidate geometry, not measured as built."
         state: owner-reported
@@ -855,7 +862,7 @@ components:
     known_failure_modes: [Wrong pitch, galvanic corrosion, creep, loose vibration joint, conductive washer used where insulation is required]
     claims:
       - key: inventory.documented_items
-        value: [M2-M5 grade 10.9 screw/nut kit, stainless washers, nylon washers, rubber washers, copper washers]
+        value: [M2-M5 screw/nut kit (historical grade 10.9 unverified), metal washers (alloy unresolved), nylon washers, rubber washers, copper washers]
         state: documented-unverified
         provenance:
           - source_id: source-complete-component-list
@@ -876,7 +883,7 @@ components:
         provenance:
           - owner_report: "2026-12-01: owner supplied Amazon.de listing screenshot; high commercial identity confidence; package quantities are not purchased or remaining quantities. Exact Amazon listing availability not independently verified; cited external references where available."
       - key: inventory.leryati_nylon_detail
-        value: "Leryati Plastic Washers Pack of 500 Spacers Plastic, eight sizes, black nylon. Advertised OD x thickness mm and package counts: M2 5x1 (100), M2.5 5x1 (100), M3 6x1 (100), M4 8x1 (50), M5 10x1 (50), M6 12x1.2 (50), M8 16x1.4 (40), M10 20x2 (10). Historical 5 mm thickness incorrect for pictured assortment. ASIN unresolved. Verify bore and creep under clamp load; not structural lock washers."
+        value: "Leryati Plastic Washers Pack of 500 Spacers Plastic, eight sizes, black nylon. Advertised OD x thickness mm and package counts: M2 5x1 (100), M2.5 5x1 (100), M3 6x1 (100), M4 8x1 (50), M5 10x1 (50), M6 12x1.2 (50), M8 16x1.4 (40), M10 20x2 (10). Historical 5 mm thickness does not apply to the pictured assortment. ASIN unresolved. Verify bore and creep under clamp load; not structural lock washers."
         state: documented-unverified
         provenance:
           - owner_report: "2026-12-01: owner supplied Amazon.de listing screenshot; high commercial identity confidence; package quantities are not purchased or remaining quantities. Exact Amazon listing availability not independently verified; cited external references where available."
@@ -886,8 +893,8 @@ components:
         provenance:
           - owner_report: "2026-12-01: owner supplied Amazon.de screenshots; high commercial identity confidence; package contents only, purchased and remaining quantities unknown; current Amazon availability and exact URL not independently confirmed. External references in claim."
       - key: inventory.adnewx_copper
-        value: "ADNEWX Copper Sealing Rings Assortment M5-M22 Pack of 150; 15 sizes, advertised 10 each. ID x OD x thickness mm: 5x9x1, 6x10x1, 6x12x1, 8x12x1, 10x14x1, 10x16x1, 10x18x1, 12x16x1, 12x18x1.5, 14x18x1, 14x20x1.5, 16x22x1.5, 18x24x1.5, 20x26x1.5, 22x28x1.5. Screenshot has conflicting callouts for 6x10 and 22x28; matrix corroborated by secondary listing https://www.nextag.de/shopping/products?search=kupferringe-sortiment . Verify actual dimensions; copper grade and hardness unknown; electrically conductive, not qualified as structural locking washers or battery interconnects."
-        state: documented-unverified
+        value: "ADNEWX Copper Sealing Rings Assortment M5-M22 Pack of 150; 15 sizes, advertised 10 each. ID x OD x thickness mm: 5x9x1, 6x10x1, 6x12x1, 8x12x1, 10x14x1, 10x16x1, 10x18x1, 12x16x1, 12x18x1.5, 14x18x1, 14x20x1.5, 16x22x1.5, 18x24x1.5, 20x26x1.5, 22x28x1.5. Screenshot has conflicting callouts for 6x10 and 22x28; these two sizes are candidate interpretations, not confirmed dimensions. Verify actual dimensions; copper grade and hardness unknown; electrically conductive, not qualified as structural locking washers or battery interconnects."
+        state: conflicting
         provenance:
           - owner_report: "2026-12-01: owner supplied Amazon.de product screenshots; high product identity confidence, exact ASIN and original URL unresolved after search; listing availability not independently verified; advertised package quantities only. External references in claim where available."
     question_ids: [Q-US002-013]
