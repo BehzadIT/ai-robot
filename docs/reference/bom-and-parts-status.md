@@ -48,8 +48,8 @@ record's questions and claim provenance before relying on a hardware fact.
 | `tool-wiha-side-cutters-01` | Wiha electronic side cutters | hand-tool | unknown | needs-check |
 | `tool-bosch-pliers-set-01` | Bosch professional pliers set | hand-tool | unknown | needs-check |
 | `tool-yurinwoo-cutting-disc-set-01` | YURINWOO cutting-disc set | fabrication | available | needs-check |
-| `tool-baer-tap-drill-set-01` | Baer tap and drill set | fabrication | unknown | needs-check |
-| `tool-professional-file-set-01` | Professional file set | fabrication | unknown | needs-check |
+| `tool-baer-tap-drill-set-01` | Baer tap and drill set | fabrication | available | needs-check |
+| `tool-professional-file-set-01` | PRESCH five-piece workshop file set | fabrication | available | needs-check |
 | `tool-newaner-protractor-01` | Newaner 360-degree digital protractor | measurement | available | needs-check |
 | `tool-oregon-face-shield-01` | Oregon polycarbonate face shield | safety | available | needs-check |
 | `tool-workholding-unknown-01` | Workshop vise, clamps, and sacrificial backing | workholding | unknown | unknown |
