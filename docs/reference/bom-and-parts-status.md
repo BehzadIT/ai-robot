@@ -45,7 +45,7 @@ record's questions and claim provenance before relying on a hardware fact.
 | `tool-ruzizao-bench-supply-01` | RUZIZAO adjustable bench power supply | measurement | unknown | needs-check |
 | `tool-yihua-898bd-01` | Yihua 898BD soldering and hot-air station | electronics-assembly | unknown | needs-check |
 | `tool-icrimp-micro-connector-01` | iCRIMP micro-connector crimping tool | electronics-assembly | available | needs-check |
-| `tool-wiha-side-cutters-01` | Wiha electronic side cutters | hand-tool | unknown | needs-check |
+| `tool-wiha-side-cutters-01` | Wiha electronic side cutters | hand-tool | available | needs-check |
 | `tool-bosch-pliers-set-01` | Bosch professional pliers set | hand-tool | unknown | needs-check |
 | `tool-yurinwoo-cutting-disc-set-01` | YURINWOO cutting-disc set | fabrication | available | needs-check |
 | `tool-baer-tap-drill-set-01` | Baer tap and drill set | fabrication | available | needs-check |
