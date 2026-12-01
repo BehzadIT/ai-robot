@@ -51,3 +51,11 @@ verify regulator voltage and current capacity, identify branch fuses and
 wire gauges, and confirm board ratings and mounting isolation. Do not feed
 traction current through these boards without qualification. This report does
 not close the existing protection questions.
+
+## Visual geometry references
+
+Supplemental SVGs for identification only; not verified manufacturing geometry or wiring diagrams.
+
+![onpira-w2x12.svg](../../geometry/onpira-w2x12.svg)
+
+![evemodel-24plus2.svg](../../geometry/evemodel-24plus2.svg)
