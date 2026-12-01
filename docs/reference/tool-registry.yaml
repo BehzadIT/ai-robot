@@ -155,44 +155,46 @@ tools:
     name: Baer tap and drill set
     category: fabrication
     manufacturer: Baer
-    model: M3-M12 set
-    availability: unknown
+    model: "HSSG short machine taps M3-M12, 15-piece set"
+    availability: available
     condition: needs-check
     owner_familiarity: unknown
     capabilities: [Metric tapping, pilot drilling]
-    ranges_and_accuracy: [M3x0.5 through M12x1.5 documented]
-    limitations: [Exact drill sizes, sharpness, material compatibility, lubricant, and workholding unknown]
+    ranges_and_accuracy: ["M3x0.5, M4x0.7, M5x0.8, M6x1.0, M8x1.25, M10x1.5, M12x1.75; ISO2/6H; corresponding drills 2.5/3.3/4.2/5.0/6.8/8.5/10.2 mm"]
+    limitations: ["Manufacturer specifies machinable materials up to 800 N/mm², straight flute form D, through and blind holes up to 2xD, external lubrication; no external threading dies shown despite Amazon title; actual tool condition and material fit unverified"]
     compatible_materials: []
-    accessories: [DIN 1814 tap wrench documented]
+    accessories: ["Seven taps, seven core drills, adjustable M1-M12 tap wrench, metal case"]
     safety_requirements: [Secure workpiece, use correct pilot, alignment, lubricant, backing, eye protection, and chip control]
     suitable_robot_tasks: [Threaded bracket or plate work after material and geometry review]
     unsuitable_tasks: [Hand-held tapping of unsecured robot parts]
     provenance:
       - source_id: source-complete-component-list
         locator: Baer Tap and Drill Set M3-M12
+      - owner_report: "2026-12-01: owner supplied Amazon.de product screenshot; manufacturer reference in notes; exact Amazon availability and physical condition unverified."
     question_ids: [Q-US002-011, Q-US002-012, Q-US002-014, Q-US002-015]
-    notes: []
+    notes: ["Manufacturer reference: https://baer.tools/en/p/baer-set-hssg-short-machine-taps-drill-bits-tap-holder-m-3-12-cfcee1df4ddd4dcfb30f795b863a739a ; exact Amazon ASIN unresolved; high product match confidence. Historical M12x1.5 corrected to M12x1.75."]
   - id: tool-professional-file-set-01
-    name: Professional file set
+    name: PRESCH five-piece workshop file set
     category: fabrication
-    manufacturer: null
-    model: null
-    availability: unknown
+    manufacturer: PRESCH
+    model: "5-piece Hieb 2 with roll bag"
+    availability: available
     condition: needs-check
     owner_familiarity: unknown
     capabilities: [Manual shaping, deburring, finishing]
-    ranges_and_accuracy: [Flat, round, half-round, triangular, and square files documented]
+    ranges_and_accuracy: ["Five profiles: flat, half-round, round, triangular, square; 200 mm file length, 310 mm overall; Hieb 2 medium cut"]
     limitations: [Cut, size, handle security, and material loading behavior unknown]
     compatible_materials: []
-    accessories: []
+    accessories: [Roll bag, fitted handles]
     safety_requirements: [Secure workpiece, use handled files, eye protection, control sharp swarf]
     suitable_robot_tasks: [Deburring and controlled adapter fitting after dimensional plan]
     unsuitable_tasks: [Freehand alteration without measurement and fit limits]
     provenance:
       - source_id: source-complete-component-list
         locator: Professional File Set
+      - owner_report: "2026-12-01: owner supplied Amazon.de product screenshot; manufacturer reference in notes; exact Amazon availability and physical condition unverified."
     question_ids: [Q-US002-012, Q-US002-014, Q-US002-015]
-    notes: []
+    notes: ["Manufacturer confirms hardened carbon steel and medium cut: https://www.presch-tools.com/products/feilenset-5tlg ; exact Amazon ASIN unresolved; high match confidence."]
   - id: tool-newaner-protractor-01
     name: Newaner 360-degree digital protractor
     category: measurement
