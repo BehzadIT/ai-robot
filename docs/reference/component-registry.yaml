@@ -704,6 +704,21 @@ components:
         state: documented-unverified
         provenance:
           - owner_report: "2026-12-01: owner supplied Amazon.de screenshots; high commercial identity confidence; package contents only, purchased and remaining quantities unknown; current Amazon availability and exact URL not independently confirmed. External references in claim."
+      - key: inventory.elegoo_resistors
+        value: "ELEGOO 525-piece 17-value axial metal-film resistor kit; advertised 0.25 W, ±1% (not meaningful for zero-ohm jumper), 0.55 mm leads. Package 25 each: 0,10,20,47,470,2200,4700,22000,47000,100000,220000,470000,1000000 ohms; 50 each: 100,220,1000,10000 ohms. Title 0–10k conflicts with label and manufacturer range 0–1M. Manufacturer https://www.elegoo.com/products/elegoo-resistor-kit ; secondary https://eltronics.shop/products/elegoo-resistor-kit . Verify resistance, working voltage, power derating and zero-ohm jumper rating before use."
+        state: documented-unverified
+        provenance:
+          - owner_report: "2026-12-01: owner supplied Amazon.de product screenshots; high product identity confidence, exact ASIN and original URL unresolved after search; listing availability not independently verified; advertised package quantities only. External references in claim where available."
+      - key: inventory.aukenien_ceramic
+        value: "AUKENIEN 24 Value 600 Piece Ceramic Capacitor Set 10pF to 100nF; advertised 25 each: 10,20,30,47,56,68,100,220,330,470,560,680 pF; 1,2.2,3.3,4.7,5.6,6.8,10,22,33,47,68,100 nF. Radial ceramic discs; voltage, tolerance, dielectric, temperature coefficient and pitch unverified. Do not select solely by capacitance for safety-critical or power circuits."
+        state: documented-unverified
+        provenance:
+          - owner_report: "2026-12-01: owner supplied Amazon.de product screenshots; high product identity confidence, exact ASIN and original URL unresolved after search; listing availability not independently verified; advertised package quantities only. External references in claim where available."
+      - key: inventory.aukenien_electrolytic
+        value: "AUKENIEN 23 Value 288 Pieces Elkos Capacitor Assortment Electrolytic Capacitor Set 10uF to 2200uF 10V 16V 25V 35V 50V. Package matrix capacitance uF / V / can diameter x height mm / count: 10/25/4x7/40; 47/10/4x7/40; 47/25/5x11/20; 47/50/6x11/15; 100/25/5x11/20; 100/50/6x11/15; 220/10/5x11/20; 220/16/6x11/15; 220/25/6x11/15; 330/25/8x12/10; 330/35/10x13/5; 470/16/8x12/10; 470/25/8x12/10; 470/50/10x20/5; 1000/10/8x11/10; 1000/16/10x16/5; 1000/25/10x17/5; 1000/35/13x20/4; 1500/16/10x20/5; 2200/10/10x17/5; 2200/25/13x20/5; 2200/16/10x20/5; 2200/50/16x30/4. Polarized radial aluminum electrolytics; ESR, ripple, lifetime, temperature and lead pitch unverified. Never place 10 V parts on 12 V class battery rail; 16 V parts have little margin over 14.6 V full charge and transients; verify rail maxima and derating."
+        state: documented-unverified
+        provenance:
+          - owner_report: "2026-12-01: owner supplied Amazon.de product screenshots; high product identity confidence, exact ASIN and original URL unresolved after search; listing availability not independently verified; advertised package quantities only. External references in claim where available."
     question_ids: [Q-US002-013]
     notes:
       - "Supplemental visual geometry: docs/assets/components/geometry/voogenzek-pcb-kit.svg; not a verified CAD footprint."
@@ -860,6 +875,11 @@ components:
         state: documented-unverified
         provenance:
           - owner_report: "2026-12-01: owner supplied Amazon.de screenshots; high commercial identity confidence; package contents only, purchased and remaining quantities unknown; current Amazon availability and exact URL not independently confirmed. External references in claim."
+      - key: inventory.adnewx_copper
+        value: "ADNEWX Copper Sealing Rings Assortment M5-M22 Pack of 150; 15 sizes, advertised 10 each. ID x OD x thickness mm: 5x9x1, 6x10x1, 6x12x1, 8x12x1, 10x14x1, 10x16x1, 10x18x1, 12x16x1, 12x18x1.5, 14x18x1, 14x20x1.5, 16x22x1.5, 18x24x1.5, 20x26x1.5, 22x28x1.5. Screenshot has conflicting callouts for 6x10 and 22x28; matrix corroborated by secondary listing https://www.nextag.de/shopping/products?search=kupferringe-sortiment . Verify actual dimensions; copper grade and hardness unknown; electrically conductive, not qualified as structural locking washers or battery interconnects."
+        state: documented-unverified
+        provenance:
+          - owner_report: "2026-12-01: owner supplied Amazon.de product screenshots; high product identity confidence, exact ASIN and original URL unresolved after search; listing availability not independently verified; advertised package quantities only. External references in claim where available."
     question_ids: [Q-US002-013]
     notes: []
   - id: component-sheet-material-stock-01
@@ -954,6 +974,11 @@ components:
         state: documented-unverified
         provenance:
           - owner_report: "2026-12-01: owner supplied Amazon.de listing screenshot; high commercial identity confidence; package quantities are not purchased or remaining quantities. Exact Amazon listing availability not independently verified; cited external references where available."
+      - key: inventory.eventronic_et1001
+        value: "Eventronic ET1001 Heat Shrink Tubing - Electrical Insulation - Heat Shrink Wrap Cable Sleeves - 5 Colours, 12 Sizes, 560 Pieces; advertised 2:1 shrink ratio and 45 mm length. Diameter mm/count/colour: 12.7/20/black, 10/30/black, 7.2/30/red, 6.4/20/blue, 5/25/red, 4.2/40/blue, 3.6/45/blue, 3/50/black, 2.5/70/green, 2/100/yellow, 1.6/80/red, 1/90/black. Illustrated counts sum to 600, conflicting with 560 title; do not infer actual inventory. Material, shrink temperature and electrical qualification unknown."
+        state: conflicting
+        provenance:
+          - owner_report: "2026-12-01: owner supplied Amazon.de product screenshots; high product identity confidence, exact ASIN and original URL unresolved after search; listing availability not independently verified; advertised package quantities only. External references in claim where available."
     question_ids: [Q-US002-013]
     notes: []
   - id: component-solder-consumables-01
@@ -985,6 +1010,16 @@ components:
         provenance:
           - source_id: source-project-components-updated
             locator: page 2, soldering equipment
+      - key: inventory.maoxintek_cleaner
+        value: "MaoXinTek Soldering Tip Cleaner Soldering Iron Tip Cleaner and Holder, Soft Wound Brass Tip Cleaner Kit Cleaning Wire Scrubber Cleaner (4 Brass Balls, Black). Advertised brass wool and black holder; alloy and actual count unknown. Keep conductive debris away from electronics; dry cleaning only as appropriate for tip."
+        state: documented-unverified
+        provenance:
+          - owner_report: "2026-12-01: owner supplied Amazon.de product screenshots; high product identity confidence, exact ASIN and original URL unresolved after search; listing availability not independently verified; advertised package quantities only. External references in claim where available."
+      - key: inventory.tt15
+        value: "GALLUNOPTIMAL / TechnikRat TT15 Soldering Tip Reactivator Lead Free 15 g can; label Sn97Cu3, flux REMO, DIN EN ISO 9454-1:3321, Bräunlich GmbH, made in Germany. Listing screenshot shows unavailable. Use for tip maintenance only per instructions and SDS; ventilation, avoid skin contact and residue on PCB; SDS and exact process limits unresolved."
+        state: documented-unverified
+        provenance:
+          - owner_report: "2026-12-01: owner supplied Amazon.de product screenshots; high product identity confidence, exact ASIN and original URL unresolved after search; listing availability not independently verified; advertised package quantities only. External references in claim where available."
     question_ids: [Q-US002-010, Q-US002-013, Q-US002-014]
     notes: []
   - id: component-battery-construction-stock-01
