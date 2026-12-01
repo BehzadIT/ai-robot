@@ -412,7 +412,8 @@ components:
           - owner_report: "2026-12-01: owner supplied Amazon.de screenshots; high commercial identity confidence; package contents only, purchased and remaining quantities unknown; current Amazon availability and exact URL not independently confirmed. External references in claim."
     question_ids: [Q-US002-012, Q-US002-013]
     documentation: docs/assets/components/mechanical/tracked-chassis/README.md
-    notes: []
+    notes:
+      - "Supplemental visual geometry: docs/assets/components/geometry/dayalo-expansion-bracket.svg; not a verified CAD footprint."
   - id: component-xbox-compatible-controller-01
     name: Xbox-compatible game controller
     aliases: [Bluetooth controller]
@@ -575,6 +576,7 @@ components:
     question_ids: [Q-US002-021]
     documentation: docs/assets/components/interfaces/dollatek-tca9548a/README.md
     notes:
+      - "Supplemental visual geometry: docs/assets/components/geometry/dollatek-hw617.svg; not a verified CAD footprint."
       - One unit recorded as minimum owner-reported inventory; exact quantity not independently verified.
       - DollaTek is the listing brand; actual board and IC manufacturers are unverified.
   - id: component-legacy-520-motors-01
@@ -655,7 +657,9 @@ components:
           - owner_report: "2026-12-01 screenshot; vendor https://www.eve-modeler.com/products/pcb007-1-set-power-distribution-board-for-dc-ac-voltage; candidate ASIN corroboration https://publikationen.sulb.uni-saarland.de/bitstream/20.500.11880/39233/1/Dissertation_Straehle.pdf#page=61"
     question_ids: [Q-US002-006, Q-US002-019]
     documentation: docs/assets/components/power/power-protection-and-distribution/README.md
-    notes: []
+    notes:
+      - "Supplemental visual geometry: docs/assets/components/geometry/onpira-w2x12.svg; not a verified CAD footprint."
+      - "Supplemental visual geometry: docs/assets/components/geometry/evemodel-24plus2.svg; not a verified CAD footprint."
   - id: component-prototyping-stock-01
     name: Electronics prototyping stock
     aliases: [breadboards, prototyping PCBs, headers, capacitors, jumpers]
@@ -701,7 +705,9 @@ components:
         provenance:
           - owner_report: "2026-12-01: owner supplied Amazon.de screenshots; high commercial identity confidence; package contents only, purchased and remaining quantities unknown; current Amazon availability and exact URL not independently confirmed. External references in claim."
     question_ids: [Q-US002-013]
-    notes: []
+    notes:
+      - "Supplemental visual geometry: docs/assets/components/geometry/voogenzek-pcb-kit.svg; not a verified CAD footprint."
+      - "Supplemental visual geometry: docs/assets/components/geometry/gebildet-kan28.svg; not a verified CAD footprint."
   - id: component-wire-cable-stock-01
     name: Low-voltage wire and cable stock
     aliases: [20 AWG solid-core wire, silicone ribbon cable]
@@ -798,7 +804,8 @@ components:
         provenance:
           - owner_report: "2026-12-01: owner supplied Amazon.de screenshots; high commercial identity confidence; package contents only, purchased and remaining quantities unknown; current Amazon availability and exact URL not independently confirmed. External references in claim."
     question_ids: [Q-US002-013]
-    notes: []
+    notes:
+      - "Supplemental visual geometry: docs/assets/components/geometry/penglin-usb-c.svg; not a verified CAD footprint."
   - id: component-fastener-stock-01
     name: Fastener, spacer, and washer stock
     aliases: [screw sets, metal washers, nylon washers, rubber washers, copper washers]
