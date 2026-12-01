@@ -19,7 +19,7 @@ maximum, not independently established continuous capacity. Front terminals
 are negative, green GND and positive; do not assume negative is floating or
 earth bonded. Exact model remains unknown (SPS3010 and SPS-H3010 candidates).
 [Matching commercial description](https://bigshopper.de/product/ruzizao-labornetzgeraet-regelbar-labornetzteil-30v-10a-variablen-schaltnetzteil-geregeltes-hochpraezises-4-stelliges-led-display-5v-2a-usb-anschluss-labor-dc-stromversorgungen-schwarz-1830539865.htm).
-Exact manual and ASIN unresolved; listing screenshot unavailable.
+Exact manual and ASIN unresolved; Amazon listing shown unavailable in the supplied screenshot. Owner-reported workshop availability is separate from retail availability.
 
 Before robot use, disconnect battery, verify supply output and current limit
 using suitable test equipment and a rated dummy load, and establish earth
