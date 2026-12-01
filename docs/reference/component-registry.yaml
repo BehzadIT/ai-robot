@@ -680,6 +680,16 @@ components:
         provenance:
           - source_id: source-complete-component-list
             locator: capacitor, breadboard, Goldpin, and PCB prototyping entries
+      - key: inventory.gebildet_kan28
+        value: "Gebildet 20pcs Selflocking Push Button Switch KAN-28 for Flashlight, SMD Type, ON-OFF Mini Switch (Flat Pin with Hole); E1200 variant. Latching two-terminal switch; body 18 x 12 x 6 mm, tabs approximately 7 x 5 mm; photo marking 1.5 A 250 V. DC interrupt rating unknown; not approved as primary battery disconnect or emergency stop. ASIN unresolved; purchased quantity and installation unknown."
+        state: documented-unverified
+        provenance:
+          - owner_report: "2026-12-01: owner supplied Amazon.de product screenshots; commercial identification and package specifications only. Direct listing availability, actual quantity and electrical qualification not established."
+      - key: inventory.slide_switches
+        value: "Unidentified miniature vertical and horizontal slide switch assortment; likely two-position SPDT, candidate SS12D10/SS12F15 family only. Brand, exact model, pinout, ratings and ASIN unresolved. Verify continuity and voltage/current ratings before use as low-current configuration inputs. Actual quantity and installation unknown."
+        state: documented-unverified
+        provenance:
+          - owner_report: "2026-12-01: owner supplied Amazon.de product screenshots; commercial identification and package specifications only. Direct listing availability, actual quantity and electrical qualification not established."
     question_ids: [Q-US002-013]
     notes: []
   - id: component-wire-cable-stock-01
@@ -757,6 +767,11 @@ components:
         state: documented-unverified
         provenance:
           - owner_report: "2026-12-01 owner screenshot and secondary listing https://www.ubuy.com.br/en/productde/JUGENSBVA-penglin-5pcs-usb-type-c-breakout-board-serial-breakout-socket-16p-2-54-mm-pcb-converter-board"
+      - key: inventory.yixisi_dupont
+        value: "YIXISI 620 Pieces 2.54 mm 1 2 3 4 5 6-Pin Dupon Plug Kit, Crimp Pin Kit for Plug and Socket; candidate ASIN B08JV8G5YN (https://www.amazon.de/dp/B08JV8G5YN), exact listing not independently confirmed here. Advertised contents: single-row 1/2/3/4/5/6-position housings 50/40/20/20/20/20; double-row 2x2 through 2x6 ten each; 200 male and 200 female contacts. Actual inventory unknown. Verify crimp die, retention and current rating; not JST PH2.0; avoid traction current."
+        state: documented-unverified
+        provenance:
+          - owner_report: "2026-12-01: owner supplied Amazon.de product screenshots; commercial identification and package specifications only. Direct listing availability, actual quantity and electrical qualification not established."
     question_ids: [Q-US002-013]
     notes: []
   - id: component-fastener-stock-01
@@ -867,6 +882,11 @@ components:
         state: documented-unverified
         provenance:
           - owner_report: "2026-12-01 owner screenshot and vendor https://isolatech.de/pvc-schrumpfschlauch-2-1-blau-150mm-1m"
+      - key: inventory.llpt_copper_tape
+        value: "LLPT Copper Tape Self-Adhesive 13 mm x 10 m Shielding Tape Copper Foil Tape; conductive copper foil, adhesive conductivity and thickness not verified. Candidate model CF130 and candidate ASIN B08LNC5Y5X (https://www.amazon.de/dp/B08LNC5Y5X), not independently confirmed. Potential EMI shielding; prevent shorts, verify adhesive continuity, do not use as battery busbar."
+        state: documented-unverified
+        provenance:
+          - owner_report: "2026-12-01: owner supplied Amazon.de product screenshots; commercial identification and package specifications only. Direct listing availability, actual quantity and electrical qualification not established."
     question_ids: [Q-US002-013]
     notes: []
   - id: component-solder-consumables-01
