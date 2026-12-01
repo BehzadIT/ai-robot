@@ -719,6 +719,11 @@ components:
         state: documented-unverified
         provenance:
           - owner_report: "2026-12-01: owner supplied Amazon.de product screenshots; high product identity confidence, exact ASIN and original URL unresolved after search; listing availability not independently verified; advertised package quantities only. External references in claim where available."
+      - key: inventory.azdelivery_mb102
+        value: "AZDelivery Breadboard Kit - 3 x Jumper Wire m2m/f2m/f2f + Set of 3 MB102 Breadboard Compatible with Raspberry Pi Includes E-Book. Vendor confirms 3x830-contact boards, 2.54 mm pitch, ABS housing, 120 jumper leads (40 each M-M/F-M/F-F), 20 cm each; vendor describes cable material as copper aluminum, exact conductor construction unverified. Verify split rail continuity and contact integrity; low-current signal prototyping only, no motor or battery current. Vendor https://www.az-delivery.de/en/products/3x-breadboard-3x-jumper-wire ; screenshot shows unavailable. No breadboard power supply module included in this specified kit."
+        state: documented-unverified
+        provenance:
+          - owner_report: "2026-12-01: owner supplied Amazon.de listing screenshot; high commercial identification confidence; exact ASIN and original URL unresolved after search; independent references in claim; current Amazon availability and physical stock unverified; package quantities only."
     question_ids: [Q-US002-013]
     notes:
       - "Supplemental visual geometry: docs/assets/components/geometry/voogenzek-pcb-kit.svg; not a verified CAD footprint."
@@ -767,6 +772,11 @@ components:
         state: documented-unverified
         provenance:
           - owner_report: "2026-12-01: owner supplied Amazon.de listing screenshot; high commercial identity confidence; package quantities are not purchased or remaining quantities. Exact Amazon listing availability not independently verified; cited external references where available."
+      - key: inventory.fermerry_20awg
+        value: "Fermerry 20 AWG Solid-Core Wire Kit, PVC-Coated, 6 Colours, 7.62 m Each Spool, 20 Gauge Tinned Copper Jumper Wire, Hook-up Wires. Advertised 0.5 mm², solid tinned copper, PVC, black/red/blue/white/green/yellow, 6x7.62 m; secondary listing corroborates variant https://bigshopper.de/product/20-awg-solid-core-wire-kit-pvc-beschichtet-6-farben-7-62-meter-oder-25ft-jede-spule-gauge-verzinnt-kupfer-jumper-hook-up-draehte-von-fermerry-1829449101.htm . Not the silicone stranded variant. Voltage, temperature, ampacity and insulation OD unverified. Suitable for stationary prototypes; avoid repeated flex/vibration, moving tracks, and unqualified crimp contacts."
+        state: documented-unverified
+        provenance:
+          - owner_report: "2026-12-01: owner supplied Amazon.de listing screenshot; high commercial identification confidence; exact ASIN and original URL unresolved after search; independent references in claim; current Amazon availability and physical stock unverified; package quantities only."
     question_ids: [Q-US002-013]
     notes: []
   - id: component-connector-stock-01
@@ -979,6 +989,11 @@ components:
         state: conflicting
         provenance:
           - owner_report: "2026-12-01: owner supplied Amazon.de product screenshots; high product identity confidence, exact ASIN and original URL unresolved after search; listing availability not independently verified; advertised package quantities only. External references in claim where available."
+      - key: inventory.parastar_bands
+        value: "Parastar Pack of 100 Strong Rubber Bands, Black Wide, 4 Sizes, reusable household rubber rings (5/6/8/12 cm). Diagram nominal length x band width mm: 50x5, 60x5, 80x5, 120x3; 25 each; storage box 190x130x22 mm. Length measurement convention, elastomer, thickness, strength, aging and temperature ratings unknown. Temporary bundling only; not battery, chassis or safety retention. Secondary matching listing https://at.which.one/rubber-ring ."
+        state: documented-unverified
+        provenance:
+          - owner_report: "2026-12-01: owner supplied Amazon.de listing screenshot; high commercial identification confidence; exact ASIN and original URL unresolved after search; independent references in claim; current Amazon availability and physical stock unverified; package quantities only."
     question_ids: [Q-US002-013]
     notes: []
   - id: component-solder-consumables-01
@@ -1001,7 +1016,7 @@ components:
     system_role: Candidate electronics-assembly consumables.
     owner_subsystem: workshop
     software_links: []
-    safety_constraints: [Use ventilation/fume extraction and verify flux suitability and residues]
+    safety_constraints: [Use ventilation/fume extraction and verify flux suitability and residues, "Do not use Felder zinc-chloride grease on electrical or electronic assemblies"]
     known_failure_modes: [Poor wetting, corrosive residue, overheated insulation, cold joint]
     claims:
       - key: inventory.documented_items
@@ -1020,6 +1035,16 @@ components:
         state: documented-unverified
         provenance:
           - owner_report: "2026-12-01: owner supplied Amazon.de product screenshots; high product identity confidence, exact ASIN and original URL unresolved after search; listing availability not independently verified; advertised package quantities only. External references in claim where available."
+      - key: inventory.felder_30415005
+        value: "Felder Soldering 30-415005-0 Soldering grease, 50g i.Dose; Felder Löttechnik, 50 g, DIN EN 29454-1 3.1.1.C, zinc chloride, corrosive. For sheet metal soft soldering and copper/brass tinning; explicitly unsuitable for electrical/electronic work. Do not use on PCB, wiring or connector assemblies. SDS review required before use. Exact variant corroborated https://www.vasalat.com/de/shop/loetfett-inhalt-50-g-in-dose/ ; screenshot shows no featured offers."
+        state: documented-unverified
+        provenance:
+          - owner_report: "2026-12-01: owner supplied Amazon.de listing screenshot; high commercial identification confidence; exact ASIN and original URL unresolved after search; independent references in claim; current Amazon availability and physical stock unverified; package quantities only."
+      - key: inventory.cfh_el324
+        value: "CFH EL 324 Electronic Solder, 1.0 mm, 70 g, flux filled, lead-free; art. 52324, EAN 4001845523248. Manufacturer alloy Sn99.24Cu0.7Ni0.05Ge0.01; 2.5% rosin-based halogen-activated flux type 1123; EN ISO 9453 and 9454-1:1123; melting approximately 227 C, vendor recommended iron temperature 370–380 C, not a universal component-safe setting. Use extraction, avoid overheating; clean residues where required. Manufacturer https://cfh-gmbh.de/produkt/elektroniklot-el-324/ ."
+        state: documented-unverified
+        provenance:
+          - owner_report: "2026-12-01: owner supplied Amazon.de listing screenshot; high commercial identification confidence; exact ASIN and original URL unresolved after search; independent references in claim; current Amazon availability and physical stock unverified; package quantities only."
     question_ids: [Q-US002-010, Q-US002-013, Q-US002-014]
     notes: []
   - id: component-battery-construction-stock-01
