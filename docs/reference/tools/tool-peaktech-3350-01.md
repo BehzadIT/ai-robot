@@ -2,9 +2,7 @@
 
 Registry ID: `tool-peaktech-3350-01`
 
-The historical inventory describes a 6000-count CAT III 600 V meter. Current
-availability, lead condition, clips, current-input fuse state, exact accuracy,
-and owner familiarity remain unknown.
+The historical inventory describes a 6000-count CAT III 600 V meter. Owner-reported available inventory; lead condition, clips, current-input fuse state, calibration and owner familiarity remain unverified. Catalogue accuracy is not a calibration result.
 
 If confirmed working, it is suitable for power-isolated continuity, DC rail
 checks, and static encoder levels within its documented limits. It cannot
