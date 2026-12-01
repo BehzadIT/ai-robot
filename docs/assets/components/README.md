@@ -10,9 +10,9 @@ when the documentation is insufficient.
 
 ## Coverage Summary
 
-- Registered components: 24
-- Documentation requirement: 16 required, 8 conditional, 0 not required
-- Documentation: 10 curated, 1 partial, 5 stub, 0 missing required
+- Registered components: 25
+- Documentation requirement: 17 required, 8 conditional, 0 not required
+- Documentation: 10 curated, 2 partial, 5 stub, 0 missing required
 - Conditional registry records without documentation: 8
 
 Coverage reports documented decision areas, not physical qualification.
@@ -33,6 +33,7 @@ Coverage reports documented decision areas, not physical qualification.
 | `component-hcsr04-sensors-01` | [HC-SR04 ultrasonic sensors](sensors/hc-sr04/README.md) | sensor | documented-unverified | required | stub | 0/8 | 0 | `Q-US002-020` |
 | `component-vl53l0x-sensors-01` | [VL53L0X time-of-flight sensor modules](sensors/vl53l0x/README.md) | sensor | documented-unverified | required | curated | 8/8 | 2 | `Q-US002-020` |
 | `component-dyp-a02-sensor-01` | [DYP-A02-V2.0 waterproof ultrasonic sensor](sensors/dyp-a02/README.md) | sensor | documented-unverified | required | stub | 0/8 | 0 | `Q-US002-020` |
+| `component-dollatek-tca9548a-01` | [DollaTek TCA9548A eight-channel I2C multiplexer](interfaces/dollatek-tca9548a/README.md) | interface | owner-reported | required | partial | 0/8 | 0 | `Q-US002-021` |
 | `component-legacy-520-motors-01` | [Legacy 520 encoder DC gearmotors](actuators/legacy-520-gearmotors/README.md) | actuator | documented-unverified | required | curated | 8/8 | 1 | — |
 | `component-power-protection-01` | [Power fuse, disconnect, switch, connectors, and high-current wiring](power/power-protection-and-distribution/README.md) | power | suspected-missing | required | partial | 0/6 | 0 | `Q-US002-006`, `Q-US002-019` |
 | `component-prototyping-stock-01` | Electronics prototyping stock | consumable | documented-unverified | conditional | conditional | — | 0 | `Q-US002-013` |
