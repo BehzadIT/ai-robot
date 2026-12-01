@@ -91,12 +91,12 @@ tools:
     name: Wiha electronic side cutters
     category: hand-tool
     manufacturer: Wiha
-    model: "26813"
-    availability: unknown
+    model: "26813 / Z40112803 (Z 40 1 03 series)"
+    availability: available
     condition: needs-check
     owner_familiarity: unknown
     capabilities: [Precision cutting of suitable small wire and component leads]
-    ranges_and_accuracy: []
+    ranges_and_accuracy: ["Manufacturer catalogue: overall length 130 mm, soft wire maximum diameter 1 mm; approximately 60 g"]
     limitations: [Maximum conductor and hardened-wire compatibility unknown]
     compatible_materials: [Small copper wire, electronic component leads when within rating]
     accessories: []
@@ -106,8 +106,9 @@ tools:
     provenance:
       - source_id: source-complete-component-list
         locator: Wiha Electronic Side Cutters
+      - owner_report: "2026-12-01: owner supplied Amazon.de listing screenshot, model 26813 / Z40112803, high identity confidence; exact ASIN and original URL unresolved, current listing availability and tool condition not independently verified."
     question_ids: [Q-US002-010, Q-US002-015]
-    notes: []
+    notes: ["Wiha official catalogue https://digicat.wiha.com/de/de/werkzeuge/zangen/seitenschneider/seitenschneider-electronic/26813 ; EAN 4010995268138; C70 special tool steel, narrow pointed head, flush edge without bevel, opening spring and wire retention spring. Catalogue product dimension field 77 x 52 x 21 mm conflicts with overall length and is not accepted as physical envelope. Soft wire only; no hardened steel or live conductors. No custom geometry needed."]
   - id: tool-bosch-pliers-set-01
     name: Bosch professional pliers set
     category: hand-tool
