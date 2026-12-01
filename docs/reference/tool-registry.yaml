@@ -45,7 +45,7 @@ tools:
       - owner_report: "2026-12-01: owner supplied Amazon.de screenshot; product identity high confidence, exact ASIN and original URL unresolved, physical condition and current availability unverified."
     question_ids: [Q-US002-008, Q-US002-015]
     dossier: docs/reference/tools/tool-ruzizao-bench-supply-01.md
-    notes: ["Black four-knob variant; negative, green GND and positive terminals. Exact model unknown; SPS3010 and SPS-H3010 are candidates only. Matching commercial reference https://bigshopper.de/product/ruzizao-labornetzgeraet-regelbar-labornetzteil-30v-10a-variablen-schaltnetzteil-geregeltes-hochpraezises-4-stelliges-led-display-5v-2a-usb-anschluss-labor-dc-stromversorgungen-schwarz-1830539865.htm ; screenshot unavailable. Verify earth bonding, overshoot, current limit, USB independence; avoid backfeed and regenerative loads; not a battery charger."]
+    notes: ["Black four-knob variant; negative, green GND and positive terminals. Exact model unknown; SPS3010 and SPS-H3010 are candidates only. Matching commercial reference https://bigshopper.de/product/ruzizao-labornetzgeraet-regelbar-labornetzteil-30v-10a-variablen-schaltnetzteil-geregeltes-hochpraezises-4-stelliges-led-display-5v-2a-usb-anschluss-labor-dc-stromversorgungen-schwarz-1830539865.htm ; listing shown unavailable in screenshot. Verify earth bonding, overshoot, current limit, USB independence; avoid backfeed and regenerative loads; not a battery charger."]
   - id: tool-yihua-898bd-01
     name: Yihua 898BD soldering and hot-air station
     category: electronics-assembly
@@ -99,7 +99,7 @@ tools:
     owner_familiarity: unknown
     capabilities: [Precision cutting of suitable small wire and component leads]
     ranges_and_accuracy: ["Manufacturer catalogue: overall length 130 mm, soft wire maximum diameter 1 mm; approximately 60 g"]
-    limitations: [Maximum conductor and hardened-wire compatibility unknown]
+    limitations: [Soft wire maximum 1 mm nominal; hardened wire not qualified]
     compatible_materials: [Small copper wire, electronic component leads when within rating]
     accessories: []
     safety_requirements: [Eye protection, control cut-off fragments, never cut energized conductors]
@@ -187,7 +187,7 @@ tools:
     owner_familiarity: unknown
     capabilities: [Manual shaping, deburring, finishing]
     ranges_and_accuracy: ["Five profiles: flat, half-round, round, triangular, square; 200 mm file length, 310 mm overall; Hieb 2 medium cut"]
-    limitations: [Cut, size, handle security, and material loading behavior unknown]
+    limitations: [Nominal cut and size documented; handle security and material loading behavior unverified]
     compatible_materials: []
     accessories: [Roll bag, fitted handles]
     safety_requirements: [Secure workpiece, use handled files, eye protection, control sharp swarf]
@@ -293,7 +293,7 @@ tools:
     owner_familiarity: unknown
     capabilities: [Metric nut and bolt assembly]
     ranges_and_accuracy: ["6 through 19 mm inclusive; 72 teeth, 5 degree ratchet swing, 180 degree head articulation"]
-    limitations: [No torque measurement; condition and exact included sizes are unverified]
+    limitations: [No torque measurement; advertised sizes documented, physical completeness and condition unverified]
     compatible_materials: []
     accessories: []
     safety_requirements: [Use the correct size, support the opposing fastener, and use a torque tool where a specified torque matters]
