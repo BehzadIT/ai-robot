@@ -391,13 +391,36 @@ components:
       - key: modification.expanded_width
         value: 172
         unit: mm
-        state: documented-unverified
+        state: planned
+        notes: Historical proposed internal width only; current assembled internal and overall dimensions are unknown.
         provenance:
           - source_id: source-chassis-expansion-note
             locator: Chassis Dimensions
+      - key: geometry.current_envelope
+        value: {length_mm: null, width_mm: null, height_mm: null}
+        state: unknown
+        provenance:
+          - owner_report: "2026-12-01: owner clarified exact assembled dimensions were not supplied in this session."
+        notes: Canonical chassis dossier separates original vendor envelope, historical proposed internal dimensions and unknown current geometry.
+      - key: modification.bracket_purpose
+        value: "Metal brackets used to extend chassis because original internal space was insufficient; existing expansion design remains candidate geometry, not measured as built."
+        state: owner-reported
+        provenance:
+          - owner_report: "2026-12-01 owner report"
+      - key: intent.magnetic_cover
+        value: "Magnets may be used for future removable upper cover. Exact magnet product and retention force unknown; aluminum needs mating steel or opposing magnets; assess vibration retention and magnetic sensor interference."
+        state: planned
+        provenance:
+          - owner_report: "2026-12-01 owner report"
+      - key: modification.dayalo_bracket
+        value: "Dayalo Pack of 12 Wooden Connectors, 46 x 16 mm, Flat Connectors, Stainless Steel, Perforated Plate, Metal, Connecting Plates with Screws, Black Oxide. Diagram: 46 x 15.8 x 1.9 mm, indicated hole spacing 28 mm, hole diameter 5.6 mm, screw length 15.1 mm. Historical design 36 mm spacing and 5 mm hole diameter conflict; measure physical brackets before CAD or fabrication. Advertised grade 201 stainless steel from matching secondary listing https://www.moebel-und-garten.de/Baumarktartikel/Baustoffe/Dayalo-Flachverbinder-%2812%2C-46-x-16-mm%29-4656268553 ; material and load capacity not qualified. Listing shown unavailable in screenshot; exact ASIN unresolved. Package count 12 is not installed count. Candidate match to owner-reported chassis expansion brackets; supplied wood screws not approved for metal chassis."
+        state: conflicting
+        provenance:
+          - owner_report: "2026-12-01: owner supplied Amazon.de screenshots; high commercial identity confidence; package contents only, purchased and remaining quantities unknown; current Amazon availability and exact URL not independently confirmed. External references in claim."
     question_ids: [Q-US002-012, Q-US002-013]
     documentation: docs/assets/components/mechanical/tracked-chassis/README.md
-    notes: []
+    notes:
+      - "Supplemental visual geometry: docs/assets/components/geometry/dayalo-expansion-bracket.svg; not a verified CAD footprint."
   - id: component-xbox-compatible-controller-01
     name: Xbox-compatible game controller
     aliases: [Bluetooth controller]
@@ -521,6 +544,48 @@ components:
     question_ids: [Q-US002-020]
     documentation: docs/assets/components/sensors/dyp-a02/README.md
     notes: []
+  - id: component-dollatek-tca9548a-01
+    name: DollaTek TCA9548A eight-channel I2C multiplexer
+    aliases: [TCA9548A breakout, HW-617, I2C multiplexer]
+    category: interface
+    manufacturer: null
+    model: TCA9548A breakout
+    variant: DollaTek-branded HW-617 listing
+    revision: null
+    documentation_requirement: required
+    quantity: 1
+    states:
+      identity: owner-reported
+      inventory: available
+      installation: unknown
+      connection: unknown
+      functional: not-tested
+    physical_location: unknown
+    system_role: Future Pico-side I2C sensor expansion, especially multiple VL53L0X distance sensors with conflicting default addresses; not an active control dependency.
+    owner_subsystem: shared-hardware
+    software_links: []
+    safety_constraints:
+      - Verify actual board supply, pull-ups, logic levels and sensor carrier compatibility before connection.
+      - Keep Pico-side SDA and SCL at 3.3 V logic; Pico GPIO is not 5 V tolerant.
+      - Do not select multiple channels containing devices with the same address during a transaction.
+    known_failure_modes: [Address collision, stuck-low bus, excessive bus capacitance or parallel pull-ups, wrong channel selection, incompatible pull-up voltage]
+    claims:
+      - key: identity.listing
+        value: DollaTek TCA9548A eight-channel I2C breakout; listing image marked HW-617
+        state: owner-reported
+        provenance:
+          - owner_report: "2026-12-01: owner supplied Amazon purchase listing screenshot; actual PCB and IC markings not inspected."
+      - key: intent.sensor_expansion
+        value: Connect multiple laser distance sensors and other compatible I2C sensors to the Pico
+        state: owner-reported
+        provenance:
+          - owner_report: "2026-12-01: owner described intended use for multiple laser distance sensors and other sensors."
+    question_ids: [Q-US002-021]
+    documentation: docs/assets/components/interfaces/dollatek-tca9548a/README.md
+    notes:
+      - "Supplemental visual geometry: docs/assets/components/geometry/dollatek-hw617.svg; not a verified CAD footprint."
+      - One unit recorded as minimum owner-reported inventory; exact quantity not independently verified.
+      - DollaTek is the listing brand; actual board and IC manufacturers are unverified.
   - id: component-legacy-520-motors-01
     name: Legacy 520 encoder DC gearmotors
     aliases: [JGB3865-520R45-12]
@@ -582,9 +647,26 @@ components:
         provenance:
           - source_id: source-battery-system-note
             locator: Battery Connection Hardware lacks a fuse/disconnect as-built record
+      - key: distribution.owner_report
+        value: "Owner reports terminal distributors installed on 5 V and 12 V class rails, tentatively two sets on 5 V and one on 12 V. Exact model allocation, regulator, fusing and board count unverified."
+        state: owner-reported
+        provenance:
+          - owner_report: "2026-12-01 owner report"
+      - key: distribution.onpira
+        value: "ONPIRA W 2x12 quick connection distributor, advertised two-board package with mounting hardware. Vendor W2x12 family specifies 5-30 V with indicators, 8 A board load, 3 mm mounting holes; polarity indicators. Exact Amazon ASIN and availability unknown. Not W2x12H barrel-jack variant. Do not assume 8 A per terminal."
+        state: documented-unverified
+        provenance:
+          - owner_report: "2026-12-01 screenshot and vendor https://onpira.de/ONPIRA-Stromverteiler-Verteiler-8A-belastbar-Modellbau-Gleich-und-Wechselstrom"
+      - key: distribution.evemodel
+        value: "Evemodel 24+2 spring terminal DC/AC distributor; PCB007 family vendor claims 95 x 18.7 mm, 24 V maximum, 10 A individual output with total-current caveat; total board limit unknown. Candidate Amazon ASIN B0814B5P5M (PCB007-2-EU) https://www.amazon.de/dp/B0814B5P5M; package match and availability unverified. No traction-current approval."
+        state: documented-unverified
+        provenance:
+          - owner_report: "2026-12-01 screenshot; vendor https://www.eve-modeler.com/products/pcb007-1-set-power-distribution-board-for-dc-ac-voltage; candidate ASIN corroboration https://publikationen.sulb.uni-saarland.de/bitstream/20.500.11880/39233/1/Dissertation_Straehle.pdf#page=61"
     question_ids: [Q-US002-006, Q-US002-019]
     documentation: docs/assets/components/power/power-protection-and-distribution/README.md
-    notes: []
+    notes:
+      - "Supplemental visual geometry: docs/assets/components/geometry/onpira-w2x12.svg; not a verified CAD footprint."
+      - "Supplemental visual geometry: docs/assets/components/geometry/evemodel-24plus2.svg; not a verified CAD footprint."
   - id: component-prototyping-stock-01
     name: Electronics prototyping stock
     aliases: [breadboards, prototyping PCBs, headers, capacitors, jumpers]
@@ -614,8 +696,45 @@ components:
         provenance:
           - source_id: source-complete-component-list
             locator: capacitor, breadboard, Goldpin, and PCB prototyping entries
+      - key: inventory.gebildet_kan28
+        value: "Gebildet 20pcs Selflocking Push Button Switch KAN-28 for Flashlight, SMD Type, ON-OFF Mini Switch (Flat Pin with Hole); E1200 variant. Latching two-terminal switch; body 18 x 12 x 6 mm, tabs approximately 7 x 5 mm; photo marking 1.5 A 250 V. DC interrupt rating unknown; not approved as primary battery disconnect or emergency stop. ASIN unresolved; purchased quantity and installation unknown."
+        state: documented-unverified
+        provenance:
+          - owner_report: "2026-12-01: owner supplied Amazon.de product screenshots; commercial identification and package specifications only. Direct listing availability, actual quantity and electrical qualification not established."
+      - key: inventory.slide_switches
+        value: "Unidentified miniature vertical and horizontal slide switch assortment; likely two-position SPDT, candidate SS12D10/SS12F15 family only. Brand, exact model, pinout, ratings and ASIN unresolved. Verify continuity and voltage/current ratings before use as low-current configuration inputs. Actual quantity and installation unknown."
+        state: documented-unverified
+        provenance:
+          - owner_report: "2026-12-01: owner supplied Amazon.de product screenshots; commercial identification and package specifications only. Direct listing availability, actual quantity and electrical qualification not established."
+      - key: inventory.voogenzek_pcb
+        value: "VooGenzek Pack of 46 PCB Board Kits, 12 Pieces Double-Sided PCB Prototype Cards + 12 Pieces Male/Female Header Connector + 10 Pieces 2/3 Pin Screw Clamp + 12 Pieces Nylon Column. Package: three boards each 70x50, 60x40, 70x30, 80x20 mm; thickness 1.6 mm; six male and six female header strips 102 mm long, diagram rounds pitch to 2.5 mm/0.1 inch, measure actual pitch; six two-pole terminals 10x7x10 mm and four three-pole 15x7x10 mm; twelve nylon standoffs, thread and height unknown. Exact ASIN unresolved; secondary https://de.which.one/leiterplatte-belichter . Copper thickness, substrate grade, terminal ratings unknown; no traction-current use without qualification."
+        state: documented-unverified
+        provenance:
+          - owner_report: "2026-12-01: owner supplied Amazon.de screenshots; high commercial identity confidence; package contents only, purchased and remaining quantities unknown; current Amazon availability and exact URL not independently confirmed. External references in claim."
+      - key: inventory.elegoo_resistors
+        value: "ELEGOO 525-piece 17-value axial metal-film resistor kit; advertised 0.25 W, ±1% (not meaningful for zero-ohm jumper), 0.55 mm leads. Package 25 each: 0,10,20,47,470,2200,4700,22000,47000,100000,220000,470000,1000000 ohms; 50 each: 100,220,1000,10000 ohms. Title 0–10k conflicts with label and manufacturer range 0–1M. Manufacturer https://www.elegoo.com/products/elegoo-resistor-kit ; secondary https://eltronics.shop/products/elegoo-resistor-kit . Verify resistance, working voltage, power derating and zero-ohm jumper rating before use."
+        state: documented-unverified
+        provenance:
+          - owner_report: "2026-12-01: owner supplied Amazon.de product screenshots; high product identity confidence, exact ASIN and original URL unresolved after search; listing availability not independently verified; advertised package quantities only. External references in claim where available."
+      - key: inventory.aukenien_ceramic
+        value: "AUKENIEN 24 Value 600 Piece Ceramic Capacitor Set 10pF to 100nF; advertised 25 each: 10,20,30,47,56,68,100,220,330,470,560,680 pF; 1,2.2,3.3,4.7,5.6,6.8,10,22,33,47,68,100 nF. Radial ceramic discs; voltage, tolerance, dielectric, temperature coefficient and pitch unverified. Do not select solely by capacitance for safety-critical or power circuits."
+        state: documented-unverified
+        provenance:
+          - owner_report: "2026-12-01: owner supplied Amazon.de product screenshots; high product identity confidence, exact ASIN and original URL unresolved after search; listing availability not independently verified; advertised package quantities only. External references in claim where available."
+      - key: inventory.aukenien_electrolytic
+        value: "AUKENIEN 23 Value 288 Pieces Elkos Capacitor Assortment Electrolytic Capacitor Set 10uF to 2200uF 10V 16V 25V 35V 50V. Package matrix capacitance uF / V / can diameter x height mm / count: 10/25/4x7/40; 47/10/4x7/40; 47/25/5x11/20; 47/50/6x11/15; 100/25/5x11/20; 100/50/6x11/15; 220/10/5x11/20; 220/16/6x11/15; 220/25/6x11/15; 330/25/8x12/10; 330/35/10x13/5; 470/16/8x12/10; 470/25/8x12/10; 470/50/10x20/5; 1000/10/8x11/10; 1000/16/10x16/5; 1000/25/10x17/5; 1000/35/13x20/4; 1500/16/10x20/5; 2200/10/10x17/5; 2200/25/13x20/5; 2200/16/10x20/5; 2200/50/16x30/4. Polarized radial aluminum electrolytics; ESR, ripple, lifetime, temperature and lead pitch unverified. Never place 10 V parts on 12 V class battery rail; 16 V parts have little margin over 14.6 V full charge and transients; verify rail maxima and derating."
+        state: documented-unverified
+        provenance:
+          - owner_report: "2026-12-01: owner supplied Amazon.de product screenshots; high product identity confidence, exact ASIN and original URL unresolved after search; listing availability not independently verified; advertised package quantities only. External references in claim where available."
+      - key: inventory.azdelivery_mb102
+        value: "AZDelivery Breadboard Kit - 3 x Jumper Wire m2m/f2m/f2f + Set of 3 MB102 Breadboard Compatible with Raspberry Pi Includes E-Book. Vendor confirms 3x830-contact boards, 2.54 mm pitch, ABS housing, 120 jumper leads (40 each M-M/F-M/F-F), 20 cm each; vendor describes cable material as copper aluminum, exact conductor construction unverified. Verify split rail continuity and contact integrity; low-current signal prototyping only, no motor or battery current. Vendor https://www.az-delivery.de/en/products/3x-breadboard-3x-jumper-wire ; screenshot shows unavailable. No breadboard power supply module included in this specified kit."
+        state: documented-unverified
+        provenance:
+          - owner_report: "2026-12-01: owner supplied Amazon.de listing screenshot; high commercial identification confidence; exact ASIN and original URL unresolved after search; independent references in claim; current Amazon availability and physical stock unverified; package quantities only."
     question_ids: [Q-US002-013]
-    notes: []
+    notes:
+      - "Supplemental visual geometry: docs/assets/components/geometry/voogenzek-pcb-kit.svg; not a verified CAD footprint."
+      - "Supplemental visual geometry: docs/assets/components/geometry/gebildet-kan28.svg; not a verified CAD footprint."
   - id: component-wire-cable-stock-01
     name: Low-voltage wire and cable stock
     aliases: [20 AWG solid-core wire, silicone ribbon cable]
@@ -645,6 +764,26 @@ components:
         provenance:
           - source_id: source-complete-component-list
             locator: Fermery wire and Sourcing Map ribbon cable entries
+      - key: inventory.lightingwill
+        value: "LightingWill 22 AWG 0.3 mm² silicone electric cable set; 8 colours, 5 m per roll, stranded tinned copper. ASIN candidate B0D3LQGGMX; https://www.amazon.de/dp/B0D3LQGGMX. Exact listing inaccessible 2026-12-01; high identity confidence; purchased quantity unknown."
+        state: documented-unverified
+        provenance:
+          - owner_report: "Screenshot and owner report, 2026-12-01. Secondary match: https://www.ubuy.ec/en/productde/N37YBE5SQ-lightingwill-22-awg-0-3mm-silikon-elektrokabel-set-in-8-farben-5-meter-pro-rolle-litzendraht-kabel-flexibel-verzinntes-kupferkabel-fur"
+      - key: limits.lightingwill
+        value: "Secondary listing claims 1.7 mm OD, 22 strands of 0.14 mm, -40 to 200 C, 8 A and 3000 V; not qualified operating ratings. Verify conductor resistance, bundle heating, voltage drop and terminal compatibility; do not use for traction feed without qualification."
+        state: documented-unverified
+        provenance:
+          - owner_report: "2026-12-01 secondary listing: https://www.moebel-und-garten.de/Baumarktartikel/Sicherheit-und-Haustechnik/LightingWill-22-AWG-0%2C3mm2-Silikon-Elektrokabel-Set%2C-5-Meter-pro-Rolle-in-8-Farben-Litzendraht-Kabel%2C-Flexibel-Verzinntes-Kupferkabel-fuer-DIY%2C-KFZ%2C-Heiminstallationen-und-Stromverkabelungen-4593120730"
+      - key: inventory.sourcing_map_ribbon_detail
+        value: "sourcing map 28AWG Silicone Loop Cable 28 Gauge 3.0m/10ft Black Copper; six-core flat flexible stranded tinned copper silicone cable, advertised 1 mm outside diameter per core and 600 V. Historical 200 C claim not independently verified for exact variant. ASIN and exact URL unresolved; do not infer ampacity from insulation voltage. Candidate signal harness only; verify voltage drop and crimp fit."
+        state: documented-unverified
+        provenance:
+          - owner_report: "2026-12-01: owner supplied Amazon.de listing screenshot; high commercial identity confidence; package quantities are not purchased or remaining quantities. Exact Amazon listing availability not independently verified; cited external references where available."
+      - key: inventory.fermerry_20awg
+        value: "Fermerry 20 AWG Solid-Core Wire Kit, PVC-Coated, 6 Colours, 7.62 m Each Spool, 20 Gauge Tinned Copper Jumper Wire, Hook-up Wires. Advertised 0.5 mm², solid tinned copper, PVC, black/red/blue/white/green/yellow, 6x7.62 m; secondary listing corroborates variant https://bigshopper.de/product/20-awg-solid-core-wire-kit-pvc-beschichtet-6-farben-7-62-meter-oder-25ft-jede-spule-gauge-verzinnt-kupfer-jumper-hook-up-draehte-von-fermerry-1829449101.htm . Not the silicone stranded variant. Voltage, temperature, ampacity and insulation OD unverified. Suitable for stationary prototypes; avoid repeated flex/vibration, moving tracks, and unqualified crimp contacts."
+        state: documented-unverified
+        provenance:
+          - owner_report: "2026-12-01: owner supplied Amazon.de listing screenshot; high commercial identification confidence; exact ASIN and original URL unresolved after search; independent references in claim; current Amazon availability and physical stock unverified; package quantities only."
     question_ids: [Q-US002-013]
     notes: []
   - id: component-connector-stock-01
@@ -676,8 +815,29 @@ components:
         provenance:
           - source_id: source-complete-component-list
             locator: connector, PCB kit, and alligator clip entries
+      - key: inventory.penglin_usb_c
+        value: "PENGLIN 5pcs USB Type C Breakout Board Serial Breakout Socket 6P, 2.54 mm; candidate ASIN B0C1YV339S https://www.amazon.de/dp/B0C1YV339S; secondary model PLDE192, UPC 759357318633, advertised 1.5 A. High confidence product match; exact Amazon availability unknown. Actual quantity and installation unknown. Verify VBUS/GND, D+/D-, CC1/CC2 and pull-downs by continuity; no assumed PD or UART conversion; prevent backfeed."
+        state: documented-unverified
+        provenance:
+          - owner_report: "2026-12-01 owner screenshot and secondary listing https://www.ubuy.com.br/en/productde/JUGENSBVA-penglin-5pcs-usb-type-c-breakout-board-serial-breakout-socket-16p-2-54-mm-pcb-converter-board"
+      - key: inventory.yixisi_dupont
+        value: "YIXISI 620 Pieces 2.54 mm 1 2 3 4 5 6-Pin Dupon Plug Kit, Crimp Pin Kit for Plug and Socket; candidate ASIN B08JV8G5YN (https://www.amazon.de/dp/B08JV8G5YN), exact listing not independently confirmed here. Advertised contents: single-row 1/2/3/4/5/6-position housings 50/40/20/20/20/20; double-row 2x2 through 2x6 ten each; 200 male and 200 female contacts. Actual inventory unknown. Verify crimp die, retention and current rating; not JST PH2.0; avoid traction current."
+        state: documented-unverified
+        provenance:
+          - owner_report: "2026-12-01: owner supplied Amazon.de product screenshots; commercial identification and package specifications only. Direct listing availability, actual quantity and electrical qualification not established."
+      - key: inventory.taiss_ph_detail
+        value: "Taiss JST PH 2.0 Connector Kit 2/3/4/5/6-Pin JST Adapter Male and Nut Plug PH 2.0 mm JST Cable Connector Adapter F-066-580 Pieces. Advertised 380 female crimp contacts and 100 each mating housing/header types: 35/25/20/10/10 for 2/3/4/5/6 positions respectively. 2.0 mm advertised pitch; exact ASIN unresolved; secondary https://at.which.one/f-stecker-mutter . Genuine JST PH reference https://www.jst.com/products/crimp-style-connectors-wire-to-board-type/ph-connector/ ; actual manufacturer, contact ratings and interchangeability unverified. Verify crimp retention and polarity; no traction current."
+        state: documented-unverified
+        provenance:
+          - owner_report: "2026-12-01: owner supplied Amazon.de screenshots; high commercial identity confidence; package contents only, purchased and remaining quantities unknown; current Amazon availability and exact URL not independently confirmed. External references in claim."
+      - key: inventory.yixisi_xh
+        value: "YIXISI JST-XH Female Pin Header, Adapter Cable, Male (2/3/4/5/6 Pin), 2.54 mm Spacing, Pack of 460; white variant. Package 300 female contacts; 20/20/20/10/10 each of headers and housings for 2/3/4/5/6 positions. Commercial listing 2.54 mm differs from genuine JST XH 2.50 mm; measure actual pitch, do not force mate or assume genuine JST ratings. Official family reference https://www.jst.com/products/crimp-style-connectors-wire-to-board-type/xh-connector/ ; secondary https://bigamart.com/product/yixisi-460pcs-2-54mm-jst-xh-2-3-4-5-6-pin-housing-connector-adapter-plug-jst-connector-kit/ . Exact ASIN unresolved. Distinct from YIXISI Dupont and Taiss PH kits; verify polarity and crimp fit."
+        state: documented-unverified
+        provenance:
+          - owner_report: "2026-12-01: owner supplied Amazon.de screenshots; high commercial identity confidence; package contents only, purchased and remaining quantities unknown; current Amazon availability and exact URL not independently confirmed. External references in claim."
     question_ids: [Q-US002-013]
-    notes: []
+    notes:
+      - "Supplemental visual geometry: docs/assets/components/geometry/penglin-usb-c.svg; not a verified CAD footprint."
   - id: component-fastener-stock-01
     name: Fastener, spacer, and washer stock
     aliases: [screw sets, metal washers, nylon washers, rubber washers, copper washers]
@@ -702,11 +862,41 @@ components:
     known_failure_modes: [Wrong pitch, galvanic corrosion, creep, loose vibration joint, conductive washer used where insulation is required]
     claims:
       - key: inventory.documented_items
-        value: [M2-M5 grade 10.9 screw/nut kit, stainless washers, nylon washers, rubber washers, copper washers]
+        value: [M2-M5 screw/nut kit (historical grade 10.9 unverified), metal washers (alloy unresolved), nylon washers, rubber washers, copper washers]
         state: documented-unverified
         provenance:
           - source_id: source-complete-component-list
             locator: screw, nut, and washer entries
+      - key: inventory.cotepi_m3
+        value: "Cotepi M3 brass male/female hex PCB standoff 680-piece kit; 6, 8, 10, 12, 15 mm body lengths; male studs 6 mm; per type 25,25,20,15,15 respectively; 160 each M3x6 screws, nuts, washers. Secondary UPC 799793224006. ASIN and exact Amazon URL unavailable; high screenshot confidence. Conductive brass; confirm PCB hole clearance and underside isolation. Purchased quantity unknown."
+        state: documented-unverified
+        provenance:
+          - owner_report: "2026-12-01 owner screenshots; secondary https://www.ebay.de/itm/128140269839"
+      - key: inventory.vigrue_screw_detail
+        value: "VIGRUE 1744 Pieces M2 M3 M4 M5 Screws Set, Carbon Steel Black and Nuts Washers Round Button Head Allen Head Hexagon Socket with Wrench Thread Screws. Advertised M2 lengths 4/6/10/12 mm (36 each); M3 6/8/12/16 (32 each); M4 8/12/16/20 (22 each); M5 12/16/20/25 (16 each). Nuts, flat washers and lock washers each: M2 150, M3 135, M4 85, M5 70; four hex keys shown. Historical grade 10.9 not verified from markings. ASIN unresolved; verify pitch, grade, engagement and torque."
+        state: documented-unverified
+        provenance:
+          - owner_report: "2026-12-01: owner supplied Amazon.de listing screenshot; high commercial identity confidence; package quantities are not purchased or remaining quantities. Exact Amazon listing availability not independently verified; cited external references where available."
+      - key: inventory.vigrue_washer_detail
+        value: "VIGRUE 684 flat washers, nine sizes, black variant. Advertised OD x ID x thickness mm and package counts: 5x2x0.4 (120), 6x2.5x0.5 (120), 6.8x3x0.5 (120), 8.8x4x0.8 (120), 7.9x5x0.9 (70), 11.8x6x0.9 (50), 16x8x1.2 (50), 20x10x1.4 (22), 24x12x1.5 (12). Title stainless steel conflicts with diagram alloy steel and secondary listing carbon steel; material and corrosion resistance unverified. ASIN unresolved."
+        state: conflicting
+        provenance:
+          - owner_report: "2026-12-01: owner supplied Amazon.de listing screenshot; high commercial identity confidence; package quantities are not purchased or remaining quantities. Exact Amazon listing availability not independently verified; cited external references where available."
+      - key: inventory.leryati_nylon_detail
+        value: "Leryati Plastic Washers Pack of 500 Spacers Plastic, eight sizes, black nylon. Advertised OD x thickness mm and package counts: M2 5x1 (100), M2.5 5x1 (100), M3 6x1 (100), M4 8x1 (50), M5 10x1 (50), M6 12x1.2 (50), M8 16x1.4 (40), M10 20x2 (10). Historical 5 mm thickness does not apply to the pictured assortment. ASIN unresolved. Verify bore and creep under clamp load; not structural lock washers."
+        state: documented-unverified
+        provenance:
+          - owner_report: "2026-12-01: owner supplied Amazon.de listing screenshot; high commercial identity confidence; package quantities are not purchased or remaining quantities. Exact Amazon listing availability not independently verified; cited external references where available."
+      - key: inventory.uningyi_rubber
+        value: "UNINGYI Pack of 150 Rubber Washers Black, diameter 30/25/20/16/12/10.5 mm. Advertised OD x ID x thickness mm: 30x10x2, 25x10x2, 20x8x2, 16x8x2, 12x6x1, 10.5x5x1; 25 each. Corrects historical uniform 2 mm thickness and M8 assumption. Elastomer type, hardness, compression set and environmental ratings unknown. Exact ASIN unresolved; secondary https://www.moebel-und-garten.de/Baumarktartikel/Baumarktartikel-von-UNINGYI . For cushioning only pending joint qualification."
+        state: documented-unverified
+        provenance:
+          - owner_report: "2026-12-01: owner supplied Amazon.de screenshots; high commercial identity confidence; package contents only, purchased and remaining quantities unknown; current Amazon availability and exact URL not independently confirmed. External references in claim."
+      - key: inventory.adnewx_copper
+        value: "ADNEWX Copper Sealing Rings Assortment M5-M22 Pack of 150; 15 sizes, advertised 10 each. ID x OD x thickness mm: 5x9x1, 6x10x1, 6x12x1, 8x12x1, 10x14x1, 10x16x1, 10x18x1, 12x16x1, 12x18x1.5, 14x18x1, 14x20x1.5, 16x22x1.5, 18x24x1.5, 20x26x1.5, 22x28x1.5. Screenshot has conflicting callouts for 6x10 and 22x28; these two sizes are candidate interpretations, not confirmed dimensions. Verify actual dimensions; copper grade and hardness unknown; electrically conductive, not qualified as structural locking washers or battery interconnects."
+        state: conflicting
+        provenance:
+          - owner_report: "2026-12-01: owner supplied Amazon.de product screenshots; high product identity confidence, exact ASIN and original URL unresolved after search; listing availability not independently verified; advertised package quantities only. External references in claim where available."
     question_ids: [Q-US002-013]
     notes: []
   - id: component-sheet-material-stock-01
@@ -738,6 +928,11 @@ components:
         provenance:
           - source_id: source-complete-component-list
             locator: FR-4, ABS, EVA sheet, and EVA tape entries
+      - key: inventory.kalione_foam_detail
+        value: "KALIONE Pack of 10 Foam Rubber Self-Adhesive Plates, Black Self-Adhesive Foam Board, 300 x 200 x 1 mm, EVA Foam Non-Slip Mat with Adhesive Backing. Diagram and historical note say 300 x 210 mm; width conflict remains pending measurement. 1 mm advertised thickness, black EVA, adhesive backed; listing shown unavailable in owner screenshot. ASIN unresolved. Not qualified as structural retention, fire barrier or primary electrical insulation."
+        state: conflicting
+        provenance:
+          - owner_report: "2026-12-01: owner supplied Amazon.de listing screenshot; high commercial identity confidence; package quantities are not purchased or remaining quantities. Exact Amazon listing availability not independently verified; cited external references where available."
     question_ids: [Q-US002-013, Q-US002-014]
     notes: []
   - id: component-insulation-adhesive-stock-01
@@ -771,6 +966,41 @@ components:
             locator: tape entries
           - source_id: source-battery-system-note
             locator: Battery Connection Hardware
+      - key: inventory.cable_ties
+        value: "Unidentified black 1000-piece cable tie assortment with adhesive mounts; package: 100/150 mm x 3 mm (300 each, advertised 8.2 kgf), 200/250/300 mm x 4 mm (200/100/100, advertised 18 kgf). Brand, ASIN, URL, material and adhesive rating unknown. Not structural retention; avoid sharp edges and moving tracks. Actual quantity unknown."
+        state: documented-unverified
+        provenance:
+          - owner_report: "2026-12-01 owner screenshots; exact Amazon search unsuccessful."
+      - key: inventory.isolatech_wrap
+        value: "ISOLATECH blue PVC heat shrink 150 mm flat / 95.5 mm diameter, 1 m, 2:1, no adhesive. Vendor specifies -40 to 105 C service, shrink starts 80 C, full shrink 90-100 C; thin wall not for cable insulation. Exact Amazon ASIN unavailable, vendor match high. Historical 120 mm wrap claim differs; installed size unknown. Do not heat assembled cells to shrink temperature; pack rework remains blocked."
+        state: documented-unverified
+        provenance:
+          - owner_report: "2026-12-01 owner screenshot and vendor https://isolatech.de/pvc-schrumpfschlauch-2-1-blau-150mm-1m"
+      - key: inventory.llpt_copper_tape
+        value: "LLPT Copper Tape Self-Adhesive 13 mm x 10 m Shielding Tape Copper Foil Tape; conductive copper foil, adhesive conductivity and thickness not verified. Candidate model CF130 and candidate ASIN B08LNC5Y5X (https://www.amazon.de/dp/B08LNC5Y5X), not independently confirmed. Potential EMI shielding; prevent shorts, verify adhesive continuity, do not use as battery busbar."
+        state: documented-unverified
+        provenance:
+          - owner_report: "2026-12-01: owner supplied Amazon.de product screenshots; commercial identification and package specifications only. Direct listing availability, actual quantity and electrical qualification not established."
+      - key: inventory.tesa_56192
+        value: "tesa Insulating Tape - Self-Adhesive Insulating Tape, Heat Resistant - For Insulating, Repairing and Bundling - 1 x 10 m - Black; 56192-00010, EAN 4042448152992, 10 m x 15 mm, PVC, flame retardant, IEC 60454-3-1 marking, advertised 7000 V breakdown (not working voltage). Historical 6000 V superseded for this identified variant. Exact ASIN unknown. Manufacturer catalogue https://www.tesa.com/de-de/files/download/11555752%2C4%2Ctesa-consumerkatalog-2024-online.pdf#page=88 ; distributor https://shop.api-oesterreich.at/product/details/330540."
+        state: documented-unverified
+        provenance:
+          - owner_report: "2026-12-01: owner supplied Amazon.de listing screenshot; high commercial identity confidence; package quantities are not purchased or remaining quantities. Exact Amazon listing availability not independently verified; cited external references where available."
+      - key: inventory.saconell_detail
+        value: "SACONELL Heat Resistant Tape, 20 mm x 20 m, Polyimide, High Temperature Resistance, Sublimation Tape for Covering and Soldering (3 Rolls). Advertised polyimide film; adhesive chemistry and exact thermal duration/rating unknown; historical 280 C not independently confirmed. Secondary matching listing https://bigamart.com/product/high-temperature-heat-resistant-tape-saconell-20mmx20m-polyimide-high-temperature-resistant-tape-sublimation-heat-tape-for-masking-and-soldering3-roll/ ; ASIN unresolved. Not certified primary battery insulation."
+        state: documented-unverified
+        provenance:
+          - owner_report: "2026-12-01: owner supplied Amazon.de listing screenshot; high commercial identity confidence; package quantities are not purchased or remaining quantities. Exact Amazon listing availability not independently verified; cited external references where available."
+      - key: inventory.eventronic_et1001
+        value: "Eventronic ET1001 Heat Shrink Tubing - Electrical Insulation - Heat Shrink Wrap Cable Sleeves - 5 Colours, 12 Sizes, 560 Pieces; advertised 2:1 shrink ratio and 45 mm length. Diameter mm/count/colour: 12.7/20/black, 10/30/black, 7.2/30/red, 6.4/20/blue, 5/25/red, 4.2/40/blue, 3.6/45/blue, 3/50/black, 2.5/70/green, 2/100/yellow, 1.6/80/red, 1/90/black. Illustrated counts sum to 600, conflicting with 560 title; do not infer actual inventory. Material, shrink temperature and electrical qualification unknown."
+        state: conflicting
+        provenance:
+          - owner_report: "2026-12-01: owner supplied Amazon.de product screenshots; high product identity confidence, exact ASIN and original URL unresolved after search; listing availability not independently verified; advertised package quantities only. External references in claim where available."
+      - key: inventory.parastar_bands
+        value: "Parastar Pack of 100 Strong Rubber Bands, Black Wide, 4 Sizes, reusable household rubber rings (5/6/8/12 cm). Diagram nominal length x band width mm: 50x5, 60x5, 80x5, 120x3; 25 each; storage box 190x130x22 mm. Length measurement convention, elastomer, thickness, strength, aging and temperature ratings unknown. Temporary bundling only; not battery, chassis or safety retention. Secondary matching listing https://at.which.one/rubber-ring ."
+        state: documented-unverified
+        provenance:
+          - owner_report: "2026-12-01: owner supplied Amazon.de listing screenshot; high commercial identification confidence; exact ASIN and original URL unresolved after search; independent references in claim; current Amazon availability and physical stock unverified; package quantities only."
     question_ids: [Q-US002-013]
     notes: []
   - id: component-solder-consumables-01
@@ -793,7 +1023,7 @@ components:
     system_role: Candidate electronics-assembly consumables.
     owner_subsystem: workshop
     software_links: []
-    safety_constraints: [Use ventilation/fume extraction and verify flux suitability and residues]
+    safety_constraints: [Use ventilation/fume extraction and verify flux suitability and residues, "Do not use Felder zinc-chloride grease on electrical or electronic assemblies"]
     known_failure_modes: [Poor wetting, corrosive residue, overheated insulation, cold joint]
     claims:
       - key: inventory.documented_items
@@ -802,6 +1032,26 @@ components:
         provenance:
           - source_id: source-project-components-updated
             locator: page 2, soldering equipment
+      - key: inventory.maoxintek_cleaner
+        value: "MaoXinTek Soldering Tip Cleaner Soldering Iron Tip Cleaner and Holder, Soft Wound Brass Tip Cleaner Kit Cleaning Wire Scrubber Cleaner (4 Brass Balls, Black). Advertised brass wool and black holder; alloy and actual count unknown. Keep conductive debris away from electronics; dry cleaning only as appropriate for tip."
+        state: documented-unverified
+        provenance:
+          - owner_report: "2026-12-01: owner supplied Amazon.de product screenshots; high product identity confidence, exact ASIN and original URL unresolved after search; listing availability not independently verified; advertised package quantities only. External references in claim where available."
+      - key: inventory.tt15
+        value: "GALLUNOPTIMAL / TechnikRat TT15 Soldering Tip Reactivator Lead Free 15 g can; label Sn97Cu3, flux REMO, DIN EN ISO 9454-1:3321, Bräunlich GmbH, made in Germany. Listing screenshot shows unavailable. Use for tip maintenance only per instructions and SDS; ventilation, avoid skin contact and residue on PCB; SDS and exact process limits unresolved."
+        state: documented-unverified
+        provenance:
+          - owner_report: "2026-12-01: owner supplied Amazon.de product screenshots; high product identity confidence, exact ASIN and original URL unresolved after search; listing availability not independently verified; advertised package quantities only. External references in claim where available."
+      - key: inventory.felder_30415005
+        value: "Felder Soldering 30-415005-0 Soldering grease, 50g i.Dose; Felder Löttechnik, 50 g, DIN EN 29454-1 3.1.1.C, zinc chloride, corrosive. For sheet metal soft soldering and copper/brass tinning; explicitly unsuitable for electrical/electronic work. Do not use on PCB, wiring or connector assemblies. SDS review required before use. Exact variant corroborated https://www.vasalat.com/de/shop/loetfett-inhalt-50-g-in-dose/ ; screenshot shows no featured offers."
+        state: documented-unverified
+        provenance:
+          - owner_report: "2026-12-01: owner supplied Amazon.de listing screenshot; high commercial identification confidence; exact ASIN and original URL unresolved after search; independent references in claim; current Amazon availability and physical stock unverified; package quantities only."
+      - key: inventory.cfh_el324
+        value: "CFH EL 324 Electronic Solder, 1.0 mm, 70 g, flux filled, lead-free; art. 52324, EAN 4001845523248. Manufacturer alloy Sn99.24Cu0.7Ni0.05Ge0.01; 2.5% rosin-based halogen-activated flux type 1123; EN ISO 9453 and 9454-1:1123; melting approximately 227 C, vendor recommended iron temperature 370–380 C, not a universal component-safe setting. Use extraction, avoid overheating; clean residues where required. Manufacturer https://cfh-gmbh.de/produkt/elektroniklot-el-324/ ."
+        state: documented-unverified
+        provenance:
+          - owner_report: "2026-12-01: owner supplied Amazon.de listing screenshot; high commercial identification confidence; exact ASIN and original URL unresolved after search; independent references in claim; current Amazon availability and physical stock unverified; package quantities only."
     question_ids: [Q-US002-010, Q-US002-013, Q-US002-014]
     notes: []
   - id: component-battery-construction-stock-01
@@ -835,6 +1085,11 @@ components:
             locator: Nickel-Plated Steel Strip
           - source_id: source-battery-system-note
             locator: Battery Connection Hardware
+      - key: inventory.fenglin_joy_strip
+        value: "Fenglin-joy Pure Nickel Plate 0.15 x 8 mm, 10 m Nickel Strips Nickel Plates Tape Nickel Strips Li 18650 Battery Spot Welding Compatible Spot Welding Machine Welding Accessories Nickel Tape WU. Listing title pure nickel conflicts with diagram Material: Nickel + Stahl; historical inventory nickel-plated steel. Treat as unverified nickel/steel construction, not pure nickel; no assumed resistance, ampacity or mechanical strength. Listing shown unavailable in owner screenshot; ASIN unresolved. Battery rework remains blocked."
+        state: conflicting
+        provenance:
+          - owner_report: "2026-12-01: owner supplied Amazon.de listing screenshot; high commercial identity confidence; package quantities are not purchased or remaining quantities. Exact Amazon listing availability not independently verified; cited external references where available."
     question_ids: [Q-US002-013, Q-US002-014, Q-US002-015]
     notes: []
   - id: component-pololu-shaft-adapter-01

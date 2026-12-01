@@ -260,3 +260,16 @@ questions:
     status: open
     resolution: null
     evidence_ids: []
+  - id: Q-US002-021
+    batch: E
+    suspected_item: DollaTek TCA9548A I2C multiplexer
+    known_context: Owner reports a DollaTek eight-channel TCA9548A breakout listed with HW-617 markings for multiple distance sensors; actual board and wiring are not qualified.
+    question: What actual board markings, quantity, supply, pull-up topology, address straps and sensor carrier interfaces establish the safe Pico-side bus configuration?
+    reason: Incorrect pull-up voltage or address collisions can damage GPIO or invalidate sensor observations.
+    impact: [safety, compatibility, documentation]
+    preferred_evidence: [front and rear board photos, exact carrier schematic if available, unpowered pull-up and continuity checks, later safe electrical measurements]
+    acceptable_fallback: Keep board-level electrical assumptions and sensor integration unresolved.
+    source_ids: []
+    status: open
+    resolution: null
+    evidence_ids: []

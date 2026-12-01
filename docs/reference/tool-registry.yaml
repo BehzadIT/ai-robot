@@ -5,11 +5,11 @@ tools:
     category: measurement
     manufacturer: PeakTech
     model: "3350"
-    availability: unknown
+    availability: available
     condition: needs-check
     owner_familiarity: unknown
     capabilities: [AC/DC voltage, AC/DC current, resistance, continuity, capacitance, frequency, temperature]
-    ranges_and_accuracy: [6000-count display, CAT III 600 V documented in project source; exact ranges and accuracy require the exact manual]
+    ranges_and_accuracy: ["6000 counts; AC/DC 600 V and 10 A max; 10 A input 30 s maximum followed by 15 min off; mA input max 600 mA; resistance 60 MΩ; capacitance catalogue max 60 mF; frequency 10 MHz; basic DC accuracy ±0.5%, exact range-specific accuracy per manual"]
     limitations: [Cannot qualify digital edge timing or waveform integrity, current-input fuse state is unknown, lead and clip ratings are unknown]
     compatible_materials: []
     accessories: []
@@ -19,19 +19,20 @@ tools:
     provenance:
       - source_id: source-complete-component-list
         locator: PeakTech 3350 Digital Multimeter
+      - owner_report: "2026-12-01: owner supplied Amazon.de screenshot; product identity high confidence, exact ASIN and original URL unresolved, physical condition and current availability unverified."
     question_ids: [Q-US002-008, Q-US002-015]
     dossier: docs/reference/tools/tool-peaktech-3350-01.md
-    notes: []
+    notes: ["Official catalogue https://www.peaktech.de/uk/PeakTech-P-3350-TrueRMS-digital-multimeter-6000-Counts-Auto-Range/P-3350 ; manual https://manualmachine.com/peaktech/3350/24874268-instructions/ ; CAT III 600 V, True RMS, auto/manual range, diode/continuity, NCV, REL, HOLD; pictured leads, temperature probe and adapter, bag, batteries and manual. Never connect current input across supply. Verify calibration, fuses and probes."]
   - id: tool-ruzizao-bench-supply-01
     name: RUZIZAO adjustable bench power supply
     category: measurement
     manufacturer: RUZIZAO
     model: null
-    availability: unknown
+    availability: available
     condition: needs-check
     owner_familiarity: unknown
     capabilities: [Adjustable DC supply, current limiting]
-    ranges_and_accuracy: [0-30 V and 0-10 A documented; resolution, regulation, overshoot, and current-limit behavior unknown]
+    ranges_and_accuracy: ["Advertised 0–30 V, 0–10 A, 300 W arithmetic maximum; USB 5 V/2 A; four-digit display; CV/CC; accuracy and continuous capacity unverified"]
     limitations: [Output isolation and transient behavior unverified, not a battery charger]
     compatible_materials: []
     accessories: []
@@ -41,9 +42,10 @@ tools:
     provenance:
       - source_id: source-complete-component-list
         locator: RUZIZAO Adjustable DC Power Supply
+      - owner_report: "2026-12-01: owner supplied Amazon.de screenshot; product identity high confidence, exact ASIN and original URL unresolved, physical condition and current availability unverified."
     question_ids: [Q-US002-008, Q-US002-015]
     dossier: docs/reference/tools/tool-ruzizao-bench-supply-01.md
-    notes: []
+    notes: ["Black four-knob variant; negative, green GND and positive terminals. Exact model unknown; SPS3010 and SPS-H3010 are candidates only. Matching commercial reference https://bigshopper.de/product/ruzizao-labornetzgeraet-regelbar-labornetzteil-30v-10a-variablen-schaltnetzteil-geregeltes-hochpraezises-4-stelliges-led-display-5v-2a-usb-anschluss-labor-dc-stromversorgungen-schwarz-1830539865.htm ; listing shown unavailable in screenshot. Verify earth bonding, overshoot, current limit, USB independence; avoid backfeed and regenerative loads; not a battery charger."]
   - id: tool-yihua-898bd-01
     name: Yihua 898BD soldering and hot-air station
     category: electronics-assembly
@@ -69,12 +71,12 @@ tools:
     name: iCRIMP micro-connector crimping tool
     category: electronics-assembly
     manufacturer: iCRIMP
-    model: null
-    availability: unknown
+    model: "IWS-3220M"
+    availability: available
     condition: needs-check
     owner_familiarity: unknown
     capabilities: [Open-barrel micro-terminal crimping]
-    ranges_and_accuracy: [0.03-0.52 mm2 documented capacity]
+    ranges_and_accuracy: ["32-20 AWG, 0.03-0.52 mm²; die widths 1.0/1.3/1.6/1.9 mm, heights 0.50/0.55/0.80/0.90 mm"]
     limitations: [Exact die profile must match the terminal family; ownership does not qualify a crimp]
     compatible_materials: [Compatible Molex/JST-style open-barrel terminals when verified]
     accessories: []
@@ -84,19 +86,20 @@ tools:
     provenance:
       - source_id: source-complete-component-list
         locator: iCRIMP Micro Connector Crimping Tool
+      - owner_report: "2026-12-01: owner supplied Amazon.de listing screenshot; exact tool condition and current commercial availability unverified."
     question_ids: [Q-US002-010, Q-US002-013, Q-US002-015]
-    notes: []
+    notes: ["Commercial title iCrimp IWS-3220M Crimping Tool for Micro Open Barrel Contacts. Ratcheting tool for compatible JST, Molex, JAE and D-Sub contacts; verify exact contact and insulation crimp geometry. Manufacturer https://www.icrimptools.com/products/iwiss-iws-3220m-micro-connector-pin-crimping-tool-0-03-0-52mm-32-20awg-ratcheting-crimper-for-d-sub-open-barrel-suits-molex-jst-jae ; candidate Amazon ASIN B078WPT5M1 https://www.amazon.de/dp/B078WPT5M1 corroborated by https://trackpin.co/de/p/B078WPT5M1 ; exact listing variant/availability not independently confirmed. Screenshot die conductor ranges 32-28,28-24,24-22,24-20 AWG respectively; approximate length 195 mm, mass 299 g."]
   - id: tool-wiha-side-cutters-01
     name: Wiha electronic side cutters
     category: hand-tool
     manufacturer: Wiha
-    model: "26813"
-    availability: unknown
+    model: "26813 / Z40112803 (Z 40 1 03 series)"
+    availability: available
     condition: needs-check
     owner_familiarity: unknown
     capabilities: [Precision cutting of suitable small wire and component leads]
-    ranges_and_accuracy: []
-    limitations: [Maximum conductor and hardened-wire compatibility unknown]
+    ranges_and_accuracy: ["Manufacturer catalogue: overall length 130 mm, soft wire maximum diameter 1 mm; approximately 60 g"]
+    limitations: [Soft wire maximum 1 mm nominal; hardened wire not qualified]
     compatible_materials: [Small copper wire, electronic component leads when within rating]
     accessories: []
     safety_requirements: [Eye protection, control cut-off fragments, never cut energized conductors]
@@ -105,8 +108,9 @@ tools:
     provenance:
       - source_id: source-complete-component-list
         locator: Wiha Electronic Side Cutters
+      - owner_report: "2026-12-01: owner supplied Amazon.de listing screenshot, model 26813 / Z40112803, high identity confidence; exact ASIN and original URL unresolved, current listing availability and tool condition not independently verified."
     question_ids: [Q-US002-010, Q-US002-015]
-    notes: []
+    notes: ["Wiha official catalogue https://digicat.wiha.com/de/de/werkzeuge/zangen/seitenschneider/seitenschneider-electronic/26813 ; EAN 4010995268138; C70 special tool steel, narrow pointed head, flush edge without bevel, opening spring and wire retention spring. Catalogue product dimension field 77 x 52 x 21 mm conflicts with overall length and is not accepted as physical envelope. Soft wire only; no hardened steel or live conductors. No custom geometry needed."]
   - id: tool-bosch-pliers-set-01
     name: Bosch professional pliers set
     category: hand-tool
@@ -116,7 +120,7 @@ tools:
     condition: needs-check
     owner_familiarity: unknown
     capabilities: [General gripping and cutting subject to individual tool ratings]
-    ranges_and_accuracy: []
+    ranges_and_accuracy: ["Pictured side cutters: 160 mm nominal; cutting capacity not established"]
     limitations: [Individual pliers and insulated ratings are not documented]
     compatible_materials: []
     accessories: []
@@ -126,81 +130,85 @@ tools:
     provenance:
       - source_id: source-complete-component-list
         locator: Bosch Pliers Set
+      - owner_report: "2026-12-01: owner supplied Amazon.de screenshot; product identity high confidence, exact ASIN and original URL unresolved, physical condition and current availability unverified."
     question_ids: [Q-US002-010, Q-US002-015]
-    notes: []
+    notes: ["Existing set model retained; pictured Bosch PRO diagonal side cutters marked 1600A016LC, corroborated by Bosch https://www.boschtoolservice.com/in/en/boschprof/spareparts/side-cutter-160mm-1600A016LC . Membership in existing set and separately purchased quantity unknown; do not assume live-work insulation or hard-wire capacity."]
   - id: tool-yurinwoo-cutting-disc-set-01
     name: YURINWOO cutting-disc set
     category: fabrication
     manufacturer: YURINWOO
     model: null
-    availability: unknown
+    availability: available
     condition: needs-check
     owner_familiarity: unknown
     capabilities: [HSS saw blades, resin cut-off discs, diamond discs]
-    ranges_and_accuracy: [Documented diameters 22-50 mm; speed ratings unknown]
+    ranges_and_accuracy: [HSS blades 22/25/32/35/44/50 mm; 0.8 mm thickness; 6.35 mm bore; pictured blades marked 20000 RPM; other disc speed ratings unknown]
     limitations: [No compatible drive tool, guard, arbor fit, RPM rating, or material-specific procedure is established]
     compatible_materials: [Unknown until each disc marking is inspected]
-    accessories: [Mandrels documented but unverified]
+    accessories: [Advertised 6 mandrels; 35/50 mm lengths and 3/6 mm shanks; fit unverified]
     safety_requirements: [Correct guard, speed rating, workholding, eye and face protection, debris control]
     suitable_robot_tasks: []
     unsuitable_tasks: [Any cut until the drive tool, disc, material, workholding, and PPE are qualified]
     provenance:
       - source_id: source-complete-component-list
         locator: YURINWOO Cutting Disc Set
+      - owner_report: "2026-12-01: owner supplied Amazon.de product screenshots; condition, current listing availability and remaining inventory not independently verified."
     question_ids: [Q-US002-011, Q-US002-012, Q-US002-014, Q-US002-015]
-    notes: []
+    notes: ["Advertised kit: six HSS blades, ten 32 mm resin discs, ten 22 mm diamond discs, six mandrels; exact ASIN unresolved; match to existing YURINWOO record based on design and historical inventory. Do not treat 20000 RPM marking as universal safe speed."]
   - id: tool-baer-tap-drill-set-01
     name: Baer tap and drill set
     category: fabrication
     manufacturer: Baer
-    model: M3-M12 set
-    availability: unknown
+    model: "HSSG short machine taps M3-M12, 15-piece set"
+    availability: available
     condition: needs-check
     owner_familiarity: unknown
     capabilities: [Metric tapping, pilot drilling]
-    ranges_and_accuracy: [M3x0.5 through M12x1.5 documented]
-    limitations: [Exact drill sizes, sharpness, material compatibility, lubricant, and workholding unknown]
+    ranges_and_accuracy: ["M3x0.5, M4x0.7, M5x0.8, M6x1.0, M8x1.25, M10x1.5, M12x1.75; ISO2/6H; corresponding drills 2.5/3.3/4.2/5.0/6.8/8.5/10.2 mm"]
+    limitations: ["Manufacturer specifies machinable materials up to 800 N/mm², straight flute form D, through and blind holes up to 2xD, external lubrication; no external threading dies shown despite Amazon title; actual tool condition and material fit unverified"]
     compatible_materials: []
-    accessories: [DIN 1814 tap wrench documented]
+    accessories: ["Seven taps, seven core drills, adjustable M1-M12 tap wrench, metal case"]
     safety_requirements: [Secure workpiece, use correct pilot, alignment, lubricant, backing, eye protection, and chip control]
     suitable_robot_tasks: [Threaded bracket or plate work after material and geometry review]
     unsuitable_tasks: [Hand-held tapping of unsecured robot parts]
     provenance:
       - source_id: source-complete-component-list
         locator: Baer Tap and Drill Set M3-M12
+      - owner_report: "2026-12-01: owner supplied Amazon.de product screenshot; manufacturer reference in notes; exact Amazon availability and physical condition unverified."
     question_ids: [Q-US002-011, Q-US002-012, Q-US002-014, Q-US002-015]
-    notes: []
+    notes: ["Manufacturer reference: https://baer.tools/en/p/baer-set-hssg-short-machine-taps-drill-bits-tap-holder-m-3-12-cfcee1df4ddd4dcfb30f795b863a739a ; exact Amazon ASIN unresolved; high product match confidence. Historical M12x1.5 corrected to M12x1.75."]
   - id: tool-professional-file-set-01
-    name: Professional file set
+    name: PRESCH five-piece workshop file set
     category: fabrication
-    manufacturer: null
-    model: null
-    availability: unknown
+    manufacturer: PRESCH
+    model: "5-piece Hieb 2 with roll bag"
+    availability: available
     condition: needs-check
     owner_familiarity: unknown
     capabilities: [Manual shaping, deburring, finishing]
-    ranges_and_accuracy: [Flat, round, half-round, triangular, and square files documented]
-    limitations: [Cut, size, handle security, and material loading behavior unknown]
+    ranges_and_accuracy: ["Five profiles: flat, half-round, round, triangular, square; 200 mm file length, 310 mm overall; Hieb 2 medium cut"]
+    limitations: [Nominal cut and size documented; handle security and material loading behavior unverified]
     compatible_materials: []
-    accessories: []
+    accessories: [Roll bag, fitted handles]
     safety_requirements: [Secure workpiece, use handled files, eye protection, control sharp swarf]
     suitable_robot_tasks: [Deburring and controlled adapter fitting after dimensional plan]
     unsuitable_tasks: [Freehand alteration without measurement and fit limits]
     provenance:
       - source_id: source-complete-component-list
         locator: Professional File Set
+      - owner_report: "2026-12-01: owner supplied Amazon.de product screenshot; manufacturer reference in notes; exact Amazon availability and physical condition unverified."
     question_ids: [Q-US002-012, Q-US002-014, Q-US002-015]
-    notes: []
+    notes: ["Manufacturer confirms hardened carbon steel and medium cut: https://www.presch-tools.com/products/feilenset-5tlg ; exact Amazon ASIN unresolved; high match confidence."]
   - id: tool-newaner-protractor-01
     name: Newaner 360-degree digital protractor
     category: measurement
     manufacturer: Newaner
-    model: null
-    availability: unknown
+    model: 200 mm black digital protractor
+    availability: available
     condition: needs-check
     owner_familiarity: unknown
     capabilities: [Relative and absolute angle measurement]
-    ranges_and_accuracy: [0-360 degrees, documented accuracy +/-0.2 degrees]
+    ranges_and_accuracy: [0-360 degrees, 200 mm ruler, approximately 400 mm extended, historical advertised accuracy +/-0.2 degrees]
     limitations: [Calibration and zero repeatability unverified]
     compatible_materials: []
     accessories: []
@@ -210,18 +218,19 @@ tools:
     provenance:
       - source_id: source-complete-component-list
         locator: Newaner 360-degree Digital Protractor
+      - owner_report: "2026-12-01: owner supplied Amazon.de product screenshots; condition, current listing availability and remaining inventory not independently verified."
     question_ids: [Q-US002-013]
-    notes: []
+    notes: ["Commercial title: Newaner 360° Rotating Protractor Digital, 200 mm Angle Gauge, Black. LCD, HOLD, ZERO, D/M and mechanical lock visible. Listing shown unavailable in owner screenshot; exact ASIN unresolved."]
   - id: tool-oregon-face-shield-01
     name: Oregon polycarbonate face shield
     category: safety
     manufacturer: Oregon
-    model: null
-    availability: unknown
+    model: Q515063
+    availability: available
     condition: needs-check
     owner_familiarity: unknown
     capabilities: [Face protection from appropriate low-energy debris when used within rating]
-    ranges_and_accuracy: [EN 1731 F documented in historical inventory; marking must be verified]
+    ranges_and_accuracy: [EN 166:2001 3B reported for Q515063 in prior manufacturer research; verify actual visor and headgear markings before use; historical EN 1731 F claim not relied upon]
     limitations: [Does not replace safety glasses, respiratory protection, hearing protection, or a machine guard]
     compatible_materials: []
     accessories: []
@@ -231,8 +240,9 @@ tools:
     provenance:
       - source_id: source-complete-component-list
         locator: Oregon Polycarbonate Face Shield
+      - owner_report: "2026-12-01: owner supplied Amazon.de product screenshots; condition, current listing availability and remaining inventory not independently verified."
     question_ids: [Q-US002-014]
-    notes: []
+    notes: ["Commercial title: Oregon Q515063 Browguard and Polycarbonate Visor Combination. Clear polycarbonate visor, adjustable headband. Manufacturer reference: https://www.oregonproducts.com/de_de/gesichtsschutz-%22klar%22/p/q515063 ; exact Amazon ASIN unresolved."]
   - id: tool-workholding-unknown-01
     name: Workshop vise, clamps, and sacrificial backing
     category: workholding
@@ -277,13 +287,13 @@ tools:
     name: Enventor ratcheting wrench set
     category: hand-tool
     manufacturer: Enventor
-    model: null
-    availability: unknown
+    model: "14-piece 180 degree flex-head variant"
+    availability: available
     condition: needs-check
     owner_familiarity: unknown
     capabilities: [Metric nut and bolt assembly]
-    ranges_and_accuracy: [Documented 6-19 mm set, 72-tooth swivel heads]
-    limitations: [No torque measurement; condition and exact included sizes are unverified]
+    ranges_and_accuracy: ["6 through 19 mm inclusive; 72 teeth, 5 degree ratchet swing, 180 degree head articulation"]
+    limitations: [No torque measurement; advertised sizes documented, physical completeness and condition unverified]
     compatible_materials: []
     accessories: []
     safety_requirements: [Use the correct size, support the opposing fastener, and use a torque tool where a specified torque matters]
@@ -292,5 +302,26 @@ tools:
     provenance:
       - source_id: source-complete-component-list
         locator: Enventor Ratcheting Wrench Set
+      - owner_report: "2026-12-01: owner supplied Amazon.de listing screenshot; exact tool condition and current commercial availability unverified."
     question_ids: [Q-US002-012, Q-US002-015]
-    notes: []
+    notes: ["Commercial title Enventor 14 Piece 6-19mm Combination Spanner Ratchet Set 72 Teeth 5° Swivel. Advertised chrome vanadium steel, Oxford storage bag. Exact ASIN unresolved; do not substitute newer 90-tooth variant."]
+  - id: tool-bondhus-10999-01
+    name: Bondhus 10999 metric ball-end hex key set
+    category: hand-tool
+    manufacturer: Bondhus
+    model: "10999 / 763MBLX9"
+    availability: available
+    condition: needs-check
+    owner_familiarity: unknown
+    capabilities: [Metric internal hex fastener assembly, angled access using ball end]
+    ranges_and_accuracy: ["1.5, 2, 2.5, 3, 4, 5, 6, 8, 10 mm; no torque measurement"]
+    limitations: [Exact Amazon ASIN and current listing availability unverified, actual condition unverified]
+    compatible_materials: []
+    accessories: [Red storage holder]
+    safety_requirements: [Use straight end for high torque, avoid rounded fasteners, isolate electrical power before service]
+    suitable_robot_tasks: [Chassis fasteners, motor mount service, PCB mounting]
+    unsuitable_tasks: [Calibrated torque application, energized electrical work]
+    provenance:
+      - owner_report: "2026-12-01: owner supplied Amazon.de purchase listing screenshot; model and nine sizes visible. High identification confidence; exact ASIN unresolved."
+    question_ids: [Q-US002-012, Q-US002-015]
+    notes: ["Commercial title: Bondhus 10999 763MBLX9 9pc Hex Key Set Ball End 1.5-10mm, Red. Manufacturer reference: https://bondhus.com/; exact product documentation not independently verified."]

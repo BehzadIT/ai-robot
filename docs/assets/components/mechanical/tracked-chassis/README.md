@@ -37,6 +37,18 @@ legacy and must not be used for the upgraded drivetrain.
   It does not establish the current expanded width, hole locations, tolerances,
   or as-built clearances.
 
+## Canonical geometry reference and evidence boundary
+
+| Geometry | Dimensions (mm) | Authority |
+| --- | --- | --- |
+| Original stock vehicle envelope | 273 × 193 × 94 | Vendor nominal; not current robot |
+| Original base plate | 270 × 143 | Vendor drawing; not current robot |
+| Proposed expansion | 300 length; 100 to 172 internal width | Historical generated design note; not owner measurement |
+| Current assembled robot overall length, width and height | Unknown | Owner has not confirmed exact dimensions |
+| Current internal clearances and deck dimensions | Unknown | Physical measurement required |
+
+The owner clarified on 2026-12-01 that no exact current overall chassis dimensions were supplied in this session. Retain the [historical expansion design](../../../mechanical/robot-chassis-expansion-design.txt) as a candidate design reference only. Do not equate its 172 mm internal width with overall vehicle width, or its 300 mm length with a measured assembled envelope. Do not derive current robot dimensions from bracket dimensions. The historical 16-bracket count, 36 mm per-side expansion and 2 mm plate thickness are not confirmed as built. Its proposed 2.5 mm washer bore is not a normal M3 clearance hole and requires verification before use. This section is the common reference for chassis geometry until owner measurements supersede it.
+
 ## Safety, Fit, and Inspection
 
 Secure the tracks and chassis before powered motion, fitting, cutting, or
@@ -84,3 +96,35 @@ robot. Curation does not verify identity, modification state, condition, fit,
 or load capability; use the
 [component registry](../../../../reference/component-registry.yaml) for those
 states and provenance.
+
+## Owner update (2026-12-01)
+
+Metal brackets were used to extend the chassis because the original internal
+space was insufficient. Existing expansion-note dimensions remain design
+values, not measured as-built geometry. A later supplied screenshot identifies the Dayalo commercial product; whether every installed bracket is that exact variant remains unverified.
+
+Magnets are intended for a possible future removable upper cover, not a
+confirmed installed feature. Exact magnet identity, quantity, retention
+force and attachment method remain unknown. Aluminum requires a suitable
+ferromagnetic mating surface or opposing magnets. Evaluate vibration,
+secondary retention, clearance to wiring and magnetic interference with
+Hall encoders and future magnetometers before installation.
+
+## Dayalo expansion plate identification (2026-12-01)
+
+Owner-supplied listing images identify Dayalo black flat connectors, advertised
+as stainless steel (grade 201 in a matching secondary listing). The product
+diagram indicates 46 x 15.8 x 1.9 mm, 28 mm hole spacing and 5.6 mm hole
+diameter. The historical expansion design gives 36 mm spacing and 5 mm
+holes; neither source establishes as-built geometry. Measure the installed
+plates before changing CAD, hole patterns or expansion dimensions. The
+advertised 12-plate package and 15.1 mm wood screws do not establish installed
+quantity or suitable chassis fasteners. Verify load path, joint retention,
+material and fit; do not infer structural capacity from furniture marketing.
+Exact Amazon ASIN unresolved; screenshot shows unavailable. [Matching commercial reference](https://www.moebel-und-garten.de/Baumarktartikel/Baustoffe/Dayalo-Flachverbinder-%2812%2C-46-x-16-mm%29-4656268553).
+
+## Visual geometry references
+
+Supplemental SVGs for identification only; not verified manufacturing geometry or wiring diagrams.
+
+![dayalo-expansion-bracket.svg](../../geometry/dayalo-expansion-bracket.svg)
