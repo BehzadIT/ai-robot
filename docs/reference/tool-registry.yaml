@@ -133,22 +133,23 @@ tools:
     category: fabrication
     manufacturer: YURINWOO
     model: null
-    availability: unknown
+    availability: available
     condition: needs-check
     owner_familiarity: unknown
     capabilities: [HSS saw blades, resin cut-off discs, diamond discs]
-    ranges_and_accuracy: [Documented diameters 22-50 mm; speed ratings unknown]
+    ranges_and_accuracy: [HSS blades 22/25/32/35/44/50 mm; 0.8 mm thickness; 6.35 mm bore; pictured blades marked 20000 RPM; other disc speed ratings unknown]
     limitations: [No compatible drive tool, guard, arbor fit, RPM rating, or material-specific procedure is established]
     compatible_materials: [Unknown until each disc marking is inspected]
-    accessories: [Mandrels documented but unverified]
+    accessories: [Advertised 6 mandrels; 35/50 mm lengths and 3/6 mm shanks; fit unverified]
     safety_requirements: [Correct guard, speed rating, workholding, eye and face protection, debris control]
     suitable_robot_tasks: []
     unsuitable_tasks: [Any cut until the drive tool, disc, material, workholding, and PPE are qualified]
     provenance:
       - source_id: source-complete-component-list
         locator: YURINWOO Cutting Disc Set
+      - owner_report: "2026-12-01: owner supplied Amazon.de product screenshots; condition, current listing availability and remaining inventory not independently verified."
     question_ids: [Q-US002-011, Q-US002-012, Q-US002-014, Q-US002-015]
-    notes: []
+    notes: ["Advertised kit: six HSS blades, ten 32 mm resin discs, ten 22 mm diamond discs, six mandrels; exact ASIN unresolved; match to existing YURINWOO record based on design and historical inventory. Do not treat 20000 RPM marking as universal safe speed."]
   - id: tool-baer-tap-drill-set-01
     name: Baer tap and drill set
     category: fabrication
@@ -195,12 +196,12 @@ tools:
     name: Newaner 360-degree digital protractor
     category: measurement
     manufacturer: Newaner
-    model: null
-    availability: unknown
+    model: 200 mm black digital protractor
+    availability: available
     condition: needs-check
     owner_familiarity: unknown
     capabilities: [Relative and absolute angle measurement]
-    ranges_and_accuracy: [0-360 degrees, documented accuracy +/-0.2 degrees]
+    ranges_and_accuracy: [0-360 degrees, 200 mm ruler, approximately 400 mm extended, historical advertised accuracy +/-0.2 degrees]
     limitations: [Calibration and zero repeatability unverified]
     compatible_materials: []
     accessories: []
@@ -210,18 +211,19 @@ tools:
     provenance:
       - source_id: source-complete-component-list
         locator: Newaner 360-degree Digital Protractor
+      - owner_report: "2026-12-01: owner supplied Amazon.de product screenshots; condition, current listing availability and remaining inventory not independently verified."
     question_ids: [Q-US002-013]
-    notes: []
+    notes: ["Commercial title: Newaner 360° Rotating Protractor Digital, 200 mm Angle Gauge, Black. LCD, HOLD, ZERO, D/M and mechanical lock visible. Listing shown unavailable in owner screenshot; exact ASIN unresolved."]
   - id: tool-oregon-face-shield-01
     name: Oregon polycarbonate face shield
     category: safety
     manufacturer: Oregon
-    model: null
-    availability: unknown
+    model: Q515063
+    availability: available
     condition: needs-check
     owner_familiarity: unknown
     capabilities: [Face protection from appropriate low-energy debris when used within rating]
-    ranges_and_accuracy: [EN 1731 F documented in historical inventory; marking must be verified]
+    ranges_and_accuracy: [EN 166:2001 3B reported for Q515063 in prior manufacturer research; verify actual visor and headgear markings before use; historical EN 1731 F claim not relied upon]
     limitations: [Does not replace safety glasses, respiratory protection, hearing protection, or a machine guard]
     compatible_materials: []
     accessories: []
@@ -231,8 +233,9 @@ tools:
     provenance:
       - source_id: source-complete-component-list
         locator: Oregon Polycarbonate Face Shield
+      - owner_report: "2026-12-01: owner supplied Amazon.de product screenshots; condition, current listing availability and remaining inventory not independently verified."
     question_ids: [Q-US002-014]
-    notes: []
+    notes: ["Commercial title: Oregon Q515063 Browguard and Polycarbonate Visor Combination. Clear polycarbonate visor, adjustable headband. Manufacturer reference: https://www.oregonproducts.com/de_de/gesichtsschutz-%22klar%22/p/q515063 ; exact Amazon ASIN unresolved."]
   - id: tool-workholding-unknown-01
     name: Workshop vise, clamps, and sacrificial backing
     category: workholding
