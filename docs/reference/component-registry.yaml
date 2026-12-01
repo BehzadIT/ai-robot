@@ -521,6 +521,47 @@ components:
     question_ids: [Q-US002-020]
     documentation: docs/assets/components/sensors/dyp-a02/README.md
     notes: []
+  - id: component-dollatek-tca9548a-01
+    name: DollaTek TCA9548A eight-channel I2C multiplexer
+    aliases: [TCA9548A breakout, HW-617, I2C multiplexer]
+    category: interface
+    manufacturer: null
+    model: TCA9548A breakout
+    variant: DollaTek-branded HW-617 listing
+    revision: null
+    documentation_requirement: required
+    quantity: 1
+    states:
+      identity: owner-reported
+      inventory: available
+      installation: unknown
+      connection: unknown
+      functional: not-tested
+    physical_location: unknown
+    system_role: Future Pico-side I2C sensor expansion, especially multiple VL53L0X distance sensors with conflicting default addresses; not an active control dependency.
+    owner_subsystem: shared-hardware
+    software_links: []
+    safety_constraints:
+      - Verify actual board supply, pull-ups, logic levels and sensor carrier compatibility before connection.
+      - Keep Pico-side SDA and SCL at 3.3 V logic; Pico GPIO is not 5 V tolerant.
+      - Do not select multiple channels containing devices with the same address during a transaction.
+    known_failure_modes: [Address collision, stuck-low bus, excessive bus capacitance or parallel pull-ups, wrong channel selection, incompatible pull-up voltage]
+    claims:
+      - key: identity.listing
+        value: DollaTek TCA9548A eight-channel I2C breakout; listing image marked HW-617
+        state: owner-reported
+        provenance:
+          - owner_report: "2026-12-01: owner supplied Amazon purchase listing screenshot; actual PCB and IC markings not inspected."
+      - key: intent.sensor_expansion
+        value: Connect multiple laser distance sensors and other compatible I2C sensors to the Pico
+        state: owner-reported
+        provenance:
+          - owner_report: "2026-12-01: owner described intended use for multiple laser distance sensors and other sensors."
+    question_ids: [Q-US002-021]
+    documentation: docs/assets/components/interfaces/dollatek-tca9548a/README.md
+    notes:
+      - One unit recorded as minimum owner-reported inventory; exact quantity not independently verified.
+      - DollaTek is the listing brand; actual board and IC manufacturers are unverified.
   - id: component-legacy-520-motors-01
     name: Legacy 520 encoder DC gearmotors
     aliases: [JGB3865-520R45-12]
