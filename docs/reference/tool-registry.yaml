@@ -69,12 +69,12 @@ tools:
     name: iCRIMP micro-connector crimping tool
     category: electronics-assembly
     manufacturer: iCRIMP
-    model: null
-    availability: unknown
+    model: "IWS-3220M"
+    availability: available
     condition: needs-check
     owner_familiarity: unknown
     capabilities: [Open-barrel micro-terminal crimping]
-    ranges_and_accuracy: [0.03-0.52 mm2 documented capacity]
+    ranges_and_accuracy: ["32-20 AWG, 0.03-0.52 mm²; die widths 1.0/1.3/1.6/1.9 mm, heights 0.50/0.55/0.80/0.90 mm"]
     limitations: [Exact die profile must match the terminal family; ownership does not qualify a crimp]
     compatible_materials: [Compatible Molex/JST-style open-barrel terminals when verified]
     accessories: []
@@ -84,8 +84,9 @@ tools:
     provenance:
       - source_id: source-complete-component-list
         locator: iCRIMP Micro Connector Crimping Tool
+      - owner_report: "2026-12-01: owner supplied Amazon.de listing screenshot; exact tool condition and current commercial availability unverified."
     question_ids: [Q-US002-010, Q-US002-013, Q-US002-015]
-    notes: []
+    notes: ["Commercial title iCrimp IWS-3220M Crimping Tool for Micro Open Barrel Contacts. Ratcheting tool for compatible JST, Molex, JAE and D-Sub contacts; verify exact contact and insulation crimp geometry. Manufacturer https://www.icrimptools.com/products/iwiss-iws-3220m-micro-connector-pin-crimping-tool-0-03-0-52mm-32-20awg-ratcheting-crimper-for-d-sub-open-barrel-suits-molex-jst-jae ; candidate Amazon ASIN B078WPT5M1 https://www.amazon.de/dp/B078WPT5M1 corroborated by https://trackpin.co/de/p/B078WPT5M1 ; exact listing variant/availability not independently confirmed. Screenshot die conductor ranges 32-28,28-24,24-22,24-20 AWG respectively; approximate length 195 mm, mass 299 g."]
   - id: tool-wiha-side-cutters-01
     name: Wiha electronic side cutters
     category: hand-tool
@@ -280,12 +281,12 @@ tools:
     name: Enventor ratcheting wrench set
     category: hand-tool
     manufacturer: Enventor
-    model: null
-    availability: unknown
+    model: "14-piece 180 degree flex-head variant"
+    availability: available
     condition: needs-check
     owner_familiarity: unknown
     capabilities: [Metric nut and bolt assembly]
-    ranges_and_accuracy: [Documented 6-19 mm set, 72-tooth swivel heads]
+    ranges_and_accuracy: ["6 through 19 mm inclusive; 72 teeth, 5 degree ratchet swing, 180 degree head articulation"]
     limitations: [No torque measurement; condition and exact included sizes are unverified]
     compatible_materials: []
     accessories: []
@@ -295,8 +296,9 @@ tools:
     provenance:
       - source_id: source-complete-component-list
         locator: Enventor Ratcheting Wrench Set
+      - owner_report: "2026-12-01: owner supplied Amazon.de listing screenshot; exact tool condition and current commercial availability unverified."
     question_ids: [Q-US002-012, Q-US002-015]
-    notes: []
+    notes: ["Commercial title Enventor 14 Piece 6-19mm Combination Spanner Ratchet Set 72 Teeth 5° Swivel. Advertised chrome vanadium steel, Oxford storage bag. Exact ASIN unresolved; do not substitute newer 90-tooth variant."]
   - id: tool-bondhus-10999-01
     name: Bondhus 10999 metric ball-end hex key set
     category: hand-tool
