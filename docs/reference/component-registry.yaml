@@ -731,6 +731,11 @@ components:
         state: documented-unverified
         provenance:
           - owner_report: "2026-12-01 secondary listing: https://www.moebel-und-garten.de/Baumarktartikel/Sicherheit-und-Haustechnik/LightingWill-22-AWG-0%2C3mm2-Silikon-Elektrokabel-Set%2C-5-Meter-pro-Rolle-in-8-Farben-Litzendraht-Kabel%2C-Flexibel-Verzinntes-Kupferkabel-fuer-DIY%2C-KFZ%2C-Heiminstallationen-und-Stromverkabelungen-4593120730"
+      - key: inventory.sourcing_map_ribbon_detail
+        value: "sourcing map 28AWG Silicone Loop Cable 28 Gauge 3.0m/10ft Black Copper; six-core flat flexible stranded tinned copper silicone cable, advertised 1 mm outside diameter per core and 600 V. Historical 200 C claim not independently verified for exact variant. ASIN and exact URL unresolved; do not infer ampacity from insulation voltage. Candidate signal harness only; verify voltage drop and crimp fit."
+        state: documented-unverified
+        provenance:
+          - owner_report: "2026-12-01: owner supplied Amazon.de listing screenshot; high commercial identity confidence; package quantities are not purchased or remaining quantities. Exact Amazon listing availability not independently verified; cited external references where available."
     question_ids: [Q-US002-013]
     notes: []
   - id: component-connector-stock-01
@@ -808,6 +813,21 @@ components:
         state: documented-unverified
         provenance:
           - owner_report: "2026-12-01 owner screenshots; secondary https://www.ebay.de/itm/128140269839"
+      - key: inventory.vigrue_screw_detail
+        value: "VIGRUE 1744 Pieces M2 M3 M4 M5 Screws Set, Carbon Steel Black and Nuts Washers Round Button Head Allen Head Hexagon Socket with Wrench Thread Screws. Advertised M2 lengths 4/6/10/12 mm (36 each); M3 6/8/12/16 (32 each); M4 8/12/16/20 (22 each); M5 12/16/20/25 (16 each). Nuts, flat washers and lock washers each: M2 150, M3 135, M4 85, M5 70; four hex keys shown. Historical grade 10.9 not verified from markings. ASIN unresolved; verify pitch, grade, engagement and torque."
+        state: documented-unverified
+        provenance:
+          - owner_report: "2026-12-01: owner supplied Amazon.de listing screenshot; high commercial identity confidence; package quantities are not purchased or remaining quantities. Exact Amazon listing availability not independently verified; cited external references where available."
+      - key: inventory.vigrue_washer_detail
+        value: "VIGRUE 684 flat washers, nine sizes, black variant. Advertised OD x ID x thickness mm and package counts: 5x2x0.4 (120), 6x2.5x0.5 (120), 6.8x3x0.5 (120), 8.8x4x0.8 (120), 7.9x5x0.9 (70), 11.8x6x0.9 (50), 16x8x1.2 (50), 20x10x1.4 (22), 24x12x1.5 (12). Title stainless steel conflicts with diagram alloy steel and secondary listing carbon steel; material and corrosion resistance unverified. ASIN unresolved."
+        state: conflicting
+        provenance:
+          - owner_report: "2026-12-01: owner supplied Amazon.de listing screenshot; high commercial identity confidence; package quantities are not purchased or remaining quantities. Exact Amazon listing availability not independently verified; cited external references where available."
+      - key: inventory.leryati_nylon_detail
+        value: "Leryati Plastic Washers Pack of 500 Spacers Plastic, eight sizes, black nylon. Advertised OD x thickness mm and package counts: M2 5x1 (100), M2.5 5x1 (100), M3 6x1 (100), M4 8x1 (50), M5 10x1 (50), M6 12x1.2 (50), M8 16x1.4 (40), M10 20x2 (10). Historical 5 mm thickness incorrect for pictured assortment. ASIN unresolved. Verify bore and creep under clamp load; not structural lock washers."
+        state: documented-unverified
+        provenance:
+          - owner_report: "2026-12-01: owner supplied Amazon.de listing screenshot; high commercial identity confidence; package quantities are not purchased or remaining quantities. Exact Amazon listing availability not independently verified; cited external references where available."
     question_ids: [Q-US002-013]
     notes: []
   - id: component-sheet-material-stock-01
@@ -839,6 +859,11 @@ components:
         provenance:
           - source_id: source-complete-component-list
             locator: FR-4, ABS, EVA sheet, and EVA tape entries
+      - key: inventory.kalione_foam_detail
+        value: "KALIONE Pack of 10 Foam Rubber Self-Adhesive Plates, Black Self-Adhesive Foam Board, 300 x 200 x 1 mm, EVA Foam Non-Slip Mat with Adhesive Backing. Diagram and historical note say 300 x 210 mm; width conflict remains pending measurement. 1 mm advertised thickness, black EVA, adhesive backed; listing shown unavailable in owner screenshot. ASIN unresolved. Not qualified as structural retention, fire barrier or primary electrical insulation."
+        state: conflicting
+        provenance:
+          - owner_report: "2026-12-01: owner supplied Amazon.de listing screenshot; high commercial identity confidence; package quantities are not purchased or remaining quantities. Exact Amazon listing availability not independently verified; cited external references where available."
     question_ids: [Q-US002-013, Q-US002-014]
     notes: []
   - id: component-insulation-adhesive-stock-01
@@ -887,6 +912,16 @@ components:
         state: documented-unverified
         provenance:
           - owner_report: "2026-12-01: owner supplied Amazon.de product screenshots; commercial identification and package specifications only. Direct listing availability, actual quantity and electrical qualification not established."
+      - key: inventory.tesa_56192
+        value: "tesa Insulating Tape - Self-Adhesive Insulating Tape, Heat Resistant - For Insulating, Repairing and Bundling - 1 x 10 m - Black; 56192-00010, EAN 4042448152992, 10 m x 15 mm, PVC, flame retardant, IEC 60454-3-1 marking, advertised 7000 V breakdown (not working voltage). Historical 6000 V superseded for this identified variant. Exact ASIN unknown. Manufacturer catalogue https://www.tesa.com/de-de/files/download/11555752%2C4%2Ctesa-consumerkatalog-2024-online.pdf#page=88 ; distributor https://shop.api-oesterreich.at/product/details/330540."
+        state: documented-unverified
+        provenance:
+          - owner_report: "2026-12-01: owner supplied Amazon.de listing screenshot; high commercial identity confidence; package quantities are not purchased or remaining quantities. Exact Amazon listing availability not independently verified; cited external references where available."
+      - key: inventory.saconell_detail
+        value: "SACONELL Heat Resistant Tape, 20 mm x 20 m, Polyimide, High Temperature Resistance, Sublimation Tape for Covering and Soldering (3 Rolls). Advertised polyimide film; adhesive chemistry and exact thermal duration/rating unknown; historical 280 C not independently confirmed. Secondary matching listing https://bigamart.com/product/high-temperature-heat-resistant-tape-saconell-20mmx20m-polyimide-high-temperature-resistant-tape-sublimation-heat-tape-for-masking-and-soldering3-roll/ ; ASIN unresolved. Not certified primary battery insulation."
+        state: documented-unverified
+        provenance:
+          - owner_report: "2026-12-01: owner supplied Amazon.de listing screenshot; high commercial identity confidence; package quantities are not purchased or remaining quantities. Exact Amazon listing availability not independently verified; cited external references where available."
     question_ids: [Q-US002-013]
     notes: []
   - id: component-solder-consumables-01
@@ -951,6 +986,11 @@ components:
             locator: Nickel-Plated Steel Strip
           - source_id: source-battery-system-note
             locator: Battery Connection Hardware
+      - key: inventory.fenglin_joy_strip
+        value: "Fenglin-joy Pure Nickel Plate 0.15 x 8 mm, 10 m Nickel Strips Nickel Plates Tape Nickel Strips Li 18650 Battery Spot Welding Compatible Spot Welding Machine Welding Accessories Nickel Tape WU. Listing title pure nickel conflicts with diagram Material: Nickel + Stahl; historical inventory nickel-plated steel. Treat as unverified nickel/steel construction, not pure nickel; no assumed resistance, ampacity or mechanical strength. Listing shown unavailable in owner screenshot; ASIN unresolved. Battery rework remains blocked."
+        state: conflicting
+        provenance:
+          - owner_report: "2026-12-01: owner supplied Amazon.de listing screenshot; high commercial identity confidence; package quantities are not purchased or remaining quantities. Exact Amazon listing availability not independently verified; cited external references where available."
     question_ids: [Q-US002-013, Q-US002-014, Q-US002-015]
     notes: []
   - id: component-pololu-shaft-adapter-01
