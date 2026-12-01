@@ -111,3 +111,9 @@ advertised 12-plate package and 15.1 mm wood screws do not establish installed
 quantity or suitable chassis fasteners. Verify load path, joint retention,
 material and fit; do not infer structural capacity from furniture marketing.
 Exact Amazon ASIN unresolved; screenshot shows unavailable. [Matching commercial reference](https://www.moebel-und-garten.de/Baumarktartikel/Baustoffe/Dayalo-Flachverbinder-%2812%2C-46-x-16-mm%29-4656268553).
+
+## Visual geometry references
+
+Supplemental SVGs for identification only; not verified manufacturing geometry or wiring diagrams.
+
+![dayalo-expansion-bracket.svg](../../geometry/dayalo-expansion-bracket.svg)
