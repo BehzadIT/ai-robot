@@ -405,6 +405,11 @@ components:
         state: planned
         provenance:
           - owner_report: "2026-12-01 owner report"
+      - key: modification.dayalo_bracket
+        value: "Dayalo Pack of 12 Wooden Connectors, 46 x 16 mm, Flat Connectors, Stainless Steel, Perforated Plate, Metal, Connecting Plates with Screws, Black Oxide. Diagram: 46 x 15.8 x 1.9 mm, indicated hole spacing 28 mm, hole diameter 5.6 mm, screw length 15.1 mm. Historical design 36 mm spacing and 5 mm hole diameter conflict; measure physical brackets before CAD or fabrication. Advertised grade 201 stainless steel from matching secondary listing https://www.moebel-und-garten.de/Baumarktartikel/Baustoffe/Dayalo-Flachverbinder-%2812%2C-46-x-16-mm%29-4656268553 ; material and load capacity not qualified. Listing shown unavailable in screenshot; exact ASIN unresolved. Package count 12 is not installed count. Candidate match to owner-reported chassis expansion brackets; supplied wood screws not approved for metal chassis."
+        state: conflicting
+        provenance:
+          - owner_report: "2026-12-01: owner supplied Amazon.de screenshots; high commercial identity confidence; package contents only, purchased and remaining quantities unknown; current Amazon availability and exact URL not independently confirmed. External references in claim."
     question_ids: [Q-US002-012, Q-US002-013]
     documentation: docs/assets/components/mechanical/tracked-chassis/README.md
     notes: []
@@ -690,6 +695,11 @@ components:
         state: documented-unverified
         provenance:
           - owner_report: "2026-12-01: owner supplied Amazon.de product screenshots; commercial identification and package specifications only. Direct listing availability, actual quantity and electrical qualification not established."
+      - key: inventory.voogenzek_pcb
+        value: "VooGenzek Pack of 46 PCB Board Kits, 12 Pieces Double-Sided PCB Prototype Cards + 12 Pieces Male/Female Header Connector + 10 Pieces 2/3 Pin Screw Clamp + 12 Pieces Nylon Column. Package: three boards each 70x50, 60x40, 70x30, 80x20 mm; thickness 1.6 mm; six male and six female header strips 102 mm long, diagram rounds pitch to 2.5 mm/0.1 inch, measure actual pitch; six two-pole terminals 10x7x10 mm and four three-pole 15x7x10 mm; twelve nylon standoffs, thread and height unknown. Exact ASIN unresolved; secondary https://de.which.one/leiterplatte-belichter . Copper thickness, substrate grade, terminal ratings unknown; no traction-current use without qualification."
+        state: documented-unverified
+        provenance:
+          - owner_report: "2026-12-01: owner supplied Amazon.de screenshots; high commercial identity confidence; package contents only, purchased and remaining quantities unknown; current Amazon availability and exact URL not independently confirmed. External references in claim."
     question_ids: [Q-US002-013]
     notes: []
   - id: component-wire-cable-stock-01
@@ -777,6 +787,16 @@ components:
         state: documented-unverified
         provenance:
           - owner_report: "2026-12-01: owner supplied Amazon.de product screenshots; commercial identification and package specifications only. Direct listing availability, actual quantity and electrical qualification not established."
+      - key: inventory.taiss_ph_detail
+        value: "Taiss JST PH 2.0 Connector Kit 2/3/4/5/6-Pin JST Adapter Male and Nut Plug PH 2.0 mm JST Cable Connector Adapter F-066-580 Pieces. Advertised 380 female crimp contacts and 100 each mating housing/header types: 35/25/20/10/10 for 2/3/4/5/6 positions respectively. 2.0 mm advertised pitch; exact ASIN unresolved; secondary https://at.which.one/f-stecker-mutter . Genuine JST PH reference https://www.jst.com/products/crimp-style-connectors-wire-to-board-type/ph-connector/ ; actual manufacturer, contact ratings and interchangeability unverified. Verify crimp retention and polarity; no traction current."
+        state: documented-unverified
+        provenance:
+          - owner_report: "2026-12-01: owner supplied Amazon.de screenshots; high commercial identity confidence; package contents only, purchased and remaining quantities unknown; current Amazon availability and exact URL not independently confirmed. External references in claim."
+      - key: inventory.yixisi_xh
+        value: "YIXISI JST-XH Female Pin Header, Adapter Cable, Male (2/3/4/5/6 Pin), 2.54 mm Spacing, Pack of 460; white variant. Package 300 female contacts; 20/20/20/10/10 each of headers and housings for 2/3/4/5/6 positions. Commercial listing 2.54 mm differs from genuine JST XH 2.50 mm; measure actual pitch, do not force mate or assume genuine JST ratings. Official family reference https://www.jst.com/products/crimp-style-connectors-wire-to-board-type/xh-connector/ ; secondary https://bigamart.com/product/yixisi-460pcs-2-54mm-jst-xh-2-3-4-5-6-pin-housing-connector-adapter-plug-jst-connector-kit/ . Exact ASIN unresolved. Distinct from YIXISI Dupont and Taiss PH kits; verify polarity and crimp fit."
+        state: documented-unverified
+        provenance:
+          - owner_report: "2026-12-01: owner supplied Amazon.de screenshots; high commercial identity confidence; package contents only, purchased and remaining quantities unknown; current Amazon availability and exact URL not independently confirmed. External references in claim."
     question_ids: [Q-US002-013]
     notes: []
   - id: component-fastener-stock-01
@@ -828,6 +848,11 @@ components:
         state: documented-unverified
         provenance:
           - owner_report: "2026-12-01: owner supplied Amazon.de listing screenshot; high commercial identity confidence; package quantities are not purchased or remaining quantities. Exact Amazon listing availability not independently verified; cited external references where available."
+      - key: inventory.uningyi_rubber
+        value: "UNINGYI Pack of 150 Rubber Washers Black, diameter 30/25/20/16/12/10.5 mm. Advertised OD x ID x thickness mm: 30x10x2, 25x10x2, 20x8x2, 16x8x2, 12x6x1, 10.5x5x1; 25 each. Corrects historical uniform 2 mm thickness and M8 assumption. Elastomer type, hardness, compression set and environmental ratings unknown. Exact ASIN unresolved; secondary https://www.moebel-und-garten.de/Baumarktartikel/Baumarktartikel-von-UNINGYI . For cushioning only pending joint qualification."
+        state: documented-unverified
+        provenance:
+          - owner_report: "2026-12-01: owner supplied Amazon.de screenshots; high commercial identity confidence; package contents only, purchased and remaining quantities unknown; current Amazon availability and exact URL not independently confirmed. External references in claim."
     question_ids: [Q-US002-013]
     notes: []
   - id: component-sheet-material-stock-01
