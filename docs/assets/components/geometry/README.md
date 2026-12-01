@@ -2,7 +2,7 @@
 
 SVG is the default for distinctive non-standard hardware shapes where visual layout aids identification or integration. These original vector illustrations are human-readable on GitHub and machine-readable XML. They are supplemental to the [component registry](../../../reference/component-registry.yaml), not a parallel inventory.
 
-Each drawing states its source and uncertainty. Dimensions are nominal listing claims unless marked measured. Illustrative geometry must not be used as a CAD footprint, drilling template, pinout or manufacturing drawing. Never infer scale from SVG pixels. Prefer vendor CAD or measured geometry for fit-critical work. Standard fasteners, connector housings, tapes and tools need no custom drawing. No personal screenshots are retained.
+Each drawing states its source and uncertainty. The [canonical chassis geometry reference](../mechanical/tracked-chassis/README.md#canonical-geometry-reference-and-evidence-boundary) distinguishes stock and proposed dimensions from the unknown assembled robot envelope. No full-robot CAD model is implied. Dimensions are nominal listing claims unless marked measured. Illustrative geometry must not be used as a CAD footprint, drilling template, pinout or manufacturing drawing. Never infer scale from SVG pixels. Prefer vendor CAD or measured geometry for fit-critical work. Standard fasteners, connector housings, tapes and tools need no custom drawing. No personal screenshots are retained.
 
 ## dayalo-expansion-bracket
 
