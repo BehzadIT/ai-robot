@@ -41,8 +41,8 @@ record's questions and claim provenance before relying on a hardware fact.
 
 | ID | Name | Category | Availability | Condition |
 | --- | --- | --- | --- | --- |
-| `tool-peaktech-3350-01` | PeakTech 3350 digital multimeter | measurement | unknown | needs-check |
-| `tool-ruzizao-bench-supply-01` | RUZIZAO adjustable bench power supply | measurement | unknown | needs-check |
+| `tool-peaktech-3350-01` | PeakTech 3350 digital multimeter | measurement | available | needs-check |
+| `tool-ruzizao-bench-supply-01` | RUZIZAO adjustable bench power supply | measurement | available | needs-check |
 | `tool-yihua-898bd-01` | Yihua 898BD soldering and hot-air station | electronics-assembly | unknown | needs-check |
 | `tool-icrimp-micro-connector-01` | iCRIMP micro-connector crimping tool | electronics-assembly | available | needs-check |
 | `tool-wiha-side-cutters-01` | Wiha electronic side cutters | hand-tool | available | needs-check |
