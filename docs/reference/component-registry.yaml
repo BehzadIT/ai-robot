@@ -395,6 +395,16 @@ components:
         provenance:
           - source_id: source-chassis-expansion-note
             locator: Chassis Dimensions
+      - key: modification.bracket_purpose
+        value: "Metal brackets used to extend chassis because original internal space was insufficient; existing expansion design remains candidate geometry, not measured as built."
+        state: owner-reported
+        provenance:
+          - owner_report: "2026-12-01 owner report"
+      - key: intent.magnetic_cover
+        value: "Magnets may be used for future removable upper cover. Exact magnet product and retention force unknown; aluminum needs mating steel or opposing magnets; assess vibration retention and magnetic sensor interference."
+        state: planned
+        provenance:
+          - owner_report: "2026-12-01 owner report"
     question_ids: [Q-US002-012, Q-US002-013]
     documentation: docs/assets/components/mechanical/tracked-chassis/README.md
     notes: []
@@ -623,6 +633,21 @@ components:
         provenance:
           - source_id: source-battery-system-note
             locator: Battery Connection Hardware lacks a fuse/disconnect as-built record
+      - key: distribution.owner_report
+        value: "Owner reports terminal distributors installed on 5 V and 12 V class rails, tentatively two sets on 5 V and one on 12 V. Exact model allocation, regulator, fusing and board count unverified."
+        state: owner-reported
+        provenance:
+          - owner_report: "2026-12-01 owner report"
+      - key: distribution.onpira
+        value: "ONPIRA W 2x12 quick connection distributor, advertised two-board package with mounting hardware. Vendor W2x12 family specifies 5-30 V with indicators, 8 A board load, 3 mm mounting holes; polarity indicators. Exact Amazon ASIN and availability unknown. Not W2x12H barrel-jack variant. Do not assume 8 A per terminal."
+        state: documented-unverified
+        provenance:
+          - owner_report: "2026-12-01 screenshot and vendor https://onpira.de/ONPIRA-Stromverteiler-Verteiler-8A-belastbar-Modellbau-Gleich-und-Wechselstrom"
+      - key: distribution.evemodel
+        value: "Evemodel 24+2 spring terminal DC/AC distributor; PCB007 family vendor claims 95 x 18.7 mm, 24 V maximum, 10 A individual output with total-current caveat; total board limit unknown. Candidate Amazon ASIN B0814B5P5M (PCB007-2-EU) https://www.amazon.de/dp/B0814B5P5M; package match and availability unverified. No traction-current approval."
+        state: documented-unverified
+        provenance:
+          - owner_report: "2026-12-01 screenshot; vendor https://www.eve-modeler.com/products/pcb007-1-set-power-distribution-board-for-dc-ac-voltage; candidate ASIN corroboration https://publikationen.sulb.uni-saarland.de/bitstream/20.500.11880/39233/1/Dissertation_Straehle.pdf#page=61"
     question_ids: [Q-US002-006, Q-US002-019]
     documentation: docs/assets/components/power/power-protection-and-distribution/README.md
     notes: []
@@ -686,6 +711,16 @@ components:
         provenance:
           - source_id: source-complete-component-list
             locator: Fermery wire and Sourcing Map ribbon cable entries
+      - key: inventory.lightingwill
+        value: "LightingWill 22 AWG 0.3 mm² silicone electric cable set; 8 colours, 5 m per roll, stranded tinned copper. ASIN candidate B0D3LQGGMX; https://www.amazon.de/dp/B0D3LQGGMX. Exact listing inaccessible 2026-12-01; high identity confidence; purchased quantity unknown."
+        state: documented-unverified
+        provenance:
+          - owner_report: "Screenshot and owner report, 2026-12-01. Secondary match: https://www.ubuy.ec/en/productde/N37YBE5SQ-lightingwill-22-awg-0-3mm-silikon-elektrokabel-set-in-8-farben-5-meter-pro-rolle-litzendraht-kabel-flexibel-verzinntes-kupferkabel-fur"
+      - key: limits.lightingwill
+        value: "Secondary listing claims 1.7 mm OD, 22 strands of 0.14 mm, -40 to 200 C, 8 A and 3000 V; not qualified operating ratings. Verify conductor resistance, bundle heating, voltage drop and terminal compatibility; do not use for traction feed without qualification."
+        state: documented-unverified
+        provenance:
+          - owner_report: "2026-12-01 secondary listing: https://www.moebel-und-garten.de/Baumarktartikel/Sicherheit-und-Haustechnik/LightingWill-22-AWG-0%2C3mm2-Silikon-Elektrokabel-Set%2C-5-Meter-pro-Rolle-in-8-Farben-Litzendraht-Kabel%2C-Flexibel-Verzinntes-Kupferkabel-fuer-DIY%2C-KFZ%2C-Heiminstallationen-und-Stromverkabelungen-4593120730"
     question_ids: [Q-US002-013]
     notes: []
   - id: component-connector-stock-01
@@ -717,6 +752,11 @@ components:
         provenance:
           - source_id: source-complete-component-list
             locator: connector, PCB kit, and alligator clip entries
+      - key: inventory.penglin_usb_c
+        value: "PENGLIN 5pcs USB Type C Breakout Board Serial Breakout Socket 6P, 2.54 mm; candidate ASIN B0C1YV339S https://www.amazon.de/dp/B0C1YV339S; secondary model PLDE192, UPC 759357318633, advertised 1.5 A. High confidence product match; exact Amazon availability unknown. Actual quantity and installation unknown. Verify VBUS/GND, D+/D-, CC1/CC2 and pull-downs by continuity; no assumed PD or UART conversion; prevent backfeed."
+        state: documented-unverified
+        provenance:
+          - owner_report: "2026-12-01 owner screenshot and secondary listing https://www.ubuy.com.br/en/productde/JUGENSBVA-penglin-5pcs-usb-type-c-breakout-board-serial-breakout-socket-16p-2-54-mm-pcb-converter-board"
     question_ids: [Q-US002-013]
     notes: []
   - id: component-fastener-stock-01
@@ -748,6 +788,11 @@ components:
         provenance:
           - source_id: source-complete-component-list
             locator: screw, nut, and washer entries
+      - key: inventory.cotepi_m3
+        value: "Cotepi M3 brass male/female hex PCB standoff 680-piece kit; 6, 8, 10, 12, 15 mm body lengths; male studs 6 mm; per type 25,25,20,15,15 respectively; 160 each M3x6 screws, nuts, washers. Secondary UPC 799793224006. ASIN and exact Amazon URL unavailable; high screenshot confidence. Conductive brass; confirm PCB hole clearance and underside isolation. Purchased quantity unknown."
+        state: documented-unverified
+        provenance:
+          - owner_report: "2026-12-01 owner screenshots; secondary https://www.ebay.de/itm/128140269839"
     question_ids: [Q-US002-013]
     notes: []
   - id: component-sheet-material-stock-01
@@ -812,6 +857,16 @@ components:
             locator: tape entries
           - source_id: source-battery-system-note
             locator: Battery Connection Hardware
+      - key: inventory.cable_ties
+        value: "Unidentified black 1000-piece cable tie assortment with adhesive mounts; package: 100/150 mm x 3 mm (300 each, advertised 8.2 kgf), 200/250/300 mm x 4 mm (200/100/100, advertised 18 kgf). Brand, ASIN, URL, material and adhesive rating unknown. Not structural retention; avoid sharp edges and moving tracks. Actual quantity unknown."
+        state: documented-unverified
+        provenance:
+          - owner_report: "2026-12-01 owner screenshots; exact Amazon search unsuccessful."
+      - key: inventory.isolatech_wrap
+        value: "ISOLATECH blue PVC heat shrink 150 mm flat / 95.5 mm diameter, 1 m, 2:1, no adhesive. Vendor specifies -40 to 105 C service, shrink starts 80 C, full shrink 90-100 C; thin wall not for cable insulation. Exact Amazon ASIN unavailable, vendor match high. Historical 120 mm wrap claim differs; installed size unknown. Do not heat assembled cells to shrink temperature; pack rework remains blocked."
+        state: documented-unverified
+        provenance:
+          - owner_report: "2026-12-01 owner screenshot and vendor https://isolatech.de/pvc-schrumpfschlauch-2-1-blau-150mm-1m"
     question_ids: [Q-US002-013]
     notes: []
   - id: component-solder-consumables-01
