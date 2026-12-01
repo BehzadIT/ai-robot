@@ -98,3 +98,16 @@ force and attachment method remain unknown. Aluminum requires a suitable
 ferromagnetic mating surface or opposing magnets. Evaluate vibration,
 secondary retention, clearance to wiring and magnetic interference with
 Hall encoders and future magnetometers before installation.
+
+## Dayalo expansion plate identification (2026-12-01)
+
+Owner-supplied listing images identify Dayalo black flat connectors, advertised
+as stainless steel (grade 201 in a matching secondary listing). The product
+diagram indicates 46 x 15.8 x 1.9 mm, 28 mm hole spacing and 5.6 mm hole
+diameter. The historical expansion design gives 36 mm spacing and 5 mm
+holes; neither source establishes as-built geometry. Measure the installed
+plates before changing CAD, hole patterns or expansion dimensions. The
+advertised 12-plate package and 15.1 mm wood screws do not establish installed
+quantity or suitable chassis fasteners. Verify load path, joint retention,
+material and fit; do not infer structural capacity from furniture marketing.
+Exact Amazon ASIN unresolved; screenshot shows unavailable. [Matching commercial reference](https://www.moebel-und-garten.de/Baumarktartikel/Baustoffe/Dayalo-Flachverbinder-%2812%2C-46-x-16-mm%29-4656268553).
