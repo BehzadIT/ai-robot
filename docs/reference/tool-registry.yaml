@@ -5,11 +5,11 @@ tools:
     category: measurement
     manufacturer: PeakTech
     model: "3350"
-    availability: unknown
+    availability: available
     condition: needs-check
     owner_familiarity: unknown
     capabilities: [AC/DC voltage, AC/DC current, resistance, continuity, capacitance, frequency, temperature]
-    ranges_and_accuracy: [6000-count display, CAT III 600 V documented in project source; exact ranges and accuracy require the exact manual]
+    ranges_and_accuracy: ["6000 counts; AC/DC 600 V and 10 A max; 10 A input 30 s maximum followed by 15 min off; mA input max 600 mA; resistance 60 MΩ; capacitance catalogue max 60 mF; frequency 10 MHz; basic DC accuracy ±0.5%, exact range-specific accuracy per manual"]
     limitations: [Cannot qualify digital edge timing or waveform integrity, current-input fuse state is unknown, lead and clip ratings are unknown]
     compatible_materials: []
     accessories: []
@@ -19,19 +19,20 @@ tools:
     provenance:
       - source_id: source-complete-component-list
         locator: PeakTech 3350 Digital Multimeter
+      - owner_report: "2026-12-01: owner supplied Amazon.de screenshot; product identity high confidence, exact ASIN and original URL unresolved, physical condition and current availability unverified."
     question_ids: [Q-US002-008, Q-US002-015]
     dossier: docs/reference/tools/tool-peaktech-3350-01.md
-    notes: []
+    notes: ["Official catalogue https://www.peaktech.de/uk/PeakTech-P-3350-TrueRMS-digital-multimeter-6000-Counts-Auto-Range/P-3350 ; manual https://manualmachine.com/peaktech/3350/24874268-instructions/ ; CAT III 600 V, True RMS, auto/manual range, diode/continuity, NCV, REL, HOLD; pictured leads, temperature probe and adapter, bag, batteries and manual. Never connect current input across supply. Verify calibration, fuses and probes."]
   - id: tool-ruzizao-bench-supply-01
     name: RUZIZAO adjustable bench power supply
     category: measurement
     manufacturer: RUZIZAO
     model: null
-    availability: unknown
+    availability: available
     condition: needs-check
     owner_familiarity: unknown
     capabilities: [Adjustable DC supply, current limiting]
-    ranges_and_accuracy: [0-30 V and 0-10 A documented; resolution, regulation, overshoot, and current-limit behavior unknown]
+    ranges_and_accuracy: ["Advertised 0–30 V, 0–10 A, 300 W arithmetic maximum; USB 5 V/2 A; four-digit display; CV/CC; accuracy and continuous capacity unverified"]
     limitations: [Output isolation and transient behavior unverified, not a battery charger]
     compatible_materials: []
     accessories: []
@@ -41,9 +42,10 @@ tools:
     provenance:
       - source_id: source-complete-component-list
         locator: RUZIZAO Adjustable DC Power Supply
+      - owner_report: "2026-12-01: owner supplied Amazon.de screenshot; product identity high confidence, exact ASIN and original URL unresolved, physical condition and current availability unverified."
     question_ids: [Q-US002-008, Q-US002-015]
     dossier: docs/reference/tools/tool-ruzizao-bench-supply-01.md
-    notes: []
+    notes: ["Black four-knob variant; negative, green GND and positive terminals. Exact model unknown; SPS3010 and SPS-H3010 are candidates only. Matching commercial reference https://bigshopper.de/product/ruzizao-labornetzgeraet-regelbar-labornetzteil-30v-10a-variablen-schaltnetzteil-geregeltes-hochpraezises-4-stelliges-led-display-5v-2a-usb-anschluss-labor-dc-stromversorgungen-schwarz-1830539865.htm ; screenshot unavailable. Verify earth bonding, overshoot, current limit, USB independence; avoid backfeed and regenerative loads; not a battery charger."]
   - id: tool-yihua-898bd-01
     name: Yihua 898BD soldering and hot-air station
     category: electronics-assembly
@@ -118,7 +120,7 @@ tools:
     condition: needs-check
     owner_familiarity: unknown
     capabilities: [General gripping and cutting subject to individual tool ratings]
-    ranges_and_accuracy: []
+    ranges_and_accuracy: ["Pictured side cutters: 160 mm nominal; cutting capacity not established"]
     limitations: [Individual pliers and insulated ratings are not documented]
     compatible_materials: []
     accessories: []
@@ -128,8 +130,9 @@ tools:
     provenance:
       - source_id: source-complete-component-list
         locator: Bosch Pliers Set
+      - owner_report: "2026-12-01: owner supplied Amazon.de screenshot; product identity high confidence, exact ASIN and original URL unresolved, physical condition and current availability unverified."
     question_ids: [Q-US002-010, Q-US002-015]
-    notes: []
+    notes: ["Existing set model retained; pictured Bosch PRO diagonal side cutters marked 1600A016LC, corroborated by Bosch https://www.boschtoolservice.com/in/en/boschprof/spareparts/side-cutter-160mm-1600A016LC . Membership in existing set and separately purchased quantity unknown; do not assume live-work insulation or hard-wire capacity."]
   - id: tool-yurinwoo-cutting-disc-set-01
     name: YURINWOO cutting-disc set
     category: fabrication
