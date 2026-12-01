@@ -84,3 +84,17 @@ robot. Curation does not verify identity, modification state, condition, fit,
 or load capability; use the
 [component registry](../../../../reference/component-registry.yaml) for those
 states and provenance.
+
+## Owner update (2026-12-01)
+
+Metal brackets were used to extend the chassis because the original internal
+space was insufficient. Existing expansion-note dimensions remain design
+values, not measured as-built geometry. The exact purchased bracket listing
+is not identified by the supplied screenshots.
+
+Magnets are intended for a possible future removable upper cover, not a
+confirmed installed feature. Exact magnet identity, quantity, retention
+force and attachment method remain unknown. Aluminum requires a suitable
+ferromagnetic mating surface or opposing magnets. Evaluate vibration,
+secondary retention, clearance to wiring and magnetic interference with
+Hall encoders and future magnetometers before installation.
