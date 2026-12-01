@@ -44,7 +44,7 @@ record's questions and claim provenance before relying on a hardware fact.
 | `tool-peaktech-3350-01` | PeakTech 3350 digital multimeter | measurement | unknown | needs-check |
 | `tool-ruzizao-bench-supply-01` | RUZIZAO adjustable bench power supply | measurement | unknown | needs-check |
 | `tool-yihua-898bd-01` | Yihua 898BD soldering and hot-air station | electronics-assembly | unknown | needs-check |
-| `tool-icrimp-micro-connector-01` | iCRIMP micro-connector crimping tool | electronics-assembly | unknown | needs-check |
+| `tool-icrimp-micro-connector-01` | iCRIMP micro-connector crimping tool | electronics-assembly | available | needs-check |
 | `tool-wiha-side-cutters-01` | Wiha electronic side cutters | hand-tool | unknown | needs-check |
 | `tool-bosch-pliers-set-01` | Bosch professional pliers set | hand-tool | unknown | needs-check |
 | `tool-yurinwoo-cutting-disc-set-01` | YURINWOO cutting-disc set | fabrication | available | needs-check |
@@ -54,5 +54,5 @@ record's questions and claim provenance before relying on a hardware fact.
 | `tool-oregon-face-shield-01` | Oregon polycarbonate face shield | safety | available | needs-check |
 | `tool-workholding-unknown-01` | Workshop vise, clamps, and sacrificial backing | workholding | unknown | unknown |
 | `tool-waveform-instrument-unknown-01` | Oscilloscope or logic analyzer | measurement | unknown | unknown |
-| `tool-enventor-wrench-set-01` | Enventor ratcheting wrench set | hand-tool | unknown | needs-check |
+| `tool-enventor-wrench-set-01` | Enventor ratcheting wrench set | hand-tool | available | needs-check |
 | `tool-bondhus-10999-01` | Bondhus 10999 metric ball-end hex key set | hand-tool | available | needs-check |
