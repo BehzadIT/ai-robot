@@ -1,0 +1,20 @@
+test_pool_generation_and_nonblocking_failures (test_gateway_log_routes.GatewayLogTests.test_pool_generation_and_nonblocking_failures) ... ok
+test_activation_failure_is_structured (test_robot_adapter.SelectionTests.test_activation_failure_is_structured) ... ok
+test_bad_registry_states (test_robot_adapter.SelectionTests.test_bad_registry_states) ... ok
+test_doctor_reports_actual_wrong_version (test_robot_adapter.SelectionTests.test_doctor_reports_actual_wrong_version) ... ok
+test_exact_activated_version (test_robot_adapter.SelectionTests.test_exact_activated_version) ... ok
+test_invalid_override_never_falls_back (test_robot_adapter.SelectionTests.test_invalid_override_never_falls_back) ... ok
+test_missing_malformed_registry (test_robot_adapter.SelectionTests.test_missing_malformed_registry) ... ok
+test_override_precedence (test_robot_adapter.SelectionTests.test_override_precedence) ... ok
+test_selected (test_robot_adapter.SelectionTests.test_selected) ... ok
+test_controller_contract (test_toolchain_migration.MigrationTests.test_controller_contract) ... ok
+test_direct_drivers (test_toolchain_migration.MigrationTests.test_direct_drivers) ... ok
+test_generated_lock (test_toolchain_migration.MigrationTests.test_generated_lock) ... ok
+test_idf6_handshake_lifecycle (test_toolchain_migration.MigrationTests.test_idf6_handshake_lifecycle) ... ok
+test_sdk_identity_and_behavior (test_toolchain_migration.MigrationTests.test_sdk_identity_and_behavior) ... ok
+test_admission_readiness_failures_and_cleanup (test_websocket_lifecycle.WebSocketLifecycleTests.test_admission_readiness_failures_and_cleanup) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.095s
+
+OK

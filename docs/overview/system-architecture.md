@@ -152,12 +152,12 @@ authority away from Pico.
 | Identity | Pico log/status production, ESP32 forwarding, and Android/bench consumption |
 | Purpose | Make runtime and failure behavior observable without coupling observability to control timing |
 | Current behavior | Legacy Pico logger and ESP32 UART broadcast code exist; current Pico skeleton emits USB only. Gateway readiness and client lifecycle are verified, live Pico telemetry is not |
-| Target behavior | ESP32 exposes compatible logs plus structured stats and diagnostics through one bounded gateway service |
+| Target behavior | ESP32 exposes `/ws/logs` plus structured stats and diagnostics through one bounded gateway service; US-008 replaces `/ws` without an alias |
 | Ownership | Pico owns control truth, ESP32 owns gateway/bridge health and delivery, and clients own presentation |
 | Non-responsibilities | Telemetry delivery is not a command heartbeat, safety acknowledgement, or prerequisite for stopping |
-| Interfaces | UART lines, structured telemetry packets, `/ws`, planned log/stat routes, and `/healthz` |
+| Interfaces | UART lines, structured telemetry packets, qualified `/ws/logs`, planned stat/control routes, and `/healthz` |
 | Failure behavior | Slow clients, backpressure, and disconnects may drop best-effort data but must not delay command freshness or the control loop |
-| Maturity | UART log mirroring and `/ws` broadcast are `Implemented`; richer gateway stats/diagnostics are `Planned` |
+| Maturity | Bounded `/ws/logs` delivery is `Verified` with labeled gateway traffic (EV-2026-008); live Pico integration and richer stats remain unqualified/planned |
 | Evidence | Telemetry protocol, Pico/ESP32 platform docs, bridge logs, and future multi-client/backpressure checks |
 | Evolution triggers | Structured status requirements, additional consumers, or observed diagnostic blind spots |
 

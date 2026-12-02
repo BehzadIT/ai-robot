@@ -1,0 +1,129 @@
+{
+  "schema_version": 2,
+  "id": "EV-2026-007",
+  "run_id": "RUN-20261201T153419Z-us008-initial-failed",
+  "started_at": "2026-12-01T15:34:19Z",
+  "finished_at": "2026-12-01T15:44:39.660077+00:00",
+  "operator": "Codex using owner-authorized isolated ESP32",
+  "observation_origin": [
+    "human",
+    "agent",
+    "software"
+  ],
+  "scenario": {
+    "id": "US008-initial-qualification",
+    "version": 1
+  },
+  "verification_level": "device",
+  "physical_stage": null,
+  "outcome": "fail",
+  "system_identity": {
+    "hardware_revision": null,
+    "harness_revision": null,
+    "repositories": [
+      {
+        "name": "esp32",
+        "sha": "608c55773841dd1572d002c7349c2ad36de96f72",
+        "dirty": true
+      }
+    ],
+    "configuration": "Initial two-route implementation, superseded; image hashes in images.json"
+  },
+  "tools": [],
+  "software_tools": [
+    {
+      "name": "esp-idf",
+      "version": "6.1.1"
+    }
+  ],
+  "commands": [],
+  "preconditions": [
+    "Owner confirmed motor supply isolated and wiring unchanged; exact USB identity resolved; no port holder before flash."
+  ],
+  "approvals": [
+    "Agent-reported existing implementation instruction; owner confirmed isolated motor supply and unchanged wiring."
+  ],
+  "measurements": [],
+  "checks": [],
+  "links": {
+    "backlog_ids": [
+      "US-008"
+    ],
+    "component_ids": [],
+    "question_ids": [],
+    "decision_ids": []
+  },
+  "artifacts": [
+    {
+      "path": "fixture-build.log",
+      "sha256": "345a68c2654d0f57c09511dff6fbf37dd5b73c4d988afc7d35815f126c93722d",
+      "kind": "observation"
+    },
+    {
+      "path": "fixture-flash.log",
+      "sha256": "7ba2829f9a72d34ab6f5945e23354c55982d1de5df608cf4a4e3847bedc4bdde",
+      "kind": "observation"
+    },
+    {
+      "path": "health-diagnostic.json",
+      "sha256": "deab8ba8108385d5a8b649df1e96aa73d250e67da58ab6494c425eaaf63d44ef",
+      "kind": "observation"
+    },
+    {
+      "path": "host-tests-correction.log",
+      "sha256": "95808c485c75328abb11578c758e21118d82206308432d4bf577a8f60e97cecd",
+      "kind": "observation"
+    },
+    {
+      "path": "images.json",
+      "sha256": "6af2b24b88dabf9fe73f58761d94f2cb394f793f65fd99a7be573d447ede2b0b",
+      "kind": "observation"
+    },
+    {
+      "path": "normal-final.json",
+      "sha256": "d26b0541876251a19888b5e344147468eac6d9a2dc877e4db0125529b01a4119",
+      "kind": "observation"
+    },
+    {
+      "path": "normal-first.json",
+      "sha256": "d26b0541876251a19888b5e344147468eac6d9a2dc877e4db0125529b01a4119",
+      "kind": "observation"
+    },
+    {
+      "path": "normal-retry.json",
+      "sha256": "321da48c306f85eedd64932a1f2d4f7802817bd12348f65ffbd835f2d85fa8ae",
+      "kind": "observation"
+    },
+    {
+      "path": "ordinary-build.log",
+      "sha256": "276498fb2f19da005314371832c1c77f086569119871502ffc45a2f2b190caba",
+      "kind": "observation"
+    },
+    {
+      "path": "ordinary-flash.log",
+      "sha256": "2379bb821a06e6b1efeed9b5bf6bcdda68e0ff8c654600121c474dbc8de96336",
+      "kind": "observation"
+    },
+    {
+      "path": "restoration.md",
+      "sha256": "a6ef05fbcead6b1b8c741c04b0431dd0aada16babbc34d4d389cf0803fdb3bcf",
+      "kind": "observation"
+    },
+    {
+      "path": "result.md",
+      "sha256": "7d42590659cc1836ec0469effaea5fca50754916983d1c4f92c84d2f61d8f070",
+      "kind": "observation"
+    },
+    {
+      "path": "procedure.md",
+      "sha256": "f081e2a1f676ea1df354c090bd61425f2a2c69b2ae8571958f690e84ff111033",
+      "kind": "observation"
+    },
+    {
+      "path": ".gitattributes",
+      "sha256": "0951205cf7f942878a46c0e4a42ea5b75010f20224d99de4a00063f34310141c",
+      "kind": "observation"
+    }
+  ],
+  "safe_next_action": "Historical failed/incomplete attempt; subsequent evidence EV-2026-008 supersedes qualification."
+}

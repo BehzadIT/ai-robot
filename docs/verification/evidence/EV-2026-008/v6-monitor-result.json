@@ -1,0 +1,52 @@
+{
+  "approvals": [
+    "agent-reported existing user authorization for monitor on esp32 target esp32_gateway at 2026-12-02T17:37:50.169536Z: Owner requested implementation, confirmed isolated motor supply and unchanged wiring"
+  ],
+  "artifacts": [
+    {
+      "kind": "local-serial-capture",
+      "path": "/home/behzad/Projects/ai-robot/temp/us008/v6-flood-console.txt"
+    }
+  ],
+  "checks": [
+    {
+      "command": null,
+      "duration_ms": 0,
+      "exit_code": null,
+      "expected_signal": "bounded USB console observation",
+      "failure_category": null,
+      "id": "esp32.console",
+      "observed": "Received 10529 bytes; silence does not establish firmware failure.",
+      "outcome": "pass"
+    }
+  ],
+  "command": "monitor",
+  "devices": [
+    {
+      "alias": "esp32_gateway",
+      "declared": {
+        "kind": "esp32",
+        "usb_serial": "usb-Silicon_Labs_CP2102N_USB_to_UART_Bridge_Controller_fa1b9b06ce1aef1186e10c764909ffd0-if00-port0"
+      },
+      "observed": {
+        "holders": [],
+        "kind": "serial",
+        "port": "/dev/ttyUSB0",
+        "source": "serial-by-id",
+        "stable_id": "usb-Silicon_Labs_CP2102N_USB_to_UART_Bridge_Controller_fa1b9b06ce1aef1186e10c764909ffd0-if00-port0"
+      }
+    }
+  ],
+  "environment": {},
+  "evidence_id": null,
+  "finished_at": "2026-12-02T17:39:25.540649Z",
+  "outcome": "pass",
+  "physical_stage": null,
+  "repositories": [],
+  "safe_next_action": null,
+  "scenario": null,
+  "scenario_version": null,
+  "schema_version": 1,
+  "started_at": "2026-12-02T17:37:49.931705Z",
+  "verification_level": "device"
+}

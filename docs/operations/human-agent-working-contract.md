@@ -207,6 +207,27 @@ not a reason to weaken the procedure.
 
 ## Durable Learning
 
+### Compatibility Convention
+
+For this single-robot project, remove superseded routes and implementations
+when replacing them. Do not retain backward compatibility solely for hypothetical
+public releases or external consumers. Retain a compatibility mechanism only
+when a concrete current project dependency justifies it, and document that
+reason. Update the project's clients, tests and docs with the replacement.
+
+### Configuration Convention
+
+Keep configurable behavior thresholds, timeouts, capacities and other tunable
+constants separate from runtime logic in the owning platform's conventional
+configuration file, header or module. Prefer the platform's existing mechanism;
+compile-time configuration is sufficient when appropriate. Keep settings easy
+to find, give them descriptive names and explicit units, and document their
+purpose and constraints. Validate ranges and relationships at build time or
+startup as appropriate, and maintain one authoritative definition per setting.
+Apply this convention to new and changed implementations across the project.
+Changes to qualified limits or safety-related settings still require the
+applicable contract review and verification.
+
 Preserve only lessons that are likely to recur or expensive to relearn:
 
 | Lesson | Durable form |

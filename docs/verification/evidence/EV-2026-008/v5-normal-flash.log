@@ -1,0 +1,115 @@
+[1/4] cd /home/behzad/Projects/ai-robot/temp/us008/normal-build && /home/behzad/.espressif/tools/python/v6.1.1/venv/bin/python /home/behzad/.espressif/v6.1.1/esp-idf/components/partition_table/check_sizes.py --offset 0x8000 partition --type app /home/behzad/Projects/ai-robot/temp/us008/normal-build/partition_table/partition-table.bin /home/behzad/Projects/ai-robot/temp/us008/normal-build/robot_esp32_platform.bin
+robot_esp32_platform.bin binary size 0x1279c0 bytes. Smallest app partition is 0x177000 bytes. 0x4f640 bytes (21%) free.
+[2/4] Performing build step for 'bootloader'
+[1/1] cd /home/behzad/Projects/ai-robot/temp/us008/normal-build/bootloader && /home/behzad/.espressif/tools/python/v6.1.1/venv/bin/python /home/behzad/.espressif/v6.1.1/esp-idf/components/partition_table/check_sizes.py --offset 0x8000 bootloader 0x1000 /home/behzad/Projects/ai-robot/temp/us008/normal-build/bootloader/bootloader.bin
+Bootloader binary size 0x6530 bytes. 0xad0 bytes (10%) free.
+[3/4] No install step for 'bootloader'
+[4/4] Completed 'bootloader'
+Adding "flash"'s dependency "all" to list of commands with default set of options.
+Executing action: all (aliases: build)
+Running ninja in directory /home/behzad/Projects/ai-robot/temp/us008/normal-build
+Executing "ninja all"...
+Executing action: flash
+Running ninja in directory /home/behzad/Projects/ai-robot/temp/us008/normal-build
+Executing "ninja flash"...
+[1/5] cd /home/behzad/Projects/ai-robot/temp/us008/normal-build && /home/behzad/.espressif/tools/python/v6.1.1/venv/bin/python /home/behzad/.espressif/v6.1.1/esp-idf/components/partition_table/check_sizes.py --offset 0x8000 partition --type app /home/behzad/Projects/ai-robot/temp/us008/normal-build/partition_table/partition-table.bin /home/behzad/Projects/ai-robot/temp/us008/normal-build/robot_esp32_platform.bin
+robot_esp32_platform.bin binary size 0x1279c0 bytes. Smallest app partition is 0x177000 bytes. 0x4f640 bytes (21%) free.
+[2/5] Performing build step for 'bootloader'
+[1/1] cd /home/behzad/Projects/ai-robot/temp/us008/normal-build/bootloader && /home/behzad/.espressif/tools/python/v6.1.1/venv/bin/python /home/behzad/.espressif/v6.1.1/esp-idf/components/partition_table/check_sizes.py --offset 0x8000 bootloader 0x1000 /home/behzad/Projects/ai-robot/temp/us008/normal-build/bootloader/bootloader.bin
+Bootloader binary size 0x6530 bytes. 0xad0 bytes (10%) free.
+[3/5] No install step for 'bootloader'
+[4/5] Completed 'bootloader'
+[4/5] Running utility command for flash
+esptool --chip esp32 -p /dev/serial/by-id/usb-Silicon_Labs_CP2102N_USB_to_UART_Bridge_Controller_fa1b9b06ce1aef1186e10c764909ffd0-if00-port0 -b 460800 --before=default-reset --after=hard-reset write-flash --flash-mode dio --flash-freq 40m --flash-size 4MB 0x1000 bootloader/bootloader.bin 0x8000 partition_table/partition-table.bin 0x10000 robot_esp32_platform.bin --diff-with bootloader/bootloader_flashed.bin partition_table/partition-table_flashed.bin robot_esp32_platform_flashed.bin
+esptool v5.6.0
+Serial port /dev/serial/by-id/usb-Silicon_Labs_CP2102N_USB_to_UART_Bridge_Controller_fa1b9b06ce1aef1186e10c764909ffd0-if00-port0:
+Connecting.....
+Connected to ESP32 on /dev/serial/by-id/usb-Silicon_Labs_CP2102N_USB_to_UART_Bridge_Controller_fa1b9b06ce1aef1186e10c764909ffd0-if00-port0:
+Chip type:          ESP32-D0WD-V3 (revision v3.1)
+Features:           Wi-Fi, BT, Dual Core + LP Core, 240MHz, Vref calibration in eFuse, Coding Scheme None
+Crystal frequency:  40MHz
+MAC:                90:15:06:94:41:ec
+
+Uploading stub flasher...
+Running stub flasher...
+Stub flasher running.
+Changing baud rate to 460800...
+Changed.
+
+Configuring flash size...
+
+Writing 'bootloader/bootloader.bin' at 0x00001000...
+SHA digest in image updated.
+SHA digest in image updated.
+No changed sectors found, verifying if data is in flash...
+'bootloader/bootloader.bin' at 0x00001000 verified.
+
+Writing 'partition_table/partition-table.bin' at 0x00008000...
+No changed sectors found, verifying if data is in flash...
+'partition_table/partition-table.bin' at 0x00008000 verified.
+
+Writing 'robot_esp32_platform.bin' at 0x00010000...
+Changed data sectors found, fast reflashing...
+Reflashing 1 changed sector at 0x00010000...
+Flash will be erased from 0x00010000 to 0x00010fff...
+Compressed 4096 bytes to 1940...
+Writing at 0x00011000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100.0% 1.89kB/1.89kB [0s] 
+Wrote 4096 bytes (1940 compressed) at 0x00010000 in 0.0 seconds (676.2 kbit/s).
+Reflashing 294 changed sectors at 0x00012000...
+Flash will be erased from 0x00012000 to 0x00137fff...
+Compressed 1204224 bytes to 789673...
+Writing at 0x0001eec0 ╸                                2.1% 16.00kB/771.17kB [0s] 
+Writing at 0x0002b9fa ━                                4.1% 32.00kB/771.17kB [0s] 
+Writing at 0x00034e02 ━╸                               6.2% 48.00kB/771.17kB [1s] 
+Writing at 0x0003bf67 ━━                               8.3% 64.00kB/771.17kB [2s] 
+Writing at 0x00047c47 ━━━                             10.4% 80.00kB/771.17kB [2s] 
+Writing at 0x0004d2dc ━━━╸                            12.4% 96.00kB/771.17kB [3s] 
+Writing at 0x000531c1 ━━━━                            14.5% 112.00kB/771.17kB [3s] 
+Writing at 0x00058420 ━━━━╸                           16.6% 128.00kB/771.17kB [3s] 
+Writing at 0x0005dabc ━━━━━╸                          18.7% 144.00kB/771.17kB [4s] 
+Writing at 0x000633bc ━━━━━━                          20.7% 160.00kB/771.17kB [4s] 
+Writing at 0x000692b0 ━━━━━━╸                         22.8% 176.00kB/771.17kB [4s] 
+Writing at 0x0006e70b ━━━━━━━                         24.9% 192.00kB/771.17kB [5s] 
+Writing at 0x000739da ━━━━━━━━                        27.0% 208.00kB/771.17kB [5s] 
+Writing at 0x00078de3 ━━━━━━━━╸                       29.0% 224.00kB/771.17kB [5s] 
+Writing at 0x0007e083 ━━━━━━━━━                       31.1% 240.00kB/771.17kB [6s] 
+Writing at 0x0008396b ━━━━━━━━━╸                      33.2% 256.00kB/771.17kB [6s] 
+Writing at 0x00088bde ━━━━━━━━━━╸                     35.3% 272.00kB/771.17kB [7s] 
+Writing at 0x0008e08a ━━━━━━━━━━━                     37.3% 288.00kB/771.17kB [7s] 
+Writing at 0x000933d4 ━━━━━━━━━━━╸                    39.4% 304.00kB/771.17kB [7s] 
+Writing at 0x0009889e ━━━━━━━━━━━━                    41.5% 320.00kB/771.17kB [8s] 
+Writing at 0x0009e22f ━━━━━━━━━━━━━                   43.6% 336.00kB/771.17kB [8s] 
+Writing at 0x000a37be ━━━━━━━━━━━━━╸                  45.6% 352.00kB/771.17kB [8s] 
+Writing at 0x000a90a8 ━━━━━━━━━━━━━━                  47.7% 368.00kB/771.17kB [9s] 
+Writing at 0x000ae7b6 ━━━━━━━━━━━━━━╸                 49.8% 384.00kB/771.17kB [9s] 
+Writing at 0x000b3fe5 ━━━━━━━━━━━━━━━╸                51.9% 400.00kB/771.17kB [10s] 
+Writing at 0x000b98ff ━━━━━━━━━━━━━━━━                53.9% 416.00kB/771.17kB [10s] 
+Writing at 0x000bee61 ━━━━━━━━━━━━━━━━╸               56.0% 432.00kB/771.17kB [10s] 
+Writing at 0x000c43eb ━━━━━━━━━━━━━━━━━               58.1% 448.00kB/771.17kB [11s] 
+Writing at 0x000c9e1e ━━━━━━━━━━━━━━━━━━              60.2% 464.00kB/771.17kB [11s] 
+Writing at 0x000cfa15 ━━━━━━━━━━━━━━━━━━╸             62.2% 480.00kB/771.17kB [11s] 
+Writing at 0x000d52f6 ━━━━━━━━━━━━━━━━━━━             64.3% 496.00kB/771.17kB [12s] 
+Writing at 0x000daa4d ━━━━━━━━━━━━━━━━━━━╸            66.4% 512.00kB/771.17kB [12s] 
+Writing at 0x000e0485 ━━━━━━━━━━━━━━━━━━━━╸           68.5% 528.00kB/771.17kB [13s] 
+Writing at 0x000e5d61 ━━━━━━━━━━━━━━━━━━━━━           70.5% 544.00kB/771.17kB [13s] 
+Writing at 0x000eaf5b ━━━━━━━━━━━━━━━━━━━━━╸          72.6% 560.00kB/771.17kB [13s] 
+Writing at 0x000f014b ━━━━━━━━━━━━━━━━━━━━━━          74.7% 576.00kB/771.17kB [14s] 
+Writing at 0x000f55c6 ━━━━━━━━━━━━━━━━━━━━━━━         76.8% 592.00kB/771.17kB [14s] 
+Writing at 0x000fb023 ━━━━━━━━━━━━━━━━━━━━━━━╸        78.8% 608.00kB/771.17kB [14s] 
+Writing at 0x00100c5d ━━━━━━━━━━━━━━━━━━━━━━━━        80.9% 624.00kB/771.17kB [15s] 
+Writing at 0x00106636 ━━━━━━━━━━━━━━━━━━━━━━━━╸       83.0% 640.00kB/771.17kB [15s] 
+Writing at 0x0010c06a ━━━━━━━━━━━━━━━━━━━━━━━━━╸      85.1% 656.00kB/771.17kB [16s] 
+Writing at 0x001125a9 ━━━━━━━━━━━━━━━━━━━━━━━━━━      87.1% 672.00kB/771.17kB [16s] 
+Writing at 0x0011a8a5 ━━━━━━━━━━━━━━━━━━━━━━━━━━╸     89.2% 688.00kB/771.17kB [16s] 
+Writing at 0x0011fbdb ━━━━━━━━━━━━━━━━━━━━━━━━━━━     91.3% 704.00kB/771.17kB [17s] 
+Writing at 0x00125233 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━    93.4% 720.00kB/771.17kB [17s] 
+Writing at 0x0012a93d ━━━━━━━━━━━━━━━━━━━━━━━━━━━━╸   95.4% 736.00kB/771.17kB [17s] 
+Writing at 0x0013084f ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━   97.5% 752.00kB/771.17kB [18s] 
+Writing at 0x001364a2 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╸  99.6% 768.00kB/771.17kB [18s] 
+Writing at 0x00138000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100.0% 771.17kB/771.17kB [18s] 
+Wrote 1204224 bytes (789673 compressed) at 0x00012000 in 18.8 seconds (511.6 kbit/s).
+Verifying written data...
+Hash of data verified.
+
+Hard resetting via RTS pin...
+Done

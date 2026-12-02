@@ -4,6 +4,7 @@
 This documentation set is the canonical working reference for the DIY tracked robot project spanning mechanics, power, firmware, telemetry, and operator control.
 
 ## Current status
+- `Verified 2026-12-02`: ESP32 `/ws/logs` passes concurrent log delivery, reconnect, four-client capacity and bounded flood qualification; `/ws` was removed. Evidence: [EV-2026-008](../verification/evidence/EV-2026-008/result.md). Test traffic was gateway-generated; live Pico integration is not qualified.
 - `Observed 2026-11-30`: the connected Pico runs the C++ `robot_pico_control_no_wifi` skeleton with USB service/control heartbeats; UART integration and drivetrain behavior are not implemented in that target.
 - `Legacy implementation`: MicroPython motor control, control endpoints and UART logging remain in the repository; they are not the application observed on the connected Pico.
 - `Verified 2026-11-30`: ESP32 builds/runs with ESP-IDF 6.1.1 and passes WebSocket readiness, multiple-client, reconnect and capacity checks. Pico UART forwarding remains implemented in ESP32 code but is not end-to-end qualified with the connected skeleton.

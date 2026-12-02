@@ -1,0 +1,14 @@
+{
+  "robot-esp32-platform/components/network/bridge_network.c": "183a35b62b2d8a34e31ca254ae78ce6d0b3a6ee26fcb06cf76effe72e59b53b8",
+  "robot-esp32-platform/components/telemetry_bridge/telemetry_bridge.c": "38443970ec1de265b1722c3c9a3421c3e7401e127e7a7888ac037e0b47914d26",
+  "robot-esp32-platform/components/diagnostics/bridge_status.c": "e74566c00fff024f45826a3b7722a9796e64b004c5f858f7e7af96b1aabb662c",
+  "robot-esp32-platform/components/diagnostics/include/bridge_status.h": "b2cf9325aa0504d54f7918af721ba23eda66e839a736bca4e0cd271e77b6d16f",
+  "robot-esp32-platform/components/telemetry_bridge/include/telemetry_bridge.h": "e3be5375af7723308d770a4e1dcbca4f495a44b84ddf47622bffee2f3743d8f3",
+  "robot-esp32-platform/components/network/include/bridge_network_config.h": "842b616f1681fad1ec5697656c535d53c85f962c86c724e4aaf34780efc68f34",
+  "robot-esp32-platform/components/network/include/bridge_network.h": "cc1028722a60008356cff8ace5131a8d3b0422627e53991a2fb31985202c8221",
+  "robot-esp32-platform/components/network/Kconfig.projbuild": "a27bc4d9419b38d6e2fff6c191c9b6751743b791716cf39960c56c1de1e0f5cf",
+  "robot-esp32-platform/tests/test_gateway_log_routes.py": "dd6862cde9f607741a22e2d9c46a0fa6dff69e9e20fec23418067c09253d6d43",
+  "robot-esp32-platform/tests/test_websocket_lifecycle.py": "791cb8d762fd7aec1570c38ce1e837fce07044cbd326bc2b845c40061bdd0e48",
+  "robot-esp32-platform/tools/gateway_log_probe.py": "1409249425ff85dc9dbb034522be7c07038d546a6d5d10f623bdb597a2e020dc",
+  "robot-esp32-platform/tools/ws_lifecycle_probe.py": "2eecc86b04b61b39586dac13e8ea7eada93222059ae476c904cda5127e48ccb8"
+}

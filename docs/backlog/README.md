@@ -25,12 +25,6 @@ Only the section between the markers below is generated. Edit the rest normally.
 | `US-013` | [Android Control Through ESP32 With Motor Output Disabled](items/US-013-android-control-through-esp32/README.md) | high | US-010 (blocks), US-008 (informs), US-003 (informs) |
 | `US-014` | [Structured Gateway Diagnostics](items/US-014-structured-gateway-diagnostics/README.md) | medium | US-009 (blocks), US-010 (informs), US-013 (informs) |
 
-### Ready
-
-| ID | Title | Priority | Dependencies |
-| --- | --- | --- | --- |
-| `US-008` | [ESP32 Gateway Log Access](items/US-008-gateway-log-access/README.md) | high | US-006 (blocks) |
-
 ### In Progress
 
 | ID | Title | Priority | Dependencies |
@@ -47,4 +41,5 @@ Only the section between the markers below is generated. Edit the rest normally.
 | `US-005` | [Directory-Based Story Dossiers And Deterministic Engineering Plans](items/US-005-directory-story-dossiers/README.md) | high | US-004 (blocks) |
 | `US-006` | [Migrate ESP32 Platform To ESP-IDF 6.1.1](items/US-006-migrate-esp32-platform-to-esp-idf-6-1-1/README.md) | high | US-002 (informs), US-003 (informs) |
 | `US-007` | [Independent Subagent Orchestration And Review](items/US-007-independent-subagent-orchestration/README.md) | high | US-004 (blocks), US-005 (blocks) |
+| `US-008` | [ESP32 Gateway Log Access](items/US-008-gateway-log-access/README.md) | high | US-006 (blocks) |
 <!-- END GENERATED STORY INDEX -->

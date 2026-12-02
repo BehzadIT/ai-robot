@@ -191,7 +191,7 @@ readiness, reconnect and capacity. US-008 owns the remaining log-route work;
 this step is not marked Done because `/ws/logs` and its data path remain open.
 
 Implementation requirements:
-- Keep current `/ws` telemetry behavior working for existing bench tools.
+- Replace `/ws` with `/ws/logs` and update owned bench tools; no backward compatibility alias (owner decision, US-008 v2).
 - Confirm or preserve multiple connected WebSocket clients.
 - Prefer one ESP32 HTTP/WebSocket server with multiple routes rather than
   multiple independent servers.
@@ -212,7 +212,7 @@ Implementation requirements:
 
 Success checks:
 - Two WebSocket clients can connect at the same time.
-- Logs remain visible on `/ws` and the new log route.
+- Logs are visible on `/ws/logs`; `/ws` is removed.
 - `/healthz` reports bridge readiness.
 - Disconnecting one client does not break the other client.
 
@@ -368,8 +368,8 @@ Success checks:
   stale-command stop verified before live driving.
 
 ## Defaults
-- Keep current `/ws` telemetry compatibility until bench tools move to new
-  routes.
+- Use explicit routes and update owned bench tools with route replacements;
+  retain compatibility only for a documented current dependency.
 - Use one ESP32 HTTP/WebSocket server with multiple routes.
 - Do not make Pico Wi-Fi/CYW43 part of the clean-start control firmware boot
   path.

@@ -1,5 +1,13 @@
 # Change Log
 
+## US-008 gateway log access qualified — 2026-12-02
+
+- ESP32 serves `/ws/logs` only, with bounded buffering and nonblocking sends.
+- Normal, reconnect, four-client capacity and finite flood checks pass; EV-2026-008 retains exact identities and earlier failed attempts.
+- Owner-approved callback timing is diagnostic; health and healthy-client responsiveness remain acceptance gates.
+- Unused inaccessible log history was removed to restore heap margin. Ordinary firmware has test injection disabled. Pico and Android remain unchanged.
+
+
 ## US-004 lightweight agentic harness implemented
 
 - Simplified the solo backlog lifecycle to Draft, Ready, In Progress, and Done,

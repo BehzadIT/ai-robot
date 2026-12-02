@@ -1,0 +1,259 @@
+{
+  "schema_version": 2,
+  "id": "EV-2026-008",
+  "run_id": "RUN-20261202T173800Z-us008-gateway-logs",
+  "started_at": "2026-12-01T15:34:19Z",
+  "finished_at": "2026-12-02T17:40:57.299796+00:00",
+  "operator": "Codex using owner-authorized isolated ESP32",
+  "observation_origin": [
+    "human",
+    "agent",
+    "software"
+  ],
+  "scenario": {
+    "id": "US008-gateway-logs",
+    "version": 6
+  },
+  "verification_level": "device",
+  "physical_stage": null,
+  "outcome": "pass",
+  "system_identity": {
+    "hardware_revision": null,
+    "harness_revision": null,
+    "repositories": [
+      {
+        "name": "esp32",
+        "sha": "608c55773841dd1572d002c7349c2ad36de96f72",
+        "dirty": true
+      }
+    ],
+    "configuration": "IDF 6.1.1, classic ESP32, FreeRTOS100Hz; hashes/configs/source manifest retained"
+  },
+  "tools": [],
+  "software_tools": [
+    {
+      "name": "esp-idf",
+      "version": "6.1.1"
+    }
+  ],
+  "commands": [
+    [
+      "python3",
+      "robot-esp32-platform/tools/gateway_log_probe.py",
+      "--host",
+      "192.168.178.44",
+      "--scenario",
+      "backpressure",
+      "--output",
+      "temp/us008/v6-backpressure.json"
+    ]
+  ],
+  "preconditions": [
+    "Owner confirmed motor supply isolated and wiring unchanged; exact USB identity resolved; no port holder before flash."
+  ],
+  "approvals": [
+    "Agent-reported existing owner instruction to implement US-008 covers ordinary ESP32 device work.",
+    "Owner explicitly approved removing unsupported callback-duration gate on 2026-12-02; other gates unchanged."
+  ],
+  "measurements": [],
+  "checks": [
+    {
+      "id": "normal",
+      "outcome": "pass",
+      "expected_signal": "Scoped plan-v6 acceptance passes",
+      "observed": "Raw normal probe passes; see retained JSON",
+      "duration_ms": 0,
+      "failure_category": null
+    },
+    {
+      "id": "reconnect",
+      "outcome": "pass",
+      "expected_signal": "Scoped plan-v6 acceptance passes",
+      "observed": "Raw reconnect probe passes; see retained JSON",
+      "duration_ms": 0,
+      "failure_category": null
+    },
+    {
+      "id": "capacity",
+      "outcome": "pass",
+      "expected_signal": "Scoped plan-v6 acceptance passes",
+      "observed": "Raw capacity probe passes; see retained JSON",
+      "duration_ms": 0,
+      "failure_category": null
+    },
+    {
+      "id": "backpressure",
+      "outcome": "pass",
+      "expected_signal": "Scoped plan-v6 acceptance passes",
+      "observed": "Raw backpressure probe passes; see retained JSON",
+      "duration_ms": 0,
+      "failure_category": null
+    }
+  ],
+  "links": {
+    "backlog_ids": [
+      "US-008"
+    ],
+    "component_ids": [],
+    "question_ids": [],
+    "decision_ids": []
+  },
+  "artifacts": [
+    {
+      "path": ".gitattributes",
+      "sha256": "0951205cf7f942878a46c0e4a42ea5b75010f20224d99de4a00063f34310141c",
+      "kind": "observation"
+    },
+    {
+      "path": "configurations.json",
+      "sha256": "18bd2fa868a482f738cdeeda8a4bff34073d0daa03bfb6f261d7bfdf05f61a87",
+      "kind": "observation"
+    },
+    {
+      "path": "final-host-tests.log",
+      "sha256": "267273e1044aad185bdcb35218b9d21407007f7a53ab7448fc897512608eb17b",
+      "kind": "observation"
+    },
+    {
+      "path": "final-ordinary-health.json",
+      "sha256": "4d0c48b593e4a22af014a7bf2e32819570aac0161a0c3684eb05d591473a2b74",
+      "kind": "observation"
+    },
+    {
+      "path": "procedure.md",
+      "sha256": "75c82354f3af0e83d089a36929f12981d0d4fe107efaeb012d8ed41418775bb4",
+      "kind": "observation"
+    },
+    {
+      "path": "removed-route-status.txt",
+      "sha256": "f8bf41177a5f5e808a7ccb648b51080b031f15ca8018d91a576263d6cc626eb6",
+      "kind": "observation"
+    },
+    {
+      "path": "restoration.md",
+      "sha256": "f767c142c90b82ac249888a7375e0ef8d84f90b979b05ca2d8efc68745b101b3",
+      "kind": "observation"
+    },
+    {
+      "path": "result.md",
+      "sha256": "8cf96bd968d0d6f26655dfa323f33388cc78d1b51db82fda3d3153f0ee38d60b",
+      "kind": "observation"
+    },
+    {
+      "path": "source-identities.json",
+      "sha256": "bf53de4494bb1a4f87b88eaaadde0fdf99a065079cd5b9aedabfa310d9862d6a",
+      "kind": "observation"
+    },
+    {
+      "path": "v2-diagnostic-health.json",
+      "sha256": "d217db36c45c40a28a2a0c32838fd4f7f00b9e5c19f09b51af1f1b386b6e7745",
+      "kind": "observation"
+    },
+    {
+      "path": "v3-heap-idle.json",
+      "sha256": "e46717a95e2217fd2d55b24560b272148bc4b958e32c23c76847245883979952",
+      "kind": "observation"
+    },
+    {
+      "path": "v3-normal.json",
+      "sha256": "78526916de2ccdebf3f48f1f5a6f6749277e28f47c2fd8a532950baea5430f31",
+      "kind": "observation"
+    },
+    {
+      "path": "v3-reconnect.json",
+      "sha256": "15d7983ec1a5992010f9a5122a6cbc413ff282cd30a0b89712f46c8b2023e570",
+      "kind": "observation"
+    },
+    {
+      "path": "v4-idle-health.json",
+      "sha256": "fc488a3a1b97311c397ea568da8864d59413a925097ad5b4c50f9dbd2ddbfc7d",
+      "kind": "observation"
+    },
+    {
+      "path": "v4-normal.json",
+      "sha256": "fa68d1b33b5b060f4e96dd81887ce59f636595f6e362efb9e7131caebd40d7b5",
+      "kind": "observation"
+    },
+    {
+      "path": "v5-backpressure-retry.json",
+      "sha256": "86b90a28b7349989bbea39143f5b6fd544bd8d6aae91c33e585f80447ae1a2ac",
+      "kind": "observation"
+    },
+    {
+      "path": "v5-backpressure.json",
+      "sha256": "524e4ebce0df83b66e9126e6d8b836a3aaa451ac2ece7280a50b8cd9dc947160",
+      "kind": "observation"
+    },
+    {
+      "path": "v5-capacity.json",
+      "sha256": "7aab961c69280b93c50eac57b225c5c065b2a83c99656c46b37b2a3c8cfe2bb7",
+      "kind": "observation"
+    },
+    {
+      "path": "v5-flood-build.log",
+      "sha256": "b7ff20bdf8688111fad998e321ff856eabff3c4b21b5ea230067ccff5a63971e",
+      "kind": "observation"
+    },
+    {
+      "path": "v5-flood-image.json",
+      "sha256": "4dd8d201094a2a7e955c476255e68f3b50d63f955f536c01771771f54281e7f6",
+      "kind": "observation"
+    },
+    {
+      "path": "v5-normal-build.log",
+      "sha256": "a5da512eadd4ca4777c1df91592ecf317d4663739c6ea020f88a833d427ce13b",
+      "kind": "observation"
+    },
+    {
+      "path": "v5-normal-flash.log",
+      "sha256": "64a2cd48b1c5f74d97a4edac77dc6fd52abbb21d00e95b747c98e61bf80958fb",
+      "kind": "observation"
+    },
+    {
+      "path": "v5-normal-image.json",
+      "sha256": "7974a5db376791ad2f6b37df457b2a95a04d7708a87e2cb2d5b5e74dbf792751",
+      "kind": "observation"
+    },
+    {
+      "path": "v5-normal.json",
+      "sha256": "91133e552552f8cd980343cd91ad364ba0bdc162e2d714da51716a23c38fa423",
+      "kind": "observation"
+    },
+    {
+      "path": "v5-ordinary-build.log",
+      "sha256": "a85df4aeefe810af32fed063bbeb915bd3779dfcdd8de802f0f81bc6e84ad2f9",
+      "kind": "observation"
+    },
+    {
+      "path": "v5-reconnect.json",
+      "sha256": "75a416424073bec1ec0fd55487e5483f71dcbdba9b3dd37bc0b2ba13a225db41",
+      "kind": "observation"
+    },
+    {
+      "path": "v6-backpressure.json",
+      "sha256": "c9a2dda16aac1a37e503c064ccdddfa79d1092457683d5e0d292440e203d912e",
+      "kind": "observation"
+    },
+    {
+      "path": "v6-flood-console.txt",
+      "sha256": "ee9e9a6d14100f8d45d0029c490bff7e9903bb895c5f5431b3317782107350d2",
+      "kind": "observation"
+    },
+    {
+      "path": "v6-flood-flash.log",
+      "sha256": "a487ff6bd5dd5619d89f897843d104ea56eeb924723dded0067ee6c272c11b89",
+      "kind": "observation"
+    },
+    {
+      "path": "v6-monitor-result.json",
+      "sha256": "234fade529a76f289af709d7dfa2b83af039c86ab36aace3af3b67dc7a621285",
+      "kind": "observation"
+    },
+    {
+      "path": "v6-ordinary-flash.log",
+      "sha256": "36dc06b36f62ffd82efc2aa75bec19b8b9be07a3a3d62cea2f2aa90a7125206f",
+      "kind": "observation"
+    }
+  ],
+  "safe_next_action": "Use ordinary injection-disabled gateway; qualify live Pico UART in US-009."
+}

@@ -1,0 +1,1 @@
+Ordinary image restored successfully after qualification. Hash in configurations.json; fixture default disabled. Post-flash health advertises /ws/logs, zero clients/slots/drops/send errors at uptime74594ms. Free heap47336 bytes, minimum44420, largest45056, server stack spare2524. No Pico or motor operation.

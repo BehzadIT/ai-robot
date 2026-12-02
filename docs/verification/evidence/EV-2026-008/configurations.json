@@ -1,0 +1,27 @@
+{
+  "normal": {
+    "sha256": "7042110bad98f9263041b47a462f08d2a51fc68ebaff7837052912971cc96186",
+    "fixture": [
+      "CONFIG_BRIDGE_LOG_TEST_HZ=10",
+      "CONFIG_BRIDGE_LOG_TEST_LINES=300",
+      "CONFIG_BRIDGE_LOG_TEST_START_DELAY_MS=2000",
+      "CONFIG_BRIDGE_LOG_TEST_FAIL_SEND_AT=0",
+      "CONFIG_FREERTOS_HZ=100"
+    ]
+  },
+  "flood": {
+    "sha256": "2067bea9b3156b6943a7fbaef0290a8e5ff10af9ca6601c2ba014adaa714edcd",
+    "fixture": [
+      "CONFIG_BRIDGE_LOG_TEST_HZ=1000",
+      "CONFIG_BRIDGE_LOG_TEST_LINES=60000",
+      "CONFIG_BRIDGE_LOG_TEST_START_DELAY_MS=2000",
+      "CONFIG_BRIDGE_LOG_TEST_FAIL_SEND_AT=0",
+      "CONFIG_FREERTOS_HZ=100"
+    ]
+  },
+  "ordinary_image": {
+    "sha256": "982e84fcb8f80602720be7f02366f7417fa5a7b3971c28eababddc601ae2a267",
+    "bytes": 1209808,
+    "fixture": "disabled by default"
+  }
+}

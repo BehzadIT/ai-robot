@@ -1,0 +1,1 @@
+Ordinary corrected image flashed successfully after qualification stopped. Test injection disabled (CONFIG_BRIDGE_LOG_TEST_HZ absent/zero). ESP32 only; no Pico action. Exact app image hash in images.json. Flash tool verified written bytes and reset the ESP32. No further acceptance pass claimed.
